@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1848" height="714" viewBox="0 0 1848 714" font-family="sans-serif" font-size="11">
+<rect x="0" y="0" width="1848" height="714" fill="#fafafa"/>
+<polyline points="280.5,209.5 296.5,209.5 296.5,72.5 1600.5,72.5 1600.5,161.5 1632.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="280.5,185.5 296.5,185.5 296.5,72.5 1600.5,72.5 1600.5,161.5 1632.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="280.5,329.5 312.5,329.5 312.5,161.5 280.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="280.5,353.5 304.5,353.5 304.5,389.5 336.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="616.5,377.5 568.5,377.5 568.5,96.5 312.5,96.5 312.5,161.5 280.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="616.5,425.5 592.5,425.5 592.5,389.5 544.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="616.5,449.5 592.5,449.5 592.5,389.5 544.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1320.5,185.5 1352.5,185.5 1352.5,72.5 1600.5,72.5 1600.5,161.5 1632.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1320.5,209.5 1344.5,209.5 1344.5,80.5 1608.5,80.5 1608.5,233.5 1632.5,233.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1376.5,557.5 1336.5,557.5 1336.5,88.5 592.5,88.5 592.5,389.5 544.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1376.5,581.5 1336.5,581.5 1336.5,88.5 592.5,88.5 592.5,389.5 544.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="616.5,161.5 592.5,161.5 592.5,389.5 544.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="336.5,461.5 304.5,461.5 304.5,389.5 336.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="544.5,413.5 584.5,413.5 584.5,72.5 1600.5,72.5 1600.5,161.5 1632.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="544.5,437.5 576.5,437.5 576.5,80.5 1608.5,80.5 1608.5,233.5 1632.5,233.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="336.5,485.5 304.5,485.5 304.5,389.5 336.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="864.5,197.5 840.5,197.5 840.5,96.5 312.5,96.5 312.5,161.5 280.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1072.5,221.5 1088.5,221.5 1088.5,161.5 1112.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1072.5,461.5 1088.5,461.5 1088.5,161.5 1112.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1112.5,449.5 1088.5,449.5 1088.5,161.5 1112.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1376.5,365.5 1336.5,365.5 1336.5,88.5 592.5,88.5 592.5,389.5 544.5,389.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="336.5,197.5 312.5,197.5 312.5,161.5 280.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="544.5,221.5 560.5,221.5 560.5,104.5 1088.5,104.5 1088.5,161.5 1112.5,161.5" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="72" y="120" width="208" height="126" fill="#fff" stroke="#666"/>
+<text x="78" y="140">mem_Card</text>
+<rect x="72" y="264" width="208" height="270" fill="#fff" stroke="#666"/>
+<text x="78" y="284">mem_CardFact</text>
+<rect x="336" y="132" width="208" height="198" fill="#fff" stroke="#666"/>
+<text x="342" y="152">mem_CardVisibility</text>
+<rect x="336" y="348" width="208" height="174" fill="#fff" stroke="#666"/>
+<text x="342" y="368">mem_Fact</text>
+<rect x="616" y="120" width="208" height="174" fill="#fff" stroke="#666"/>
+<text x="622" y="140">mem_FactEmbedding</text>
+<rect x="616" y="312" width="208" height="294" fill="#fff" stroke="#666"/>
+<text x="622" y="332">mem_Conflict</text>
+<rect x="864" y="132" width="208" height="246" fill="#fff" stroke="#666"/>
+<text x="870" y="152">mem_GeneratedFile</text>
+<rect x="864" y="396" width="208" height="246" fill="#fff" stroke="#666"/>
+<text x="870" y="416">mem_IndexLine</text>
+<rect x="1112" y="120" width="208" height="246" fill="#fff" stroke="#666"/>
+<text x="1118" y="140">mem_Directory</text>
+<rect x="1112" y="384" width="208" height="198" fill="#fff" stroke="#666"/>
+<text x="1118" y="404">mem_NestedIndex</text>
+<rect x="1376" y="132" width="208" height="150" fill="#fff" stroke="#666"/>
+<text x="1382" y="152">mem_PushTurn</text>
+<rect x="1376" y="300" width="208" height="150" fill="#fff" stroke="#666"/>
+<text x="1382" y="320">mem_PushedFact</text>
+<rect x="1376" y="468" width="208" height="174" fill="#fff" stroke="#666"/>
+<text x="1382" y="488">mem_SimilarDismissal</text>
+<rect x="1632" y="143" width="144" height="36" fill="#fff" stroke="#666"/>
+<text x="1638" y="163">org_Org</text>
+<rect x="1632" y="215" width="144" height="36" fill="#fff" stroke="#666"/>
+<text x="1638" y="235">ubt_Project</text>
+</svg>

@@ -1,0 +1,1558 @@
+{
+ "width": 1848,
+ "height": 714,
+ "compact": false,
+ "level": "near",
+ "nodes": [
+  {
+   "id": "mem_Card",
+   "kind": "node",
+   "box": {
+    "x": 72,
+    "y": 120,
+    "w": 208,
+    "h": 126
+   },
+   "column": 0,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -22,
+    2,
+    26
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "OrgId",
+     "HeldFromOrgId"
+    ],
+    "more": 10
+   }
+  },
+  {
+   "id": "mem_CardFact",
+   "kind": "node",
+   "box": {
+    "x": 72,
+    "y": 264,
+    "w": 208,
+    "h": 270
+   },
+   "column": 0,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -70,
+    -46
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "CardId",
+     "FactId",
+     "OrgId",
+     "Ordinal",
+     "TextVariant",
+     "WhyVariant",
+     "HowVariant",
+     "IsRemoved",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_CardVisibility",
+   "kind": "node",
+   "box": {
+    "x": 336,
+    "y": 132,
+    "w": 208,
+    "h": 198
+   },
+   "column": 1,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -34,
+    -10
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "CardId",
+     "DirectoryId",
+     "OrgId",
+     "FileName",
+     "IsRemoved",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_Fact",
+   "kind": "node",
+   "box": {
+    "x": 336,
+    "y": 348,
+    "w": 208,
+    "h": 174
+   },
+   "column": 1,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -46,
+    -22,
+    2,
+    26,
+    50
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "OrgId",
+     "ProjectId",
+     "MergedIntoId",
+     "SupersedesId"
+    ],
+    "more": 21
+   }
+  },
+  {
+   "id": "mem_FactEmbedding",
+   "kind": "node",
+   "box": {
+    "x": 616,
+    "y": 120,
+    "w": 208,
+    "h": 174
+   },
+   "column": 2,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -46
+   ],
+   "table": {
+    "columns": [
+     "FactId",
+     "Model",
+     "Dimensions",
+     "TextHash",
+     "Vector",
+     "EmbeddedAt"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_Conflict",
+   "kind": "node",
+   "box": {
+    "x": 616,
+    "y": 312,
+    "w": 208,
+    "h": 294
+   },
+   "column": 2,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -82,
+    -34,
+    -10
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "CardId",
+     "OrgId",
+     "FileFactId",
+     "HubFactId",
+     "FileText",
+     "HubText",
+     "Notice",
+     "DetectedAt",
+     "ResolvedAt",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_GeneratedFile",
+   "kind": "node",
+   "box": {
+    "x": 864,
+    "y": 132,
+    "w": 208,
+    "h": 246
+   },
+   "column": 3,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -58,
+    -34
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "CardId",
+     "DirectoryId",
+     "OrgId",
+     "Path",
+     "Content",
+     "ContentHash",
+     "GeneratedAt",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_IndexLine",
+   "kind": "node",
+   "box": {
+    "x": 864,
+    "y": 396,
+    "w": 208,
+    "h": 246
+   },
+   "column": 3,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -58
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "DirectoryId",
+     "OrgId",
+     "IndexName",
+     "Ordinal",
+     "Raw",
+     "Files",
+     "IsRemoved",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_Directory",
+   "kind": "node",
+   "box": {
+    "x": 1112,
+    "y": 120,
+    "w": 208,
+    "h": 246
+   },
+   "column": 4,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -82,
+    -58,
+    -34
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "OrgId",
+     "ProjectId",
+     "Path",
+     "RealPath",
+     "State",
+     "HasIndex",
+     "FlippedAt",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_NestedIndex",
+   "kind": "node",
+   "box": {
+    "x": 1112,
+    "y": 384,
+    "w": 208,
+    "h": 198
+   },
+   "column": 4,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -34
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "DirectoryId",
+     "OrgId",
+     "Name",
+     "RealPath",
+     "IsRemoved",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_PushTurn",
+   "kind": "node",
+   "box": {
+    "x": 1376,
+    "y": 132,
+    "w": 208,
+    "h": 150
+   },
+   "column": 5,
+   "type": "table",
+   "current": false,
+   "ports": [],
+   "table": {
+    "columns": [
+     "Id",
+     "SessionKey",
+     "Turn",
+     "FactsSent",
+     "CharsSent"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_PushedFact",
+   "kind": "node",
+   "box": {
+    "x": 1376,
+    "y": 300,
+    "w": 208,
+    "h": 150
+   },
+   "column": 5,
+   "type": "table",
+   "current": false,
+   "ports": [
+    -10
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "FactId",
+     "SessionKey",
+     "Turn",
+     "PushedAt"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "mem_SimilarDismissal",
+   "kind": "node",
+   "box": {
+    "x": 1376,
+    "y": 468,
+    "w": 208,
+    "h": 174
+   },
+   "column": 5,
+   "type": "table",
+   "current": false,
+   "ports": [
+    2,
+    26
+   ],
+   "table": {
+    "columns": [
+     "Id",
+     "OrgId",
+     "FactA",
+     "FactB",
+     "At",
+     "Revision"
+    ],
+    "more": 0
+   }
+  },
+  {
+   "id": "org_Org",
+   "kind": "node",
+   "box": {
+    "x": 1632,
+    "y": 143,
+    "w": 144,
+    "h": 36
+   },
+   "column": 6,
+   "type": "table",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "ubt_Project",
+   "kind": "node",
+   "box": {
+    "x": 1632,
+    "y": 215,
+    "w": 144,
+    "h": 36
+   },
+   "column": 6,
+   "type": "table",
+   "current": false,
+   "ports": [
+    0
+   ]
+  }
+ ],
+ "groups": [],
+ "lines": [
+  {
+   "id": "r:card-held",
+   "ids": [
+    "r:card-held"
+   ],
+   "a": "mem_Card",
+   "b": "org_Org",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     280,
+     209
+    ],
+    [
+     296,
+     209
+    ],
+    [
+     296,
+     72
+    ],
+    [
+     1600,
+     72
+    ],
+    [
+     1600,
+     161
+    ],
+    [
+     1632,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     304,
+     72
+    ],
+    "to": [
+     1592,
+     72
+    ]
+   }
+  },
+  {
+   "id": "r:card-org",
+   "ids": [
+    "r:card-org"
+   ],
+   "a": "mem_Card",
+   "b": "org_Org",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     280,
+     185
+    ],
+    [
+     296,
+     185
+    ],
+    [
+     296,
+     72
+    ],
+    [
+     1600,
+     72
+    ],
+    [
+     1600,
+     161
+    ],
+    [
+     1632,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     304,
+     72
+    ],
+    "to": [
+     1592,
+     72
+    ]
+   }
+  },
+  {
+   "id": "r:cardfact-card",
+   "ids": [
+    "r:cardfact-card"
+   ],
+   "a": "mem_CardFact",
+   "b": "mem_Card",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     280,
+     329
+    ],
+    [
+     312,
+     329
+    ],
+    [
+     312,
+     161
+    ],
+    [
+     280,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     312,
+     321
+    ],
+    "to": [
+     312,
+     169
+    ]
+   }
+  },
+  {
+   "id": "r:cardfact-fact",
+   "ids": [
+    "r:cardfact-fact"
+   ],
+   "a": "mem_CardFact",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     280,
+     353
+    ],
+    [
+     304,
+     353
+    ],
+    [
+     304,
+     389
+    ],
+    [
+     336,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     304,
+     361
+    ],
+    "to": [
+     304,
+     381
+    ]
+   }
+  },
+  {
+   "id": "r:conflict-card",
+   "ids": [
+    "r:conflict-card"
+   ],
+   "a": "mem_Conflict",
+   "b": "mem_Card",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     616,
+     377
+    ],
+    [
+     568,
+     377
+    ],
+    [
+     568,
+     96
+    ],
+    [
+     312,
+     96
+    ],
+    [
+     312,
+     161
+    ],
+    [
+     280,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     560,
+     96
+    ],
+    "to": [
+     320,
+     96
+    ]
+   }
+  },
+  {
+   "id": "r:conflict-filefact",
+   "ids": [
+    "r:conflict-filefact"
+   ],
+   "a": "mem_Conflict",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     616,
+     425
+    ],
+    [
+     592,
+     425
+    ],
+    [
+     592,
+     389
+    ],
+    [
+     544,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     592,
+     417
+    ],
+    "to": [
+     592,
+     397
+    ]
+   }
+  },
+  {
+   "id": "r:conflict-hubfact",
+   "ids": [
+    "r:conflict-hubfact"
+   ],
+   "a": "mem_Conflict",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     616,
+     449
+    ],
+    [
+     592,
+     449
+    ],
+    [
+     592,
+     389
+    ],
+    [
+     544,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     592,
+     441
+    ],
+    "to": [
+     592,
+     397
+    ]
+   }
+  },
+  {
+   "id": "r:dir-org",
+   "ids": [
+    "r:dir-org"
+   ],
+   "a": "mem_Directory",
+   "b": "org_Org",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1320,
+     185
+    ],
+    [
+     1352,
+     185
+    ],
+    [
+     1352,
+     72
+    ],
+    [
+     1600,
+     72
+    ],
+    [
+     1600,
+     161
+    ],
+    [
+     1632,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1360,
+     72
+    ],
+    "to": [
+     1592,
+     72
+    ]
+   }
+  },
+  {
+   "id": "r:dir-project",
+   "ids": [
+    "r:dir-project"
+   ],
+   "a": "mem_Directory",
+   "b": "ubt_Project",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1320,
+     209
+    ],
+    [
+     1344,
+     209
+    ],
+    [
+     1344,
+     80
+    ],
+    [
+     1608,
+     80
+    ],
+    [
+     1608,
+     233
+    ],
+    [
+     1632,
+     233
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1352,
+     80
+    ],
+    "to": [
+     1600,
+     80
+    ]
+   }
+  },
+  {
+   "id": "r:dismiss-a",
+   "ids": [
+    "r:dismiss-a"
+   ],
+   "a": "mem_SimilarDismissal",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1376,
+     557
+    ],
+    [
+     1336,
+     557
+    ],
+    [
+     1336,
+     88
+    ],
+    [
+     592,
+     88
+    ],
+    [
+     592,
+     389
+    ],
+    [
+     544,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1328,
+     88
+    ],
+    "to": [
+     600,
+     88
+    ]
+   }
+  },
+  {
+   "id": "r:dismiss-b",
+   "ids": [
+    "r:dismiss-b"
+   ],
+   "a": "mem_SimilarDismissal",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1376,
+     581
+    ],
+    [
+     1336,
+     581
+    ],
+    [
+     1336,
+     88
+    ],
+    [
+     592,
+     88
+    ],
+    [
+     592,
+     389
+    ],
+    [
+     544,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1328,
+     88
+    ],
+    "to": [
+     600,
+     88
+    ]
+   }
+  },
+  {
+   "id": "r:emb-fact",
+   "ids": [
+    "r:emb-fact"
+   ],
+   "a": "mem_FactEmbedding",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     616,
+     161
+    ],
+    [
+     592,
+     161
+    ],
+    [
+     592,
+     389
+    ],
+    [
+     544,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     592,
+     169
+    ],
+    "to": [
+     592,
+     381
+    ]
+   }
+  },
+  {
+   "id": "r:fact-merged",
+   "ids": [
+    "r:fact-merged"
+   ],
+   "a": "mem_Fact",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     336,
+     461
+    ],
+    [
+     304,
+     461
+    ],
+    [
+     304,
+     389
+    ],
+    [
+     336,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     304,
+     453
+    ],
+    "to": [
+     304,
+     397
+    ]
+   }
+  },
+  {
+   "id": "r:fact-org",
+   "ids": [
+    "r:fact-org"
+   ],
+   "a": "mem_Fact",
+   "b": "org_Org",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     544,
+     413
+    ],
+    [
+     584,
+     413
+    ],
+    [
+     584,
+     72
+    ],
+    [
+     1600,
+     72
+    ],
+    [
+     1600,
+     161
+    ],
+    [
+     1632,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     592,
+     72
+    ],
+    "to": [
+     1592,
+     72
+    ]
+   }
+  },
+  {
+   "id": "r:fact-project",
+   "ids": [
+    "r:fact-project"
+   ],
+   "a": "mem_Fact",
+   "b": "ubt_Project",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     544,
+     437
+    ],
+    [
+     576,
+     437
+    ],
+    [
+     576,
+     80
+    ],
+    [
+     1608,
+     80
+    ],
+    [
+     1608,
+     233
+    ],
+    [
+     1632,
+     233
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     584,
+     80
+    ],
+    "to": [
+     1600,
+     80
+    ]
+   }
+  },
+  {
+   "id": "r:fact-supersedes",
+   "ids": [
+    "r:fact-supersedes"
+   ],
+   "a": "mem_Fact",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     336,
+     485
+    ],
+    [
+     304,
+     485
+    ],
+    [
+     304,
+     389
+    ],
+    [
+     336,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     304,
+     477
+    ],
+    "to": [
+     304,
+     397
+    ]
+   }
+  },
+  {
+   "id": "r:gen-card",
+   "ids": [
+    "r:gen-card"
+   ],
+   "a": "mem_GeneratedFile",
+   "b": "mem_Card",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     864,
+     197
+    ],
+    [
+     840,
+     197
+    ],
+    [
+     840,
+     96
+    ],
+    [
+     312,
+     96
+    ],
+    [
+     312,
+     161
+    ],
+    [
+     280,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     832,
+     96
+    ],
+    "to": [
+     320,
+     96
+    ]
+   }
+  },
+  {
+   "id": "r:gen-dir",
+   "ids": [
+    "r:gen-dir"
+   ],
+   "a": "mem_GeneratedFile",
+   "b": "mem_Directory",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1072,
+     221
+    ],
+    [
+     1088,
+     221
+    ],
+    [
+     1088,
+     161
+    ],
+    [
+     1112,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1088,
+     213
+    ],
+    "to": [
+     1088,
+     169
+    ]
+   }
+  },
+  {
+   "id": "r:line-dir",
+   "ids": [
+    "r:line-dir"
+   ],
+   "a": "mem_IndexLine",
+   "b": "mem_Directory",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1072,
+     461
+    ],
+    [
+     1088,
+     461
+    ],
+    [
+     1088,
+     161
+    ],
+    [
+     1112,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1088,
+     453
+    ],
+    "to": [
+     1088,
+     169
+    ]
+   }
+  },
+  {
+   "id": "r:nested-dir",
+   "ids": [
+    "r:nested-dir"
+   ],
+   "a": "mem_NestedIndex",
+   "b": "mem_Directory",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1112,
+     449
+    ],
+    [
+     1088,
+     449
+    ],
+    [
+     1088,
+     161
+    ],
+    [
+     1112,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1088,
+     441
+    ],
+    "to": [
+     1088,
+     169
+    ]
+   }
+  },
+  {
+   "id": "r:pushed-fact",
+   "ids": [
+    "r:pushed-fact"
+   ],
+   "a": "mem_PushedFact",
+   "b": "mem_Fact",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     1376,
+     365
+    ],
+    [
+     1336,
+     365
+    ],
+    [
+     1336,
+     88
+    ],
+    [
+     592,
+     88
+    ],
+    [
+     592,
+     389
+    ],
+    [
+     544,
+     389
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1328,
+     88
+    ],
+    "to": [
+     600,
+     88
+    ]
+   }
+  },
+  {
+   "id": "r:vis-card",
+   "ids": [
+    "r:vis-card"
+   ],
+   "a": "mem_CardVisibility",
+   "b": "mem_Card",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     336,
+     197
+    ],
+    [
+     312,
+     197
+    ],
+    [
+     312,
+     161
+    ],
+    [
+     280,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     312,
+     189
+    ],
+    "to": [
+     312,
+     169
+    ]
+   }
+  },
+  {
+   "id": "r:vis-dir",
+   "ids": [
+    "r:vis-dir"
+   ],
+   "a": "mem_CardVisibility",
+   "b": "mem_Directory",
+   "type": "references",
+   "kind": "bus",
+   "points": [
+    [
+     544,
+     221
+    ],
+    [
+     560,
+     221
+    ],
+    [
+     560,
+     104
+    ],
+    [
+     1088,
+     104
+    ],
+    [
+     1088,
+     161
+    ],
+    [
+     1112,
+     161
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     568,
+     104
+    ],
+    "to": [
+     1080,
+     104
+    ]
+   }
+  }
+ ],
+ "jumps": [],
+ "counts": {
+  "nodes": {
+   "total": 15,
+   "drawn": 15,
+   "piled": 0,
+   "stacked": 0,
+   "piles": 0,
+   "byType": {
+    "table": 15
+   }
+  },
+  "edges": {
+   "total": 23,
+   "lines": 23,
+   "drawn": 23,
+   "aggregated": 0,
+   "held": {
+    "jump": 0,
+    "inside": 0,
+    "cap": 0,
+    "offPath": 0,
+    "quiet": 0
+   }
+  }
+ },
+ "edgeTypeOrder": [
+  "references"
+ ],
+ "labelH": 20
+}

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all"/>
+        <PackageReference Include="Quartz"/>
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="AgentsHub.Scheduling.Tests"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+    </ItemGroup>
+</Project>

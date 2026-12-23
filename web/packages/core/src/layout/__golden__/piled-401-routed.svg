@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="696" height="1540" viewBox="0 0 696 1540" font-family="sans-serif" font-size="11">
+<rect x="0" y="0" width="696" height="1540" fill="#fafafa"/>
+<rect x="400" y="112" width="248" height="868" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="424" y="102" width="200" height="20" fill="#eee" stroke="#999"/>
+<text x="430" y="116">task 50</text>
+<polyline points="272.5,738.5 288.5,738.5 288.5,930.5 424.5,930.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1314.5 424.5,1314.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1122.5 424.5,1122.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1058.5 424.5,1058.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1378.5 424.5,1378.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1186.5 424.5,1186.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1442.5 424.5,1442.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,1250.5 424.5,1250.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,162.5 424.5,162.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,226.5 424.5,226.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,290.5 424.5,290.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,354.5 424.5,354.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,418.5 424.5,418.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,482.5 424.5,482.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,546.5 424.5,546.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,610.5 424.5,610.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,674.5 424.5,674.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 424.5,738.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,802.5 424.5,802.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,738.5 288.5,738.5 288.5,866.5 424.5,866.5" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="72" y="712" width="200" height="52" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="78" y="732">f:0</text>
+<rect x="424" y="136" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="156">q:000</text>
+<rect x="424" y="200" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="220">q:008</text>
+<rect x="424" y="264" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="284">q:016</text>
+<rect x="424" y="328" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="348">q:024</text>
+<rect x="424" y="392" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="412">q:032</text>
+<rect x="424" y="456" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="476">q:040</text>
+<rect x="424" y="520" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="540">q:048</text>
+<rect x="424" y="584" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="604">q:056</text>
+<rect x="424" y="648" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="668">q:064</text>
+<rect x="424" y="712" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="732">q:072</text>
+<rect x="424" y="776" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="796">q:080</text>
+<rect x="424" y="840" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="860">q:088</text>
+<rect x="424" y="904" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="924">more:1:task (38)</text>
+<rect x="424" y="1032" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1052">pile:1:fact (50)</text>
+<rect x="424" y="1096" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1116">pile:1:card (50)</text>
+<rect x="424" y="1160" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1180">pile:1:rule (50)</text>
+<rect x="424" y="1224" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1244">pile:1:skill (50)</text>
+<rect x="424" y="1288" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1308">pile:1:agent (50)</text>
+<rect x="424" y="1352" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1372">pile:1:hook (50)</text>
+<rect x="424" y="1416" width="200" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="430" y="1436">pile:1:script (50)</text>
+</svg>

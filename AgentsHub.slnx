@@ -1,0 +1,45 @@
+<Solution>
+    <Folder Name="/src/">
+        <Project Path="src/AgentsHub.Cli/AgentsHub.Cli.csproj"/>
+        <Project Path="src/AgentsHub.Contracts/AgentsHub.Contracts.csproj"/>
+        <Project Path="src/AgentsHub.Core/AgentsHub.Core.csproj"/>
+        <Project Path="src/AgentsHub.Formats/AgentsHub.Formats.csproj"/>
+        <Project Path="src/AgentsHub.HookExe/AgentsHub.HookExe.csproj"/>
+        <Project Path="src/AgentsHub.Hooks/AgentsHub.Hooks.csproj"/>
+        <Project Path="src/AgentsHub.Install/AgentsHub.Install.csproj"/>
+        <Project Path="src/AgentsHub.Paths/AgentsHub.Paths.csproj"/>
+        <Project Path="src/AgentsHub.Storage/AgentsHub.Storage.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Atlas/AgentsHub.Atlas.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Graph/AgentsHub.Graph.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Memory/AgentsHub.Memory.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Scheduling/AgentsHub.Scheduling.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Search/AgentsHub.Search.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Sessions/AgentsHub.Sessions.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Site/AgentsHub.Site.csproj"/>
+        <Project Path="src/Modules/AgentsHub.Ubt/AgentsHub.Ubt.csproj"/>
+        <Project Path="src/Workers/AgentsHub.Worker.Indexer/AgentsHub.Worker.Indexer.csproj"/>
+    </Folder>
+    <Folder Name="/tests/">
+        <Project Path="tests/AgentsHub.TestSupport/AgentsHub.TestSupport.csproj"/>
+        <Project Path="tests/AgentsHub.TestSupport.Hub/AgentsHub.TestSupport.Hub.csproj"/>
+        <Project Path="tests/AgentsHub.Storage.Tests/AgentsHub.Storage.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Sessions.Tests/AgentsHub.Sessions.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Site.Tests/AgentsHub.Site.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Ubt.Tests/AgentsHub.Ubt.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Cli.Tests/AgentsHub.Cli.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Memory.Tests/AgentsHub.Memory.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Graph.Tests/AgentsHub.Graph.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Scheduling.Tests/AgentsHub.Scheduling.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Search.Tests/AgentsHub.Search.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Atlas.Tests/AgentsHub.Atlas.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.EndToEnd.Tests/AgentsHub.EndToEnd.Tests.csproj"/>
+        <Project Path="tests/MemorySeed/MemorySeed.csproj"/>
+        <Project Path="tests/QueueAppendProbe/QueueAppendProbe.csproj"/>
+        <Project Path="tests/SiteTokenSeed/SiteTokenSeed.csproj"/>
+        <Project Path="tests/GraphSeed/GraphSeed.csproj"/>
+        <Project Path="tests/AtlasSeed/AtlasSeed.csproj"/>
+        <Project Path="tests/AgentsHub.Architecture.Tests/AgentsHub.Architecture.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Install.Tests/AgentsHub.Install.Tests.csproj"/>
+        <Project Path="tests/AgentsHub.Install.Windows.Tests/AgentsHub.Install.Windows.Tests.csproj"/>
+    </Folder>
+</Solution>

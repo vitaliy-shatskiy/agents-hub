@@ -1,0 +1,5 @@
+## stdout
+## stderr
+aghub hook pre-tool: hub refused (FailedPrecondition): session unknown
+## calls
+Push { "envelope": { "session": "s-parity/ag1", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "acks": true, "toolName": "Read", "toolInput": "C:\\work\\sandbox\\a.cs" }

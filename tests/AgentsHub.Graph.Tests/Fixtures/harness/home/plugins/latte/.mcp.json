@@ -1,0 +1,4 @@
+{
+  "$schema": "not-a-server",
+  "milk-frother": { "command": "frother" }
+}

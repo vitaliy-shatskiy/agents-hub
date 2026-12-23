@@ -1,0 +1,18 @@
+/* A middle-cut title: the head gives up room first, then the tail, cut at its start so the extension stays. The
+   bundle keeps the tail `flex: none`. */
+.ah-node .ah-node__title--mid > span:first-child {
+  flex-shrink: 1000;
+}
+.ah-node .ah-node__title--mid > .ah-node__tail {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  direction: rtl;
+  text-align: left;
+} /* The bundle drops the neutral outline when selected: a ring outside keeps the focus mark. */
+.ah-node.ah-node--current.ah-node--selected {
+  box-shadow:
+    0 0 0 1px var(--diagram-stroke-selected),
+    0 0 0 3px var(--diagram-stroke-hover);
+}

@@ -1,0 +1,326 @@
+{
+ "width": 1748,
+ "height": 132,
+ "compact": true,
+ "level": "near",
+ "nodes": [
+  {
+   "id": "c:-2",
+   "kind": "node",
+   "box": {
+    "x": 40,
+    "y": 40,
+    "w": 168,
+    "h": 52
+   },
+   "column": -2,
+   "type": "card",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "c:-1",
+   "kind": "node",
+   "box": {
+    "x": 340,
+    "y": 40,
+    "w": 168,
+    "h": 52
+   },
+   "column": -1,
+   "type": "fact",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "f:0",
+   "kind": "node",
+   "box": {
+    "x": 640,
+    "y": 40,
+    "w": 168,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": true,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "c:1",
+   "kind": "node",
+   "box": {
+    "x": 940,
+    "y": 40,
+    "w": 168,
+    "h": 52
+   },
+   "column": 1,
+   "type": "fact",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "c:2",
+   "kind": "node",
+   "box": {
+    "x": 1240,
+    "y": 40,
+    "w": 168,
+    "h": 52
+   },
+   "column": 2,
+   "type": "card",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "c:3",
+   "kind": "node",
+   "box": {
+    "x": 1540,
+    "y": 40,
+    "w": 168,
+    "h": 52
+   },
+   "column": 3,
+   "type": "rule",
+   "current": false,
+   "ports": [
+    0
+   ]
+  }
+ ],
+ "groups": [],
+ "lines": [
+  {
+   "id": "c:-1|c:-2",
+   "ids": [
+    "e:-2"
+   ],
+   "a": "c:-1",
+   "b": "c:-2",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     340,
+     66
+    ],
+    [
+     208,
+     66
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     332,
+     66
+    ],
+    "to": [
+     216,
+     66
+    ]
+   }
+  },
+  {
+   "id": "c:1|c:2",
+   "ids": [
+    "e:2"
+   ],
+   "a": "c:1",
+   "b": "c:2",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     1108,
+     66
+    ],
+    [
+     1240,
+     66
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1116,
+     66
+    ],
+    "to": [
+     1232,
+     66
+    ]
+   }
+  },
+  {
+   "id": "c:2|c:3",
+   "ids": [
+    "e:3"
+   ],
+   "a": "c:2",
+   "b": "c:3",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     1408,
+     66
+    ],
+    [
+     1540,
+     66
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1416,
+     66
+    ],
+    "to": [
+     1532,
+     66
+    ]
+   }
+  },
+  {
+   "id": "f:0|c:-1",
+   "ids": [
+    "e:-1"
+   ],
+   "a": "f:0",
+   "b": "c:-1",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     640,
+     66
+    ],
+    [
+     508,
+     66
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     632,
+     66
+    ],
+    "to": [
+     516,
+     66
+    ]
+   }
+  },
+  {
+   "id": "f:0|c:1",
+   "ids": [
+    "e:1"
+   ],
+   "a": "f:0",
+   "b": "c:1",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     808,
+     66
+    ],
+    [
+     940,
+     66
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     816,
+     66
+    ],
+    "to": [
+     932,
+     66
+    ]
+   }
+  }
+ ],
+ "jumps": [],
+ "counts": {
+  "nodes": {
+   "total": 6,
+   "drawn": 6,
+   "piled": 0,
+   "stacked": 0,
+   "piles": 0,
+   "byType": {
+    "card": 2,
+    "fact": 2,
+    "rule": 1,
+    "task": 1
+   }
+  },
+  "edges": {
+   "total": 5,
+   "lines": 5,
+   "drawn": 5,
+   "aggregated": 0,
+   "held": {
+    "jump": 0,
+    "inside": 0,
+    "cap": 0,
+    "offPath": 0,
+    "quiet": 0
+   }
+  }
+ },
+ "edgeTypeOrder": [
+  "links",
+  "mentions",
+  "cites",
+  "blocks",
+  "runs",
+  "part-of",
+  "touched-by"
+ ],
+ "labelH": 20
+}

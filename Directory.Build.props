@@ -1,0 +1,36 @@
+<Project>
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latest</LangVersion>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <AnalysisLevel>latest-all</AnalysisLevel>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <!-- packages.lock.json is committed; CI restores only what it pins -->
+        <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+        <RestoreLockedMode Condition="'$(CI)' == 'true'">true</RestoreLockedMode>
+        <!-- deploy\ publishes with -r win-x64: the lock files carry that runtime too, so a deploy neither fails a locked restore nor rewrites them -->
+        <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+        <!-- the compiler reports unused usings (IDE0005) only when it writes the XML documentation file -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <NuGetAuditMode>all</NuGetAuditMode>
+        <!-- package advisories stay visible warnings locally; CI turns them into errors -->
+        <WarningsNotAsErrors Condition="'$(CI)' != 'true'">NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+        <!-- TEMPORARY: the rules of SonarAnalyzer.CSharp, Meziantou.Analyzer, Microsoft.VisualStudio.Threading.Analyzers and Roslynator.Analyzers
+             with findings on the day they were connected stay visible warnings until they are fixed;
+             a rule is removed from this list once its findings are fixed. A rule of theirs not listed here is already an error. -->
+        <AnalyzerFindingsNotAsErrorsUntilFixed>MA0002;MA0006;MA0008;MA0009;MA0011;MA0015;MA0016;MA0023;MA0046;MA0047;MA0048;MA0061;MA0084;MA0099;MA0132;MA0163;RCS1210;RCS1215;S1006;S104;S1066;S1075;S108;S1117;S1118;S1121;S1125;S1144;S1192;S1172;S1215;S1244;S127;S1481;S1643;S1854;S1939;S1944;S1994;S2077;S2094;S2372;S2479;S2681;S2699;S2930;S2971;S3011;S3218;S3220;S3241;S3251;S3267;S3358;S3376;S3398;S3776;S3869;S3871;S3881;S3903;S3973;S3981;S4036;S4136;S4143;S4144;S4456;S5034;S6444;S6580;S6608;S6618;S6966;S8949;S927;S9415;VSTHRD002;VSTHRD003;VSTHRD011;VSTHRD103;VSTHRD200</AnalyzerFindingsNotAsErrorsUntilFixed>
+        <WarningsNotAsErrors>$(WarningsNotAsErrors);$(AnalyzerFindingsNotAsErrorsUntilFixed)</WarningsNotAsErrors>
+    </PropertyGroup>
+    <ItemGroup>
+        <!-- SonarAnalyzer.CSharp reads its rule parameters (S3776 threshold) from an additional file named SonarLint.xml -->
+        <AdditionalFiles Include="$(MSBuildThisFileDirectory)SonarLint.xml" Link="SonarLint.xml" Visible="false" />
+    </ItemGroup>
+    <!-- Banned APIs (RS0030) in production code only; tests may use the clock, sync waits and the console directly.
+         The console is banned outside AgentsHub.Cli, the one project whose job is the terminal. -->
+    <ItemGroup Condition="$(MSBuildProjectDirectory.StartsWith('$(MSBuildThisFileDirectory)src', StringComparison.OrdinalIgnoreCase))">
+        <AdditionalFiles Include="$(MSBuildThisFileDirectory)src\BannedSymbols.txt" Link="BannedSymbols.txt" Visible="false" />
+        <AdditionalFiles Include="$(MSBuildThisFileDirectory)src\BannedSymbols.Console.txt" Link="BannedSymbols.Console.txt" Visible="false" Condition="'$(MSBuildProjectName)' != 'AgentsHub.Cli'" />
+    </ItemGroup>
+</Project>

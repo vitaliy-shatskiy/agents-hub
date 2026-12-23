@@ -1,0 +1,10 @@
+ImagePath="C:\ProgramData\AgentsHub\bin\1a2b3c4d\AgentsHub.Core.exe"
+ObjectName=.\aghub
+Start=2
+DelayedAutostart=1
+Type=16
+ErrorControl=1
+DisplayName=Agents Hub
+Description=Agents Hub core: tasks, sessions and the change log behind the agents-hub pipe
+
+value names: DelayedAutostart, Description, DisplayName, Environment, ErrorControl, FailureActions, ImagePath, ObjectName, Start, Type

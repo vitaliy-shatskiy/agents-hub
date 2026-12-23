@@ -1,0 +1,17 @@
+blocked: still flipped: [<profile>\.claude\org-memory\<work-org>] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-11>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-12>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-1>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-10>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-2>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-3>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-4>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-5>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-6>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-7>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-8>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-15>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-13>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-14>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+blocked: still flipped: [<profile>\.claude\projects\<project-9>\memory] - unflip it first: aghub memory unflip --dir <that directory> --write
+nothing was changed; or pass -KeepFlipGrants to leave every flip grant (and the grants it needs to be revoked later) and their records in place

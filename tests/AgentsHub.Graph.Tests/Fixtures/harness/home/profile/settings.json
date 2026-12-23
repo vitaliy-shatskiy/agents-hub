@@ -1,0 +1,31 @@
+{
+  "permissions": { "allow": ["Bash(git status)"] },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "~/cafe-tools/hookhost/brewhost.exe", "args": ["run", "kettle-guard"] },
+          { "type": "command", "command": "node ~/cafe-tools/shared/hook-timer.js ~/cafe-tools/shared/steam.ps1" }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "~/cafe-tools/hookhost/brewhost.exe", "args": ["event", "PreToolUse", "--member", "kettle-guard", "--member", "cup-check"] }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "bash ~/profile/hooks/notify.sh" },
+          { "type": "command", "command": "bash $CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh" },
+          { "type": "command", "command": "jq -r .reason" },
+          { "type": "prompt", "prompt": "Was the coffee served?" },
+          { "type": "command", "command": " milk-thermo --max 65" }
+        ]
+      }
+    ]
+  }
+}

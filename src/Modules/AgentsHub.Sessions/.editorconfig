@@ -1,0 +1,12 @@
+[Persistence/SessionsDesignTimeFactory.cs]
+# The EF Core tools instantiate it.
+dotnet_diagnostic.CA1812.severity = none
+
+[WarmUpRollbackException.cs]
+# Internal on purpose: thrown and caught inside SessionService to roll its warm-up write back, never part of the module's contract.
+dotnet_diagnostic.CA1064.severity = none
+dotnet_diagnostic.S3871.severity = none
+
+# Line endings match .gitattributes (LF), so dotnet format and the build's style check agree with git.
+[*]
+end_of_line = lf

@@ -1,0 +1,2 @@
+// Banned in src outside AgentsHub.Cli (RS0030): the CLI is the one project whose job is the terminal.
+T:System.Console;Write through ILogger, or take the output TextWriter from the caller

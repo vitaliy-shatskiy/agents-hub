@@ -1,0 +1,28 @@
+{
+  "$comment": "Invented roles for LandscapeConfigTests: the declared inputs of an invented cafe repository.",
+  "stores": [
+    { "id": "pantry", "label": "pantry shelf", "sub": "JSONL files", "classes": ["PantryShelf"], "fileUsers": ["PantryRestocker"] },
+    { "id": "till", "label": "till roll", "classes": ["TillRoll"] }
+  ],
+  "access": [
+    { "class": "OrderWriter", "kind": "write" },
+    { "class": "OrderReader", "kind": "read" }
+  ],
+  "markers": {
+    "changeLogTable": "log_Order",
+    "logEntityAttribute": "BrewLog",
+    "hookRunType": "PourRun"
+  },
+  "dirs": { "tests": "checks" },
+  "files": {
+    "spec": "docs/menu.md",
+    "install": "deploy/open-cafe.ps1"
+  },
+  "spec": {
+    "heading": "Recipes",
+    "citation": "R",
+    "superseded": ["Retired"],
+    "amended": ["Adjusted"]
+  },
+  "deploy": { "pipeSetting": "Cafe__PipeName" }
+}

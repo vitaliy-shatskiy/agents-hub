@@ -1,0 +1,36 @@
+#!/bin/sh
+# aghub-hook-dispatch-version: 2
+# Hook dispatcher: tools/install-hooks.ps1 installs this file under each forwarded hook's name; it runs the working tree's
+# tools/githooks/<that name>. Without that file (an older branch, a push from inside .git) pre-push runs the pre-push of the
+# global core.hooksPath, which this repository's own core.hooksPath hides from git; any other hook exits 0.
+name=${0##*/}
+root=$(git rev-parse --show-toplevel 2>/dev/null) || root=""
+hook="$root/tools/githooks/$name"
+if [ -n "$root" ] && [ -f "$hook" ]; then
+	exec sh "$hook" "$@"
+fi
+if [ "$name" != "pre-push" ]; then
+	[ -t 0 ] || cat >/dev/null
+	exit 0
+fi
+# The same lookup and once-per-push rule as tools/githooks/pre-push, which this checkout does not have.
+refuse() { echo "pre-push (hook dispatcher): $1 - push refused" >&2; exit 1; }
+git config --get aghub.prePushScript >/dev/null
+[ $? -eq 1 ] || refuse "git config aghub.prePushScript is set or unreadable, and this checkout has no tools/githooks/pre-push to run it: push from a branch that has it"
+refs=$(cat; printf x)
+refs=${refs%x}
+run=$(printf '%s\n' "$(git rev-parse --absolute-git-dir)" "$@" "$(printf '%s' "$refs")" | git hash-object --stdin) || refuse "git hash-object failed"
+[ "$AGHUB_PRE_PUSH_RUN" != "$run" ] || exit 0
+export AGHUB_PRE_PUSH_RUN="$run"
+paths=$(git config --show-scope --type=path --get-all core.hooksPath)
+[ $? -le 1 ] || refuse "the global core.hooksPath cannot be read"
+tab=$(printf '\t')
+dir=$(printf '%s\n' "$paths" | sed -n -e "s/^system$tab//p" -e "s/^global$tab//p" | tail -n 1)
+check="$dir/pre-push"
+if [ -z "$dir" ] || [ ! -e "$check" ] || grep -q -e '^export AGHUB_PRE_PUSH_RUN=' -e '^# aghub-hook-dispatch-version: ' "$check" 2>/dev/null; then
+	echo "pre-push (hook dispatcher): check skipped, no tools/githooks/pre-push in this checkout and no global pre-push hook is set" >&2
+	exit 0
+fi
+# sh would run an empty file as a script that passes.
+[ -f "$check" ] && [ -s "$check" ] || refuse "'$check' (global core.hooksPath) is missing or empty"
+printf '%s' "$refs" | "$check" "$@"

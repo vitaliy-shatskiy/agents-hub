@@ -1,0 +1,6 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"placeholder: DM-9 queued offline"}}
+## stderr
+## calls
+Heartbeat { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" } }
+Push { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "startsTurn": true, "acks": true, "goal": "please fix the parser now" }

@@ -1,0 +1,18 @@
+# Line endings: LF in the repo and in every checkout, whatever core.autocrlf says.
+* text=auto eol=lf
+
+# the exported GraphQL schema is compared byte for byte (SchemaExportTests) and read by the web build
+/schema/*.graphql text eol=lf
+# the Atlas units fixture is compared byte for byte (AtlasViewTests) and read by the web's cardCounts test
+/tests/AgentsHub.Atlas.Tests/Fixtures/*.json text eol=lf
+# the decision-map test fixtures are edited by exact LF text in tools/decision-map/tests
+/tools/decision-map/tests/fixtures/** text eol=lf
+# web sources and generated relay artifacts feed the persisted-operation hashes: LF everywhere, binaries stay binary
+web/** text=auto eol=lf
+# the hook parity goldens are compared byte for byte (HookParityTests)
+/tests/AgentsHub.Cli.Tests/Fixtures/hook-parity/*.txt text eol=lf
+
+# Committed with CRLF on purpose or by history: bytes kept as they are.
+tests/AgentsHub.Memory.Tests/Fixtures/lazy-continuation-crlf.md -text
+tests/AgentsHub.Memory.Tests/Fixtures/plain-crlf.md -text
+tests/AgentsHub.Memory.Tests/Fixtures/why-after-list-crlf.md -text

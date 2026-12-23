@@ -1,0 +1,7 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"F-3 raw"}}
+## stderr
+## calls
+Heartbeat { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" } }
+Push { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "taskIds": [ "AG-12", "DM-3" ], "words": [ "Перевір", "будь", "ласка", "порт", "ґанок", "їжак", "єнот", "готово" ], "startsTurn": true, "factRefs": [ "F-77" ], "acks": true, "goal": "Перевір, будь ласка, порт AG-12: ґанок, їжак, єнот — готово? \ud83d\ude42 ✅ \ud835\udc00 F-77 «DM-3»", "prompt": "Перевір, будь ласка, порт AG-12: ґанок, їжак, єнот — готово? \ud83d\ude42 ✅ \ud835\udc00 F-77 «DM-3»" }
+PushAck { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "pushId": "11" }

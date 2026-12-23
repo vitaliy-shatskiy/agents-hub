@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="776" height="452" viewBox="0 0 776 452" font-family="sans-serif" font-size="11">
+<rect x="0" y="0" width="776" height="452" fill="#fafafa"/>
+<polyline points="272.5,226.5 288.5,226.5 288.5,98.5 424.5,98.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,226.5 288.5,226.5 288.5,162.5 424.5,162.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,226.5 424.5,226.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,226.5 288.5,226.5 288.5,290.5 424.5,290.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="272.5,226.5 288.5,226.5 288.5,354.5 424.5,354.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="624.5,98.5 640.5,98.5 640.5,162.5 624.5,162.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="624.5,98.5 664.5,98.5 664.5,226.5 624.5,226.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="624.5,98.5 680.5,98.5 680.5,354.5 624.5,354.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="624.5,162.5 648.5,162.5 648.5,226.5 624.5,226.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="624.5,226.5 672.5,226.5 672.5,354.5 624.5,354.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="624.5,290.5 656.5,290.5 656.5,354.5 624.5,354.5" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="72" y="200" width="200" height="52" fill="#fff" stroke="#000" stroke-width="2"/>
+<text x="78" y="220">f:0</text>
+<rect x="424" y="72" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="92">b:0</text>
+<rect x="424" y="136" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="156">b:1</text>
+<rect x="424" y="200" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="220">b:2</text>
+<rect x="424" y="264" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="284">b:3</text>
+<rect x="424" y="328" width="200" height="52" fill="#fff" stroke="#666"/>
+<text x="430" y="348">b:4</text>
+</svg>

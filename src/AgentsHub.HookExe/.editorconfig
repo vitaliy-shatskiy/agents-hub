@@ -1,0 +1,11 @@
+[*.cs]
+# An executable: there is no caller's synchronization context to keep.
+dotnet_diagnostic.CA2007.severity = none
+
+[Program.cs]
+# A hook exits 0 whatever happens: a fault of the process's own is written to stderr and goes no further.
+dotnet_diagnostic.CA1031.severity = none
+
+# Line endings match .gitattributes (LF), so dotnet format and the build's style check agree with git.
+[*]
+end_of_line = lf

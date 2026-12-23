@@ -1,0 +1,13 @@
+{
+  "src": "./src",
+  "schema": "../../../schema/agentshub.graphql",
+  "language": "typescript",
+  "eagerEsModules": true,
+  "customScalarTypes": { "DateTime": "string", "Long": "number" },
+  "excludes": ["**/node_modules/**", "**/__generated__/**", "**/src/design/**"],
+  "persistConfig": {
+    "file": "./persisted-operations.json",
+    "algorithm": "SHA256",
+    "include_query_text": true
+  }
+}

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Path helpers the hub's modules and the hook client both need. No package and no project references: Memory may not
+         reach a network package (D30), and the hook client compiles NativeAOT, so IsAotCompatible turns on the AOT analyzers. -->
+    <PropertyGroup>
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+</Project>

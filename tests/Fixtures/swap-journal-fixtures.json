@@ -1,0 +1,28 @@
+{
+  "about": "One list, two callers of SwapJournal.Read: tests\\AgentsHub.Install.Tests\\SwapRepairTests.cs runs the upgrade's repair on each case, tests\\AgentsHub.Cli.Tests\\SwapJournalTests.cs the session-start hook. journal/mark: the text of bin\\swap-journal.json and of its .finished mark, null = no file; *IsDirectory: a directory of that name instead. state: none, finished, cut or unreadable.",
+  "cases": [
+    { "name": "no journal", "journal": null, "mark": null, "state": "none" },
+    { "name": "a mark whose journal is gone", "journal": null, "mark": "a1", "state": "none" },
+    { "name": "a directory named like the journal", "journalIsDirectory": true, "mark": null, "state": "none" },
+    { "name": "finished: the mark holds the journal's id", "journal": "{\"id\":\"a1\",\"startedUtc\":\"2026-10-15T03:00:00Z\",\"previous\":{\"BinPath\":\"C:\\\\h\\\\bin\\\\v1\\\\AgentsHub.Core.exe\"},\"next\":{\"BinPath\":\"C:\\\\h\\\\bin\\\\v2\\\\AgentsHub.Core.exe\"},\"snapshot\":\"C:\\\\h\\\\preswap\\\\a1\",\"started\":true}", "mark": "a1", "state": "finished" },
+    { "name": "finished: whitespace around the mark's id", "journal": "{\"id\":\"a1\"}", "mark": " a1\r\n", "state": "finished" },
+    { "name": "finished: the mark's id in another case", "journal": "{\"id\":\"a1\"}", "mark": "A1", "state": "finished" },
+    { "name": "finished: the property named in another case", "journal": "{\"Id\":\"a1\"}", "mark": "a1", "state": "finished" },
+    { "name": "finished: NULs around the journal's JSON", "journal": "\u0000{\"id\":\"a1\"}\u0000\u0000", "mark": "a1", "state": "finished" },
+    { "name": "finished: a comment and a trailing comma in the journal", "journal": "{/* by hand */\"id\":\"a1\",}", "mark": "a1", "state": "finished" },
+    { "name": "cut: no mark", "journal": "{\"id\":\"a1\",\"started\":true}", "mark": null, "state": "cut" },
+    { "name": "cut: an empty mark", "journal": "{\"id\":\"a1\"}", "mark": "", "state": "cut" },
+    { "name": "cut: the mark of another swap", "journal": "{\"id\":\"a1\"}", "mark": "b2", "state": "cut" },
+    { "name": "cut: a directory named like the mark", "journal": "{\"id\":\"a1\"}", "markIsDirectory": true, "state": "cut" },
+    { "name": "cut: a journal with no id", "journal": "{\"previous\":{}}", "mark": "", "state": "cut" },
+    { "name": "cut: a null id", "journal": "{\"id\":null}", "mark": "", "state": "cut" },
+    { "name": "cut: an empty id", "journal": "{\"id\":\"\"}", "mark": "", "state": "cut" },
+    { "name": "cut: an empty journal", "journal": "", "mark": null, "state": "cut" },
+    { "name": "cut: a journal of zeros (a crash)", "journal": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000", "mark": null, "state": "cut" },
+    { "name": "cut: a journal of JSON null", "journal": "null", "mark": null, "state": "cut" },
+    { "name": "cut: a journal that is an array", "journal": "[]", "mark": null, "state": "cut" },
+    { "name": "unreadable: not JSON", "journal": "not json", "mark": null, "state": "unreadable" },
+    { "name": "unreadable: a journal cut short", "journal": "{\"id\":\"a1\",", "mark": "a1", "state": "unreadable" },
+    { "name": "unreadable: text after the JSON", "journal": "{\"id\":\"a1\"} x", "mark": "a1", "state": "unreadable" }
+  ]
+}

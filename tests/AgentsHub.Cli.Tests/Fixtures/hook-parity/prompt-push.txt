@@ -1,0 +1,7 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"goal: the parser\nF-3 the parser rule"}}
+## stderr
+## calls
+Heartbeat { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" } }
+Push { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "paths": [ "C:\\work\\sandbox\\src\\Parser.cs" ], "taskIds": [ "DM-12" ], "words": [ "goal", "src/Parser.cs", "docs/a" ], "startsTurn": true, "factRefs": [ "F-3" ], "acks": true, "goal": "fix DM-12 in src/Parser.cs, see F-3 and \"docs/a b.md\" now", "goalReplaces": true, "prompt": "/goal fix DM-12 in src/Parser.cs, see F-3 and \"docs/a b.md\" now" }
+PushAck { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "pushId": "12" }

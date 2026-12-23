@@ -1,0 +1,16 @@
+data dir: C:\ProgramData\AgentsHub
+entries of the data dir:
+  bin\
+  data\
+  failed-swap\
+  install-log.json
+  preflight\
+  preswap\
+  secrets\
+entries of <data dir>\bin:
+  0f1e2d3c\
+  1a2b3c4d\
+  current\ (Junction -> C:\ProgramData\AgentsHub\bin\1a2b3c4d)
+swap journal <data dir>\bin\swap-journal.json: absent
+commit mark <data dir>\bin\swap-journal.json.finished: absent
+install lock <data dir>\install.lock: absent

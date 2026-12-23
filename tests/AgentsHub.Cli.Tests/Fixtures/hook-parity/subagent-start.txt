@@ -1,0 +1,6 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"SubagentStart","additionalContext":"facts[1]{id,text}:\n  F-7,Run builds with nice"}}
+## stderr
+## calls
+Pack { "envelope": { "session": "s-parity/a1", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "brief": "Fix the pipe in src/Pipe.cs for DM-4", "paths": [ "C:\\work\\sandbox\\src\\Pipe.cs" ], "taskIds": [ "DM-4" ], "budgetChars": 1500, "hold": true }
+PushAck { "envelope": { "session": "s-parity/a1", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "pushId": "41" }

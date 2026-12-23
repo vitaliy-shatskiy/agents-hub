@@ -1,0 +1,54 @@
+#!/bin/sh
+# aghub-hook-dispatch-version: 2
+# Hook dispatcher: tools/install-hooks.ps1 installs this file outside every tracked tree, so no incoming branch can replace the
+# hook git runs. A move of refs/heads/main runs main's committed tools/githooks/reference-transaction, never the working-tree copy,
+# which a --ff-only landing has already replaced. Any error reading main's copy refuses the move.
+# AGHUB_MAIN_GATE_SELF=1 tells the hook it is already main's copy, so it does not delegate again.
+[ "$1" = "prepared" ] || { cat >/dev/null; exit 0; }
+input=$(cat)
+case "$input" in *refs/heads/main*) ;; *) exit 0 ;; esac
+values=$(printf '%s\n' "$input" | awk '$3 == "refs/heads/main" { print $2 }')
+[ -n "$values" ] || exit 0
+# Equal to the version line above: the committed hook warns about an older one.
+AGHUB_HOOK_DISPATCH=2
+export AGHUB_HOOK_DISPATCH
+refuse() { echo "main-build-gate (hook dispatcher): $1 - refs/heads/main NOT updated" >&2; exit 1; }
+# A symbolic ref (sent as ref:<target>) would let main follow any branch.
+for v in $values; do
+	len=${#v}
+	case "$v" in *[!0-9a-f]*) len=0 ;; esac
+	[ "$len" -eq 40 ] || [ "$len" -eq 64 ] || refuse "refs/heads/main may only hold a commit id, not '$v'"
+done
+common=$(git rev-parse --path-format=absolute --git-common-dir) || refuse "git common dir not found"
+# main-gated exists once main's committed hook has judged a move. From then on main without that hook is refused: otherwise
+# deleting and re-creating main would let a branch's own copy judge it.
+gated="$common/hooks-dispatch/main-gated"
+cur=$(git rev-parse -q --verify refs/heads/main)
+listed=""
+if [ -n "$cur" ]; then
+	listed=$(git ls-tree "$cur" -- tools/githooks/reference-transaction) || refuse "main's tree is not readable"
+fi
+if [ -n "$listed" ]; then
+	case "$listed" in *" blob "*) ;; *) refuse "main's tools/githooks/reference-transaction is not a file" ;; esac
+	[ -f "$gated" ] || : >"$gated" 2>/dev/null
+	hook="$common/main-gate-hook-$$.sh"
+	trap 'rm -f "$hook"' EXIT
+	trap 'exit 1' HUP INT TERM
+	git show "$cur:tools/githooks/reference-transaction" >"$hook" || refuse "main's hook is not readable"
+	printf '%s\n' "$input" | AGHUB_MAIN_GATE_SELF=1 sh "$hook" "$@"
+	exit $?
+fi
+if [ -f "$gated" ]; then
+	# A deletion or the same value again (pack-refs) is no move.
+	moves=""
+	for v in $values; do [ -z "${v#"${v%%[!0]*}"}" ] || [ "$v" = "$cur" ] || moves=1; done
+	[ -n "$moves" ] || exit 0
+	[ -n "$AGHUB_SKIP_MAIN_GATE" ] || refuse "main has no committed tools/githooks/reference-transaction (deleted, or a landing removed it) after it was gated. Emergency: AGHUB_SKIP_MAIN_GATE=<reason>"
+	printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(printf '%s' "$values" | tail -n 1)" "skipped (hook dispatcher, main without its hook): $AGHUB_SKIP_MAIN_GATE" >>"$common/main-gate.log"
+	echo "main-build-gate (hook dispatcher): SKIPPED, main has no committed hook (AGHUB_SKIP_MAIN_GATE: $AGHUB_SKIP_MAIN_GATE), logged" >&2
+	exit 0
+fi
+# Bootstrap: main was never gated and has no committed hook yet.
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+[ -f "$root/tools/githooks/reference-transaction" ] || exit 0
+printf '%s\n' "$input" | AGHUB_MAIN_GATE_SELF=1 sh "$root/tools/githooks/reference-transaction" "$@"

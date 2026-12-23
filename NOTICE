@@ -1,0 +1,22 @@
+Agents Hub
+https://github.com/vitaliy-shatskiy/agents-hub
+
+Copyright 2026 Vitaliy Shatskiy
+
+Licensed under the Apache License, Version 2.0. The licence text is in LICENSE.
+
+This repository bundles third-party assets. Each stays under its own licence:
+
+JetBrains Mono
+  Files: web/design-system/fonts/JetBrainsMono-Regular.woff2, JetBrainsMono-Medium.woff2, JetBrainsMono-Bold.woff2
+  Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
+  Licence: SIL Open Font License 1.1, licenses/JetBrainsMono-OFL.txt
+  Changes: the vertical metrics (hhea and OS/2 ascender, descender and line gap) are set to 1079 / -251 / 0 per
+  1000 units, and the version string records it. Glyphs and widths are unchanged.
+
+@jetbrains/icons 5.23.4
+  Files: the icon drawings embedded in web/design-system/components/bundle.js
+  Copyright 2010-2017 JetBrains s.r.o. (https://github.com/JetBrains/icons)
+  Licence: Apache License 2.0, licenses/icons-Apache-2.0.txt
+  Changes: the SVG drawings are stored as strings and drawn in currentColor. The icons "briefcase", "leaf"
+  and "arrow-up-right" are not from this set; they were drawn for this project.

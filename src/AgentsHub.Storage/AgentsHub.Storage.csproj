@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- the backup's test seam -->
+        <InternalsVisibleTo Include="AgentsHub.Ubt.Tests"/>
+        <!-- the NUL text rebinding, checked on a command of its own -->
+        <InternalsVisibleTo Include="AgentsHub.Storage.Tests"/>
+        <!-- ChildStarts.IsWaiting: the gate tests see a start wait -->
+        <InternalsVisibleTo Include="AgentsHub.Graph.Tests"/>
+        <InternalsVisibleTo Include="AgentsHub.EndToEnd.Tests"/>
+    </ItemGroup>
+</Project>

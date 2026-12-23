@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+        <!-- hundreds of in-process hubs allocate fast on many threads; one workstation GC heap pauses every test thread per collection -->
+        <ServerGarbageCollection>true</ServerGarbageCollection>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="xunit.v3"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.TestSupport\AgentsHub.TestSupport.csproj"/>
+        <ProjectReference Include="..\..\src\Modules\AgentsHub.Memory\AgentsHub.Memory.csproj"/>
+        <!-- for the metadata scan of SourceScanTests, which loads every module -->
+        <ProjectReference Include="..\..\src\Modules\AgentsHub.Search\AgentsHub.Search.csproj"/>
+        <ProjectReference Include="..\..\src\Modules\AgentsHub.Atlas\AgentsHub.Atlas.csproj"/>
+        <ProjectReference Include="..\..\src\Modules\AgentsHub.Scheduling\AgentsHub.Scheduling.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <None Include="Fixtures\**\*.md" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit"/>
+        <Using Include="AgentsHub.Storage"/>
+        <Using Include="AgentsHub.TestSupport"/>
+    </ItemGroup>
+</Project>

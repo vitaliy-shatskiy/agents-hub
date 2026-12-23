@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Output formats (TOON) the CLI and the modules print. No package and no project references: a module may not reach a
+         network package (D30), so this cannot live in Contracts, and the CLI may not reach the database layer (Storage). -->
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="xunit.v3"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.TestSupport\AgentsHub.TestSupport.csproj"/>
+        <ProjectReference Include="..\..\src\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\..\src\Modules\AgentsHub.Sessions\AgentsHub.Sessions.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit"/>
+        <Using Include="Microsoft.Extensions.Time.Testing"/>
+        <Using Include="AgentsHub.Contracts"/>
+        <Using Include="AgentsHub.Formats"/>
+        <Using Include="AgentsHub.Storage"/>
+        <Using Include="AgentsHub.TestSupport"/>
+        <Using Include="AgentsHub.Sessions"/>
+        <Using Include="AgentsHub.Ubt"/>
+        <Using Include="AgentsHub.Ubt.Domain"/>
+    </ItemGroup>
+</Project>

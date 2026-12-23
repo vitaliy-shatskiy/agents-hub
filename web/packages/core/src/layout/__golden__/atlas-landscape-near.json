@@ -1,0 +1,3103 @@
+{
+ "width": 1632,
+ "height": 8644,
+ "groups": [
+  {
+   "id": "g:00",
+   "box": {
+    "x": 72,
+    "y": 72,
+    "w": 256,
+    "h": 2956
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 43,
+   "band": 0
+  },
+  {
+   "id": "g:04",
+   "box": {
+    "x": 352,
+    "y": 72,
+    "w": 256,
+    "h": 2684
+   },
+   "titleBox": {
+    "x": 364,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 39,
+   "band": 0
+  },
+  {
+   "id": "g:08",
+   "box": {
+    "x": 632,
+    "y": 72,
+    "w": 256,
+    "h": 3092
+   },
+   "titleBox": {
+    "x": 644,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 45,
+   "band": 0
+  },
+  {
+   "id": "g:12",
+   "box": {
+    "x": 912,
+    "y": 72,
+    "w": 256,
+    "h": 2684
+   },
+   "titleBox": {
+    "x": 924,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 39,
+   "band": 0
+  },
+  {
+   "id": "g:01",
+   "box": {
+    "x": 72,
+    "y": 3352,
+    "w": 480,
+    "h": 1392
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 3354,
+    "w": 92,
+    "h": 20
+   },
+   "type": "fact",
+   "count": 39,
+   "band": 1
+  },
+  {
+   "id": "g:05",
+   "box": {
+    "x": 576,
+    "y": 3352,
+    "w": 480,
+    "h": 1528
+   },
+   "titleBox": {
+    "x": 588,
+    "y": 3354,
+    "w": 92,
+    "h": 20
+   },
+   "type": "fact",
+   "count": 44,
+   "band": 1
+  },
+  {
+   "id": "g:09",
+   "box": {
+    "x": 1080,
+    "y": 3352,
+    "w": 480,
+    "h": 1324
+   },
+   "titleBox": {
+    "x": 1092,
+    "y": 3354,
+    "w": 92,
+    "h": 20
+   },
+   "type": "fact",
+   "count": 38,
+   "band": 1
+  },
+  {
+   "id": "g:02",
+   "box": {
+    "x": 72,
+    "y": 5028,
+    "w": 480,
+    "h": 1528
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 5030,
+    "w": 92,
+    "h": 20
+   },
+   "type": "card",
+   "count": 43,
+   "band": 2
+  },
+  {
+   "id": "g:06",
+   "box": {
+    "x": 576,
+    "y": 5028,
+    "w": 480,
+    "h": 1460
+   },
+   "titleBox": {
+    "x": 588,
+    "y": 5030,
+    "w": 92,
+    "h": 20
+   },
+   "type": "card",
+   "count": 42,
+   "band": 2
+  },
+  {
+   "id": "g:10",
+   "box": {
+    "x": 1080,
+    "y": 5028,
+    "w": 480,
+    "h": 1324
+   },
+   "titleBox": {
+    "x": 1092,
+    "y": 5030,
+    "w": 92,
+    "h": 20
+   },
+   "type": "card",
+   "count": 37,
+   "band": 2
+  },
+  {
+   "id": "g:03",
+   "box": {
+    "x": 72,
+    "y": 6704,
+    "w": 480,
+    "h": 1120
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 6706,
+    "w": 92,
+    "h": 20
+   },
+   "type": "rule",
+   "count": 32,
+   "band": 3
+  },
+  {
+   "id": "g:07",
+   "box": {
+    "x": 576,
+    "y": 6704,
+    "w": 480,
+    "h": 1732
+   },
+   "titleBox": {
+    "x": 588,
+    "y": 6706,
+    "w": 92,
+    "h": 20
+   },
+   "type": "rule",
+   "count": 50,
+   "band": 3
+  },
+  {
+   "id": "g:11",
+   "box": {
+    "x": 1080,
+    "y": 6704,
+    "w": 480,
+    "h": 1392
+   },
+   "titleBox": {
+    "x": 1092,
+    "y": 6706,
+    "w": 92,
+    "h": 20
+   },
+   "type": "rule",
+   "count": 39,
+   "band": 3
+  }
+ ],
+ "counts": {
+  "nodes": {
+   "total": 530,
+   "drawn": 530,
+   "piled": 0,
+   "stacked": 0,
+   "piles": 0,
+   "byType": {
+    "agent": 88,
+    "card": 87,
+    "fact": 93,
+    "rule": 78,
+    "skill": 92,
+    "task": 92
+   }
+  },
+  "edges": {
+   "total": 737,
+   "lines": 40,
+   "drawn": 0,
+   "aggregated": 341,
+   "held": {
+    "jump": 289,
+    "inside": 50,
+    "cap": 17,
+    "offPath": 0,
+    "quiet": 40
+   }
+  }
+ },
+ "lines": [
+  {
+   "id": "group:g:00|group:g:01",
+   "ids": [
+    "e:0316",
+    "e:0545",
+    "e:0589",
+    "e:0720",
+    "e:0727",
+    "e:0732"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     3352
+    ],
+    [
+     532,
+     3268
+    ],
+    [
+     292,
+     3268
+    ],
+    [
+     292,
+     3028
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     3308
+    ],
+    "to": [
+     532,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:01|quiet",
+   "ids": [
+    "e:0050",
+    "e:0329"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:01",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     3352
+    ],
+    [
+     532,
+     3268
+    ],
+    [
+     300,
+     3268
+    ],
+    [
+     300,
+     3028
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     3308
+    ],
+    "to": [
+     532,
+     3352
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:00|group:g:04",
+   "ids": [
+    "e:0027",
+    "e:0071",
+    "e:0169",
+    "e:0192",
+    "e:0337",
+    "e:0355",
+    "e:0485",
+    "e:0609",
+    "e:0626",
+    "e:0723"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:04",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     3028
+    ],
+    [
+     308,
+     3180
+    ],
+    [
+     588,
+     3180
+    ],
+    [
+     588,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     3180
+    ],
+    "to": [
+     580,
+     3180
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:05",
+   "ids": [
+    "e:0031",
+    "e:0086",
+    "e:0117",
+    "e:0327",
+    "e:0447",
+    "e:0635"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     3352
+    ],
+    [
+     1036,
+     3276
+    ],
+    [
+     316,
+     3276
+    ],
+    [
+     316,
+     3028
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     3308
+    ],
+    "to": [
+     1036,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:08",
+   "ids": [
+    "e:0022",
+    "e:0417",
+    "e:0473",
+    "e:0502",
+    "e:0514",
+    "e:0530",
+    "e:0606",
+    "e:0661",
+    "e:0693"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:08",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     3028
+    ],
+    [
+     308,
+     3212
+    ],
+    [
+     868,
+     3212
+    ],
+    [
+     868,
+     3164
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     3212
+    ],
+    "to": [
+     860,
+     3212
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:08|quiet",
+   "ids": [
+    "e:0436"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:08",
+   "type": "links",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     3028
+    ],
+    [
+     308,
+     3220
+    ],
+    [
+     868,
+     3220
+    ],
+    [
+     868,
+     3164
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     3220
+    ],
+    "to": [
+     860,
+     3220
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:00|group:g:09",
+   "ids": [
+    "e:0040",
+    "e:0095",
+    "e:0163",
+    "e:0348",
+    "e:0383"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     3352
+    ],
+    [
+     1540,
+     3260
+    ],
+    [
+     324,
+     3260
+    ],
+    [
+     324,
+     3028
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     3308
+    ],
+    "to": [
+     1540,
+     3352
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:12",
+   "ids": [
+    "e:0098",
+    "e:0195",
+    "e:0255",
+    "e:0360",
+    "e:0411",
+    "e:0416",
+    "e:0556",
+    "e:0561",
+    "e:0604",
+    "e:0667",
+    "e:0699"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:12",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     3028
+    ],
+    [
+     308,
+     3236
+    ],
+    [
+     1148,
+     3236
+    ],
+    [
+     1148,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     3236
+    ],
+    "to": [
+     1140,
+     3236
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:12|quiet",
+   "ids": [
+    "e:0262"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:12",
+   "type": "links",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     3028
+    ],
+    [
+     308,
+     3244
+    ],
+    [
+     1148,
+     3244
+    ],
+    [
+     1148,
+     2756
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     3244
+    ],
+    "to": [
+     1140,
+     3244
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:01|group:g:02",
+   "ids": [
+    "e:0006",
+    "e:0049",
+    "e:0203",
+    "e:0306",
+    "e:0392",
+    "e:0396",
+    "e:0480",
+    "e:0529",
+    "e:0659",
+    "e:0717"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     5028
+    ],
+    [
+     532,
+     4936
+    ],
+    [
+     516,
+     4936
+    ],
+    [
+     516,
+     4744
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     4984
+    ],
+    "to": [
+     532,
+     5028
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:06",
+   "ids": [
+    "e:0199",
+    "e:0304",
+    "e:0314",
+    "e:0324",
+    "e:0338",
+    "e:0434",
+    "e:0499",
+    "e:0541"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     5028
+    ],
+    [
+     1036,
+     4952
+    ],
+    [
+     524,
+     4952
+    ],
+    [
+     524,
+     4744
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     4984
+    ],
+    "to": [
+     1036,
+     5028
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:09",
+   "ids": [
+    "e:0101",
+    "e:0158",
+    "e:0331",
+    "e:0446",
+    "e:0457",
+    "e:0624"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     4744
+    ],
+    [
+     532,
+     4912
+    ],
+    [
+     1540,
+     4912
+    ],
+    [
+     1540,
+     4676
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     4912
+    ],
+    "to": [
+     1532,
+     4912
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:03",
+   "ids": [
+    "e:0057",
+    "e:0139",
+    "e:0227",
+    "e:0233",
+    "e:0271",
+    "e:0326",
+    "e:0385",
+    "e:0421",
+    "e:0474",
+    "e:0496",
+    "e:0610",
+    "e:0652",
+    "e:0708",
+    "e:0722"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6612
+    ],
+    [
+     516,
+     6612
+    ],
+    [
+     516,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     516,
+     6660
+    ],
+    "to": [
+     516,
+     6704
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:06",
+   "ids": [
+    "e:0063",
+    "e:0067",
+    "e:0073",
+    "e:0131",
+    "e:0197",
+    "e:0268",
+    "e:0312",
+    "e:0346",
+    "e:0377",
+    "e:0492",
+    "e:0493",
+    "e:0515",
+    "e:0578",
+    "e:0579",
+    "e:0647",
+    "e:0681",
+    "e:0688"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6572
+    ],
+    [
+     1036,
+     6572
+    ],
+    [
+     1036,
+     6488
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     6572
+    ],
+    "to": [
+     1028,
+     6572
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:02|group:g:07",
+   "ids": [
+    "e:0011",
+    "e:0186",
+    "e:0257",
+    "e:0298",
+    "e:0409",
+    "e:0520",
+    "e:0551",
+    "e:0576",
+    "e:0595",
+    "e:0598",
+    "e:0705",
+    "e:0716"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6612
+    ],
+    [
+     1020,
+     6612
+    ],
+    [
+     1020,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1020,
+     6660
+    ],
+    "to": [
+     1020,
+     6704
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:10",
+   "ids": [
+    "e:0119",
+    "e:0124",
+    "e:0247",
+    "e:0497",
+    "e:0537"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6596
+    ],
+    [
+     1540,
+     6596
+    ],
+    [
+     1540,
+     6352
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     6596
+    ],
+    "to": [
+     1532,
+     6596
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:11",
+   "ids": [
+    "e:0115",
+    "e:0149",
+    "e:0237",
+    "e:0251",
+    "e:0332",
+    "e:0460",
+    "e:0471",
+    "e:0608",
+    "e:0682",
+    "e:0714"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6612
+    ],
+    [
+     1524,
+     6612
+    ],
+    [
+     1524,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1524,
+     6660
+    ],
+    "to": [
+     1524,
+     6704
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:01",
+   "ids": [
+    "e:0005",
+    "e:0008",
+    "e:0081",
+    "e:0122",
+    "e:0150",
+    "e:0352",
+    "e:0379",
+    "e:0404",
+    "e:0597",
+    "e:0643"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     3352
+    ],
+    [
+     532,
+     3268
+    ],
+    [
+     572,
+     3268
+    ],
+    [
+     572,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     3308
+    ],
+    "to": [
+     532,
+     3352
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:04|group:g:05",
+   "ids": [
+    "e:0019",
+    "e:0033",
+    "e:0054",
+    "e:0285",
+    "e:0315",
+    "e:0334",
+    "e:0347",
+    "e:0393",
+    "e:0449",
+    "e:0464",
+    "e:0500",
+    "e:0638"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     3352
+    ],
+    [
+     1036,
+     3276
+    ],
+    [
+     580,
+     3276
+    ],
+    [
+     580,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     3308
+    ],
+    "to": [
+     1036,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:08",
+   "ids": [
+    "e:0128",
+    "e:0317",
+    "e:0431",
+    "e:0531",
+    "e:0586",
+    "e:0599",
+    "e:0617"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:08",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     588,
+     2756
+    ],
+    [
+     588,
+     3188
+    ],
+    [
+     868,
+     3188
+    ],
+    [
+     868,
+     3164
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     596,
+     3188
+    ],
+    "to": [
+     860,
+     3188
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:08|quiet",
+   "ids": [
+    "e:0274"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:08",
+   "type": "links",
+   "kind": "bracket",
+   "points": [
+    [
+     588,
+     2756
+    ],
+    [
+     588,
+     3196
+    ],
+    [
+     868,
+     3196
+    ],
+    [
+     868,
+     3164
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     596,
+     3196
+    ],
+    "to": [
+     860,
+     3196
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:04|group:g:09",
+   "ids": [
+    "e:0041",
+    "e:0153",
+    "e:0166",
+    "e:0269",
+    "e:0290",
+    "e:0394",
+    "e:0616",
+    "e:0698"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     3352
+    ],
+    [
+     1540,
+     3260
+    ],
+    [
+     596,
+     3260
+    ],
+    [
+     596,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     3308
+    ],
+    "to": [
+     1540,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:09|quiet",
+   "ids": [
+    "e:0674",
+    "e:0724"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     3352
+    ],
+    [
+     1540,
+     3260
+    ],
+    [
+     604,
+     3260
+    ],
+    [
+     604,
+     2756
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     3308
+    ],
+    "to": [
+     1540,
+     3352
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:04|group:g:12",
+   "ids": [
+    "e:0052",
+    "e:0077",
+    "e:0623",
+    "e:0655",
+    "e:0657",
+    "e:0675"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:12",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     588,
+     2756
+    ],
+    [
+     588,
+     3228
+    ],
+    [
+     1148,
+     3228
+    ],
+    [
+     1148,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     596,
+     3228
+    ],
+    "to": [
+     1140,
+     3228
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:05|group:g:02",
+   "ids": [
+    "e:0058",
+    "e:0103",
+    "e:0214",
+    "e:0234",
+    "e:0242",
+    "e:0270",
+    "e:0344",
+    "e:0381",
+    "e:0478",
+    "e:0528",
+    "e:0658",
+    "e:0669",
+    "e:0704"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     5028
+    ],
+    [
+     532,
+     4936
+    ],
+    [
+     1020,
+     4936
+    ],
+    [
+     1020,
+     4880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     4984
+    ],
+    "to": [
+     532,
+     5028
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:05|group:g:09",
+   "ids": [
+    "e:0279",
+    "e:0301",
+    "e:0336",
+    "e:0420",
+    "e:0440",
+    "e:0448",
+    "e:0532",
+    "e:0568",
+    "e:0695",
+    "e:0696"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     4880
+    ],
+    [
+     1036,
+     4904
+    ],
+    [
+     1540,
+     4904
+    ],
+    [
+     1540,
+     4676
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     4904
+    ],
+    "to": [
+     1532,
+     4904
+    ]
+   }
+  },
+  {
+   "id": "group:g:05|group:g:10",
+   "ids": [
+    "e:0090",
+    "e:0200",
+    "e:0201",
+    "e:0373",
+    "e:0390",
+    "e:0410",
+    "e:0413",
+    "e:0560",
+    "e:0653",
+    "e:0702"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     5028
+    ],
+    [
+     1540,
+     4944
+    ],
+    [
+     1052,
+     4944
+    ],
+    [
+     1052,
+     4880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     4984
+    ],
+    "to": [
+     1540,
+     5028
+    ]
+   }
+  },
+  {
+   "id": "group:g:06|group:g:03",
+   "ids": [
+    "e:0097",
+    "e:0144",
+    "e:0376",
+    "e:0571",
+    "e:0591"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     6488
+    ],
+    [
+     1036,
+     6628
+    ],
+    [
+     524,
+     6628
+    ],
+    [
+     524,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     524,
+     6660
+    ],
+    "to": [
+     524,
+     6704
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:06|group:g:07",
+   "ids": [
+    "e:0056",
+    "e:0087",
+    "e:0295",
+    "e:0506",
+    "e:0544",
+    "e:0603",
+    "e:0642"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     6488
+    ],
+    [
+     1036,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     6660
+    ],
+    "to": [
+     1036,
+     6704
+    ]
+   }
+  },
+  {
+   "id": "group:g:06|group:g:07|quiet",
+   "ids": [
+    "e:0100",
+    "e:0735"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     6488
+    ],
+    [
+     1036,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     6660
+    ],
+    "to": [
+     1036,
+     6704
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:06|group:g:11",
+   "ids": [
+    "e:0012",
+    "e:0083",
+    "e:0088",
+    "e:0093",
+    "e:0137",
+    "e:0223",
+    "e:0504",
+    "e:0508",
+    "e:0510",
+    "e:0548",
+    "e:0585",
+    "e:0664"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     6488
+    ],
+    [
+     1036,
+     6628
+    ],
+    [
+     1540,
+     6628
+    ],
+    [
+     1540,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     6660
+    ],
+    "to": [
+     1540,
+     6704
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:07|group:g:11",
+   "ids": [
+    "e:0194",
+    "e:0283",
+    "e:0286",
+    "e:0361",
+    "e:0395",
+    "e:0719"
+   ],
+   "a": "group:g:07",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     8436
+    ],
+    [
+     1036,
+     8460
+    ],
+    [
+     1540,
+     8460
+    ],
+    [
+     1540,
+     8096
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     8460
+    ],
+    "to": [
+     1532,
+     8460
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:08|group:g:01",
+   "ids": [
+    "e:0034",
+    "e:0130",
+    "e:0224",
+    "e:0422",
+    "e:0700",
+    "e:0739"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     3352
+    ],
+    [
+     532,
+     3268
+    ],
+    [
+     852,
+     3268
+    ],
+    [
+     852,
+     3164
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     3308
+    ],
+    "to": [
+     532,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:05",
+   "ids": [
+    "e:0155",
+    "e:0178",
+    "e:0206",
+    "e:0481",
+    "e:0482",
+    "e:0527",
+    "e:0555",
+    "e:0567",
+    "e:0630",
+    "e:0703"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     3352
+    ],
+    [
+     1036,
+     3276
+    ],
+    [
+     860,
+     3276
+    ],
+    [
+     860,
+     3164
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     3308
+    ],
+    "to": [
+     1036,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:09",
+   "ids": [
+    "e:0105",
+    "e:0116",
+    "e:0133",
+    "e:0240",
+    "e:0244",
+    "e:0313",
+    "e:0465",
+    "e:0684",
+    "e:0715"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     3352
+    ],
+    [
+     1540,
+     3260
+    ],
+    [
+     876,
+     3260
+    ],
+    [
+     876,
+     3164
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     3308
+    ],
+    "to": [
+     1540,
+     3352
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:08|group:g:12",
+   "ids": [
+    "e:0064",
+    "e:0082",
+    "e:0123",
+    "e:0187",
+    "e:0291",
+    "e:0424",
+    "e:0512",
+    "e:0602"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:12",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     868,
+     3164
+    ],
+    [
+     868,
+     3204
+    ],
+    [
+     1148,
+     3204
+    ],
+    [
+     1148,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     876,
+     3204
+    ],
+    "to": [
+     1140,
+     3204
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:02",
+   "ids": [
+    "e:0024",
+    "e:0030",
+    "e:0152",
+    "e:0254",
+    "e:0356",
+    "e:0590",
+    "e:0601",
+    "e:0634"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     5028
+    ],
+    [
+     532,
+     4936
+    ],
+    [
+     1524,
+     4936
+    ],
+    [
+     1524,
+     4676
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     4984
+    ],
+    "to": [
+     532,
+     5028
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:06",
+   "ids": [
+    "e:0007",
+    "e:0009",
+    "e:0104",
+    "e:0212",
+    "e:0281",
+    "e:0351",
+    "e:0677"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     5028
+    ],
+    [
+     1036,
+     4952
+    ],
+    [
+     1548,
+     4952
+    ],
+    [
+     1548,
+     4676
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     4984
+    ],
+    "to": [
+     1036,
+     5028
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:09|group:g:10",
+   "ids": [
+    "e:0121",
+    "e:0249",
+    "e:0359",
+    "e:0401",
+    "e:0425",
+    "e:0479",
+    "e:0631"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     5028
+    ],
+    [
+     1540,
+     4944
+    ],
+    [
+     1556,
+     4944
+    ],
+    [
+     1556,
+     4676
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     4984
+    ],
+    "to": [
+     1540,
+     5028
+    ]
+   }
+  },
+  {
+   "id": "group:g:10|group:g:07",
+   "ids": [
+    "e:0074",
+    "e:0109",
+    "e:0134",
+    "e:0151",
+    "e:0156",
+    "e:0167",
+    "e:0189",
+    "e:0278",
+    "e:0287",
+    "e:0289",
+    "e:0475",
+    "e:0488",
+    "e:0580",
+    "e:0581"
+   ],
+   "a": "group:g:10",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     6352
+    ],
+    [
+     1540,
+     6620
+    ],
+    [
+     1044,
+     6620
+    ],
+    [
+     1044,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     6660
+    ],
+    "to": [
+     1044,
+     6704
+    ]
+   }
+  },
+  {
+   "id": "group:g:10|group:g:07|quiet",
+   "ids": [
+    "e:0179",
+    "e:0557"
+   ],
+   "a": "group:g:10",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     6352
+    ],
+    [
+     1540,
+     6620
+    ],
+    [
+     1052,
+     6620
+    ],
+    [
+     1052,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1052,
+     6660
+    ],
+    "to": [
+     1052,
+     6704
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:12|group:g:01",
+   "ids": [
+    "e:0004",
+    "e:0026",
+    "e:0165",
+    "e:0218",
+    "e:0365"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     3352
+    ],
+    [
+     532,
+     3268
+    ],
+    [
+     1132,
+     3268
+    ],
+    [
+     1132,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     3308
+    ],
+    "to": [
+     532,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:05",
+   "ids": [
+    "e:0211",
+    "e:0256",
+    "e:0292",
+    "e:0340",
+    "e:0374",
+    "e:0439",
+    "e:0620",
+    "e:0706"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     3352
+    ],
+    [
+     1036,
+     3276
+    ],
+    [
+     1140,
+     3276
+    ],
+    [
+     1140,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     3308
+    ],
+    "to": [
+     1036,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:09",
+   "ids": [
+    "e:0099",
+    "e:0168",
+    "e:0191",
+    "e:0207",
+    "e:0494",
+    "e:0525",
+    "e:0614",
+    "e:0694"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     3352
+    ],
+    [
+     1540,
+     3260
+    ],
+    [
+     1156,
+     3260
+    ],
+    [
+     1156,
+     2756
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     3308
+    ],
+    "to": [
+     1540,
+     3352
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:05",
+   "ids": [
+    "e:0180",
+    "e:0371",
+    "e:0453",
+    "e:0490",
+    "e:0593"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     4744
+    ],
+    [
+     532,
+     4896
+    ],
+    [
+     1036,
+     4896
+    ],
+    [
+     1036,
+     4880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     4896
+    ],
+    "to": [
+     1028,
+     4896
+    ]
+   }
+  },
+  {
+   "id": "group:g:03|group:g:11",
+   "ids": [
+    "e:0014",
+    "e:0245",
+    "e:0407",
+    "e:0487",
+    "e:0534"
+   ],
+   "a": "group:g:03",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     7824
+    ],
+    [
+     532,
+     8476
+    ],
+    [
+     1540,
+     8476
+    ],
+    [
+     1540,
+     8096
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     8476
+    ],
+    "to": [
+     1532,
+     8476
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:06|group:g:10",
+   "ids": [
+    "e:0000",
+    "e:0036",
+    "e:0154",
+    "e:0328",
+    "e:0369",
+    "e:0445"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     6488
+    ],
+    [
+     1036,
+     6588
+    ],
+    [
+     1540,
+     6588
+    ],
+    [
+     1540,
+     6352
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     6588
+    ],
+    "to": [
+     1532,
+     6588
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:02|quiet",
+   "ids": [
+    "e:0501"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:02",
+   "type": "mentions",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     5028
+    ],
+    [
+     532,
+     4936
+    ],
+    [
+     1532,
+     4936
+    ],
+    [
+     1532,
+     4676
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     4984
+    ],
+    "to": [
+     532,
+     5028
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:01|group:g:06|quiet",
+   "ids": [
+    "e:0080"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:06",
+   "type": "cites",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     5028
+    ],
+    [
+     1036,
+     4952
+    ],
+    [
+     540,
+     4952
+    ],
+    [
+     540,
+     4744
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     4984
+    ],
+    "to": [
+     1036,
+     5028
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:01|group:g:09|quiet",
+   "ids": [
+    "e:0264",
+    "e:0400"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     4744
+    ],
+    [
+     532,
+     4920
+    ],
+    [
+     1540,
+     4920
+    ],
+    [
+     1540,
+     4676
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     4920
+    ],
+    "to": [
+     1532,
+     4920
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:02|group:g:11|quiet",
+   "ids": [
+    "e:0707"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:11",
+   "type": "cites",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6612
+    ],
+    [
+     1532,
+     6612
+    ],
+    [
+     1532,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1532,
+     6660
+    ],
+    "to": [
+     1532,
+     6704
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:02|group:g:06|quiet",
+   "ids": [
+    "e:0118"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:06",
+   "type": "blocks",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6580
+    ],
+    [
+     1036,
+     6580
+    ],
+    [
+     1036,
+     6488
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     6580
+    ],
+    "to": [
+     1028,
+     6580
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:02|group:g:07|quiet",
+   "ids": [
+    "e:0384"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:07",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     6556
+    ],
+    [
+     532,
+     6612
+    ],
+    [
+     1028,
+     6612
+    ],
+    [
+     1028,
+     6704
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1028,
+     6660
+    ],
+    "to": [
+     1028,
+     6704
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:05|group:g:02|quiet",
+   "ids": [
+    "e:0028"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:02",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     5028
+    ],
+    [
+     532,
+     4936
+    ],
+    [
+     1028,
+     4936
+    ],
+    [
+     1028,
+     4880
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     4984
+    ],
+    "to": [
+     532,
+     5028
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:06|group:g:03|quiet",
+   "ids": [
+    "e:0509"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:03",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     6488
+    ],
+    [
+     1036,
+     6628
+    ],
+    [
+     532,
+     6628
+    ],
+    [
+     532,
+     6704
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     6660
+    ],
+    "to": [
+     532,
+     6704
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:07|group:g:11|quiet",
+   "ids": [
+    "e:0272"
+   ],
+   "a": "group:g:07",
+   "b": "group:g:11",
+   "type": "blocks",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     8436
+    ],
+    [
+     1036,
+     8468
+    ],
+    [
+     1540,
+     8468
+    ],
+    [
+     1540,
+     8096
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     8468
+    ],
+    "to": [
+     1532,
+     8468
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:09|group:g:06|quiet",
+   "ids": [
+    "e:0518"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:06",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     5028
+    ],
+    [
+     1036,
+     4952
+    ],
+    [
+     1548,
+     4952
+    ],
+    [
+     1548,
+     4676
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     4984
+    ],
+    "to": [
+     1036,
+     5028
+    ]
+   },
+   "quiet": true
+  }
+ ]
+}

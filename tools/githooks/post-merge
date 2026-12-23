@@ -1,0 +1,14 @@
+#!/bin/sh
+# Asks the hub to refresh the Atlas in the background; never fails or slows the git command. AGHUB_NO_ATLAS_REFRESH=<any value>
+# turns it off.
+[ -z "$AGHUB_NO_ATLAS_REFRESH" ] || exit 0
+root=$(git rev-parse --show-toplevel 2>/dev/null) || exit 0
+# The main checkout only: linked worktrees share core.hooksPath, and the hub never reads a worktree.
+[ "$(git rev-parse --git-dir 2>/dev/null)" = "$(git rev-parse --git-common-dir 2>/dev/null)" ] || exit 0
+command -v aghub >/dev/null 2>&1 || exit 0
+[ -d "$root/docs/diagrams" ] || exit 0
+# Bounds the log at 200 KB.
+log="$root/docs/diagrams/landscape.log"
+if [ -f "$log" ] && [ "$(wc -c <"$log")" -gt 204800 ]; then : >"$log"; fi
+( aghub atlas refresh --cwd "$root" >>"$root/docs/diagrams/landscape.log" 2>&1 </dev/null & ) >/dev/null 2>&1
+exit 0

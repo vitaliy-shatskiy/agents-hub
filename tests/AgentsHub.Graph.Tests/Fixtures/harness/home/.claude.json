@@ -1,0 +1,13 @@
+{
+  "numStartups": 12,
+  "projects": {
+    "{{HOME}}/projects/espresso": {
+      "mcpServers": { "bean-stock": { "type": "http", "url": "http://localhost:9000/mcp" } },
+      "disabledMcpServers": ["order-board"]
+    },
+    "{{HOME}}/projects/empty": { "allowedTools": [] }
+  },
+  "mcpServers": {
+    "order-board": { "type": "stdio", "command": "node", "args": ["board.js"], "env": { "BOARD_TOKEN": "not-a-real-token" } }
+  }
+}

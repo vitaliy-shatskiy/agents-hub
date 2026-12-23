@@ -1,0 +1,6 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"capsule: one\ncapsule: two\ngoal: ship the parity test\n"}}
+## stderr
+## calls
+SessionStart { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "source": "compact" }
+AckCapsule { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "lastSeq": "7" }

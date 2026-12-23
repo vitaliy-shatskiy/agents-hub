@@ -1,0 +1,12 @@
+{
+  "solution": {
+    "path": "..\\..\\..\\..\\AgentsHub.slnx",
+    "projects": [
+      "tests\\SiteTokenSeed\\SiteTokenSeed.csproj",
+      "tests\\MemorySeed\\MemorySeed.csproj",
+      "tests\\GraphSeed\\GraphSeed.csproj",
+      "tests\\AtlasSeed\\AtlasSeed.csproj",
+      "src\\AgentsHub.Cli\\AgentsHub.Cli.csproj"
+    ]
+  }
+}

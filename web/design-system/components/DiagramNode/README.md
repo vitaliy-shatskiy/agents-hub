@@ -1,0 +1,27 @@
+# DiagramNode
+
+A box on a diagram: one module, service, agent or task, with an optional category swatch, icon and subtitle.
+
+**You provide:** `title`, optional `subtitle` (`mono` for ids), `icon`, `category` (1 to 8, a `viz-N` slot), `state` (`built` default, `planned`), `selected`, `dimmed`, `diff` (`added`, `removed`, `changed`), `x` / `y` / `width` for absolute placement and `onClick`; on a graph also `current`, `stack`, `tone="warning"`, `clip="middle"` and an `end` node; on a map also `heat` (1 to 5), `tag`, `struck` and `code`; on the phone `touch`; everywhere `flags`.
+
+- Box math: one line 36px = 1 + 9 + 16 + 9 + 1; two lines 52px = 1 + 10 + 16 + 14 + 10 + 1 (title in `heading`, subtitle in `small`); min width 144px; left inset 10px, right `space-12`; `radius-sm`. Place nodes on whole pixels, ideally on the 24px canvas grid.
+- Line style is meaning: a solid 1px `diagram-stroke` border means built, a dashed border means planned. This holds for nodes, groups, edges, lifelines and entity tables alike.
+- States: hover is `diagram-stroke-hover` on `diagram-node-hover`; selected is a 2px `diagram-stroke-selected` outline on `diagram-node-selected` (the same blue as a selected row); dimmed drops the border to `diagram-stroke-dimmed` and the text to `diagram-text-dimmed`.
+- Category is an 8px square swatch in the `viz-N` color before the icon. The node's text stays `text`: series colors never color labels. Always pair the swatch with a `Legend`.
+- `current` marks the node the picture is built around (the focus of a graph explorer): a 2px neutral outline in `diagram-stroke-hover`. It is not the selection: the selected node is blue and fills the inspector; when the focus is selected it keeps a 2px neutral ring outside the blue outline, so the focus never rests on colour alone. No inline icon: the name keeps its room.
+- `stack` draws a second edge behind the box, 4px down and right: the node is a pile of several ("212 tasks"). Its title is the count and the plural; its subtitle says what opens it.
+- `tone="warning"` turns the border and the subtitle to `freshness-check`: a stale fact under a freshness overlay. Say it in the subtitle too ("fact, check") and put the `time` icon as `end`.
+- `clip="middle"` is for file names: the tail is the whole file name when it is 24 characters or fewer (else the last 10), the head shrinks first, and a tail still too wide shrinks from its start so the extension stays (`Playground/…CLAUDE.local.md`, `…ernal-review.ps1`); two files with one prefix stay apart. The default cuts the end; keep the default where the start is what tells two names apart (`review-diff/SKILL.md`).
+- `heat` (1 to 5) is an overlay value on the node: a 4px bar on the left edge in `heat-1` to `heat-5`. Steps 1 and 2 are close to the surface on purpose and keep a `diagram-stroke` hairline, so "none" and "little" are still marks in both themes; steps 3 to 5 reach 3:1 by themselves. Write the number behind the color as `end` ("23 · 1 d ago") and explain the scale in a `Legend` item of kind `heat`; the bar alone is never the only carrier.
+- `tag` is one word in the small uppercase tag style, for a state the line style already carries: `tag="planned"` on a dashed node. On a two-line node it sits after the subtitle and the subtitle is what gets cut; on a one-line node it sits at the end. When the node is too narrow for both, drop the tag before the subtitle becomes unreadable: the dashed border and the legend still say it.
+- `subtitle` may be a node: a row of status icons with counts under a live overlay. Keep it 14px tall and give the words in the tooltip.
+- `struck` strikes the title through in `text-secondary`: the thing is no longer in force (a superseded decision). It is not `diff="removed"`: nothing was deleted, and the node keeps its normal border. `code` sets the title in the mono font, for a path, a table or a method.
+- `touch` makes the node 44px tall, the smallest tap target; the text stays 12px. In a phone picture the first tap selects a node and draws its edges, a tap on the selected node opens its `BottomSheet`.
+- `diff` changes the border color and adds a corner badge with `+`, `-` or `~`; a removed node is also struck through.
+- `flags` are short phrases said after the name: whatever the end slot shows as an icon or chip ("source changed, check", "cited by nothing", "cites the superseded D10", "superseded by D30", "mismatch: Start type declared automatic, observed manual", "work"). The tooltip keeps the long form.
+- The accessible name is built from title, subtitle, "planned", "no longer in force", the diff word and `flags`. Clickable nodes are buttons with `aria-pressed`.
+- Title is a name, at most 24 characters; the subtitle is the type or an id.
+- All diagram primitives are additions: Rider's screenshots contain no diagrams. They use only tokens derived from the Rider palette.
+- `open` (set by `Diagram` when it opens nodes): the Open glyph (`arrow-up-right`, 16px in a 20px box, `icon-muted`) is the last thing in the box on hover, focus and selection; a click on it opens, a click elsewhere selects. Its tooltip is `openTip` ("Open (Enter)").
+
+Markup: `button|div.ah-node(.ah-node--abs)(.ah-node--two)(.ah-node--planned|--selected|--dimmed|--current|--stack|--warning|--struck|--code|--touch)(.ah-node--heat.ah-node--heat-{1..5})(.ah-node--added|--removed|--changed) > span.ah-swatch.ah-viz-{n} + svg + span.ah-node__text > span.ah-node__title + span.ah-node__subline > span.ah-node__sub + span.ah-tag` `+ span.ah-node__diff`.

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- The Windows adapters of the install port against real access lists and links, each test in a temporary folder of its own,
+         without administrator rights. The install verbs on fakes: AgentsHub.Install.Tests, which never references the adapters -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="xunit.v3"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\AgentsHub.Install\AgentsHub.Install.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- compiled in: TestSupport itself brings the core and EF -->
+        <Compile Include="..\AgentsHub.TestSupport\TempDirs.cs" Link="TempDirs.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\TestTimeouts.cs" Link="TestTimeouts.cs"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit"/>
+    </ItemGroup>
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- helpers that need no hub: temp dirs and databases, fakes, the soft passkey; the hub-hosting helpers live in AgentsHub.TestSupport.Hub -->
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"/>
+        <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing"/>
+        <PackageReference Include="System.Formats.Cbor"/>
+        <!-- TestGit carries the integration trait: it starts real git -->
+        <PackageReference Include="xunit.v3.extensibility.core"/>
+        <Using Include="Xunit"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+    </ItemGroup>
+</Project>

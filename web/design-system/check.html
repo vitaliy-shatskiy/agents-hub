@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents Hub - pixel grid check</title>
+<!-- Open this file in the browser you care about. It loads tokens.css and components/bundle.css from this folder,
+     draws a few components as static markup and measures them with the fonts of this machine.
+     "Hxg" in the samples is a tall letter, a low one and one with a tail: text off centre shows to the eye too.
+     Every row must say PASS. The result is also on window.__ahCheck. -->
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components/bundle.css">
+<style>
+  body { padding: 16px; }
+  .wrap { display: flex; flex-direction: column; gap: 10px; width: 700px; max-width: 100%; padding: 16px; background: var(--bg-island); border-radius: var(--radius-xl); }
+  .line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  #report { margin-top: 16px; font: 400 12px/16px var(--font-mono); white-space: pre-wrap; color: var(--text); }
+  #report .bad { color: var(--error-text); }
+  #report .ok { color: var(--success-text); }
+  #report .dim { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<div class="wrap" id="t">
+  <div class="line">
+    <button class="ah-btn" data-m="button"><svg class="ah-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14" rx="2"/></svg><span class="ah-btn__label">Retry Hxg</span><kbd class="ah-kbd" data-m="key cap">R</kbd></button>
+    <button class="ah-btn ah-btn--primary" data-m="primary button"><span class="ah-btn__label">Run task Hxg</span></button>
+    <button class="ah-btn ah-btn--sm" data-m="small button"><span class="ah-btn__label">Small Hxg</span></button>
+    <button class="ah-btn ah-btn--touch" data-m="touch button"><svg class="ah-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="18" height="18" rx="2"/></svg><span class="ah-btn__label">Approve Hxg</span></button>
+  </div>
+  <div class="ah-input" data-m="input" style="width:260px"><svg class="ah-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14" rx="2"/></svg><input class="ah-input__el" value="Filter Hxg tasks" aria-label="Filter"></div>
+  <table class="ah-table">
+    <thead><tr><th data-m="table header" data-row="h">Task Hxg</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="ah-cell--id" data-m="table cell, mono id" data-pair="row1">ah-7f3a Hxg</td><td data-m="table cell, sans" data-pair="row1">Rebuild the code index Hxg</td></tr>
+      <tr><td data-m="table cell with chips"><span class="ah-chip ah-chip--info" data-m="chip"><svg class="ah-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="1" width="10" height="10" rx="2"/></svg><span>in progress Hxg</span></span> <span class="ah-tag" data-m="tag">FIX</span> <span class="ah-priority" data-m="priority"><svg class="ah-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="1" width="10" height="10" rx="2"/></svg>P0</span> <span class="ah-badge" data-m="badge">12</span></td><td></td></tr>
+    </tbody>
+  </table>
+  <ul class="ah-tree" role="tree"><li class="ah-tree__row" data-m="tree row" role="treeitem"><span class="ah-tree__chevron"><svg class="ah-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14" rx="2"/></svg></span><svg class="ah-icon ah-tree__icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14" rx="2"/></svg><span class="ah-tree__label" data-pair="tree">Submodules Hxg</span><span class="ah-tree__meta ah-mono" data-pair="tree">a7f3d8d7 Hxg</span></li></ul>
+  <div class="ah-menu" style="width:240px"><div class="ah-menu__item" data-m="menu item"><span class="ah-menu__icon"><svg class="ah-icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="14" height="14" rx="2"/></svg></span><span class="ah-menu__label">Open diff Hxg</span><span class="ah-menu__kbd">Ctrl+D</span></div></div>
+  <div class="ah-statusbar"><span class="ah-statusbar__item" data-m="status bar item" data-pair="status"><svg class="ah-icon" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="1" width="10" height="10" rx="2"/></svg><span>Hub connected Hxg</span></span><span class="ah-statusbar__item ah-statusbar__item--mono" data-m="status bar item, mono" data-pair="status"><span>00:06:42 Hxg</span></span></div>
+  <dl class="ah-props" style="width:320px"><dt data-pair="props">Commit Hxg</dt><dd class="ah-mono" data-pair="props" data-m="inspector row, mono">a7f3d8d7 Hxg</dd></dl>
+  <div class="ah-sheet__header" data-m="sheet header"><h2 class="ah-sheet__title">Review task Hxg</h2></div>
+  <button class="ah-row ah-row--touch" data-m="touch row"><svg class="ah-icon" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><rect x="1" y="1" width="18" height="18" rx="2"/></svg>Open diff Hxg</button>
+  <div style="font: var(--type-body)" data-line="16">Body line with <span class="ah-mono">mono Hxg</span> inside</div>
+  <div class="ah-prose" data-line="20">Prose line with <span class="ah-mono" style="font-size:12px">mono Hxg</span> inside</div>
+  <div style="font: var(--type-touch)" data-line="22">Touch line with <span class="ah-mono">mono Hxg</span> inside</div>
+  <div style="font: var(--type-code)" data-line="22">code line Hxg</div>
+</div>
+<div id="report">measuring...</div>
+<script>
+// Expected heights come from the tokens; everything else is measured.
+var EXPECT = { 'button': 28, 'primary button': 28, 'small button': 24, 'touch button': 48, 'input': 28, 'table header': 28, 'table cell, mono id': 28, 'table cell, sans': 28, 'table cell with chips': 28,
+  'chip': 20, 'tag': 20, 'priority': 20, 'badge': 16, 'key cap': 16, 'tree row': 24, 'menu item': 24, 'status bar item': 20, 'status bar item, mono': 20, 'sheet header': 48, 'touch row': 48 };
+function run() {
+  var cv = document.createElement('canvas').getContext('2d');
+  var lines = [], fail = 0, rows = [];
+  function W(f) { cv.font = f; return cv.measureText('mmmmiiiiWWll0123').width; }
+  function has(f) { return W('12px "' + f + '", monospace') !== W('12px monospace') || W('12px "' + f + '", serif') !== W('12px serif'); }
+  function text(el, own) {
+    var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), t;
+    while ((t = tw.nextNode())) { if (!t.textContent.trim()) continue; if (own && t.parentElement.closest('[data-m]') !== el) continue; return t; }
+    return null;
+  }
+  function baseline(t) {
+    var cs = getComputedStyle(t.parentElement), rg = document.createRange(); rg.selectNodeContents(t);
+    var rr = rg.getClientRects()[0]; cv.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    var m = cv.measureText('H');
+    return { y: rr.top + m.fontBoundingBoxAscent, cap: m.actualBoundingBoxAscent, top: rr.top, bottom: rr.bottom, font: cs.fontSize + ' ' + cs.fontFamily.split(',')[0].replace(/"/g, ''), asc: m.fontBoundingBoxAscent, desc: m.fontBoundingBoxDescent };
+  }
+  function add(ok, name, detail) { if (!ok) fail++; rows.push({ ok: ok, name: name, detail: detail }); lines.push('<span class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'PASS' : 'FAIL') + '</span>  ' + name + '  <span class="dim">' + detail + '</span>'); }
+  var dpr = window.devicePixelRatio, whole = Math.abs(dpr - Math.round(dpr)) < 0.001;
+  // 1. boxes: height from the token, whole-pixel position, content gaps equal, caps within half a pixel of the center, icon centered
+  document.querySelectorAll('[data-m]').forEach(function (el) {
+    var r = el.getBoundingClientRect(), name = el.dataset.m, want = EXPECT[name], t = text(el, true), bits = [], ok = true;
+    if (want != null) { if (Math.abs(r.height - want) > 0.01) ok = false; bits.push('height ' + r.height + (ok ? '' : ' (want ' + want + ')')); }
+    if (Math.abs(r.top - Math.round(r.top)) > 0.01 && whole) { ok = false; bits.push('top at ' + r.top.toFixed(2)); }
+    if (t && el.tagName !== 'INPUT') {
+      var b = baseline(t), above = b.y - b.cap - r.top, below = r.bottom - b.y;
+      bits.push(b.font + ' ' + b.asc + '+' + b.desc + ', caps ' + above.toFixed(1) + ' above / ' + below.toFixed(1) + ' below');
+      if (Math.abs(above - below) > 1.01) ok = false;
+    }
+    var ic = el.querySelector(':scope > .ah-icon, :scope > span > .ah-icon');
+    if (ic) { var q = ic.getBoundingClientRect(), a = q.top - r.top, c = r.bottom - q.bottom; bits.push('icon ' + q.height + ': ' + a + ' / ' + c); if (Math.abs(a - c) > 0.01) ok = false; }
+    add(ok, name, bits.join('; '));
+  });
+  // 2. mono and sans text in one row share a baseline
+  var pairs = {};
+  document.querySelectorAll('[data-pair]').forEach(function (el) { (pairs[el.dataset.pair] = pairs[el.dataset.pair] || []).push(el); });
+  Object.keys(pairs).forEach(function (k) {
+    var ys = pairs[k].map(function (el) { var b = baseline(text(el, false)); return b.font + ' at ' + b.y.toFixed(2); });
+    var nums = pairs[k].map(function (el) { return baseline(text(el, false)).y; });
+    add(Math.abs(nums[0] - nums[1]) < 0.01, 'same baseline: ' + k, ys.join(' | '));
+  });
+  // 3. a mono word inside a line does not make the line taller
+  document.querySelectorAll('[data-line]').forEach(function (el) {
+    var h = el.getBoundingClientRect().height, want = +el.dataset.line;
+    add(Math.abs(h - want) < 0.01, 'line height: ' + el.textContent.trim().slice(0, 28), h + ' (want ' + want + ')');
+  });
+  cv.font = '12px ' + getComputedStyle(document.body).fontFamily; var sm = cv.measureText('H'), sansM = sm.fontBoundingBoxAscent + '+' + sm.fontBoundingBoxDescent;
+  cv.font = '12px "JetBrains Mono"'; var mm = cv.measureText('H'), monoM = mm.fontBoundingBoxAscent + '+' + mm.fontBoundingBoxDescent;
+  var head = 'Agents Hub pixel grid check: ' + (fail ? '<span class="bad">' + fail + ' FAIL</span>' : '<span class="ok">all ' + rows.length + ' PASS</span>') +
+    '\nfonts: Segoe UI ' + (has('Segoe UI') ? 'present' : 'MISSING (sans falls back, results describe the fallback)') + ', JetBrains Mono ' + (has('JetBrains Mono') ? 'loaded' : 'NOT LOADED') +
+    '\nline metrics at 12px: sans ' + sansM + ', mono ' + monoM + (sansM === monoM ? '' : ' - they differ: the UI font here is not Segoe UI (which is 13+3), so mono and sans baselines can be 1px apart') +
+    '\ndevice pixel ratio ' + dpr + (whole ? '' : ' - zoomed or scaled display: a 1px edge is not a whole device pixel here, judge at 100%') + ', viewport ' + innerWidth + 'px, theme ' + (document.documentElement.dataset.theme || 'dark') + '\n\n';
+  document.getElementById('report').innerHTML = head + lines.join('\n');
+  window.__ahCheck = { fail: fail, total: rows.length, dpr: dpr, sansMetrics: sansM, monoMetrics: monoM, segoe: has('Segoe UI'), mono: has('JetBrains Mono'), rows: rows };
+}
+(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+  // touch the mono faces so they load before measuring
+  var loads = document.fonts && document.fonts.load ? [document.fonts.load('400 12px "JetBrains Mono"'), document.fonts.load('500 11px "JetBrains Mono"')] : [];
+  Promise.all(loads).then(run, run);
+});
+</script>
+</body>
+</html>

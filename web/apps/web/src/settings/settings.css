@@ -1,0 +1,85 @@
+.ah-settings__left {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 300px;
+  min-height: 0;
+}
+.ah-settings__left > .ah-island {
+  flex: 1 1 0;
+}
+.ah-settings__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-4) var(--space-12) var(--space-12);
+}
+.ah-settings__nav > [role="tree"] {
+  margin: 0 calc(-1 * var(--space-12));
+}
+.ah-settings__bar {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  min-height: 36px;
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-12);
+  box-shadow: inset 0 -1px 0 var(--border-divider);
+}
+.ah-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-4) var(--space-12);
+  margin-left: auto;
+}
+.ah-settings__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-20) 0;
+}
+.ah-settings__body--page {
+  padding-top: var(--space-16);
+}
+.ah-settings__text {
+  flex: none;
+  max-width: 920px;
+  margin: 0;
+  text-wrap: balance;
+}
+.ah-settings__field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+}
+.ah-settings__table {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 0 0 1px var(--border-subtle);
+  overflow: hidden;
+}
+.ah-settings__note {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  gap: var(--space-8);
+  max-width: 920px;
+}
+.ah-settings__note > .ah-icon {
+  flex: none;
+  margin-top: 2px;
+}
+.ah-settings__code {
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.ah-settings__never {
+  font-family: var(--font-sans);
+}

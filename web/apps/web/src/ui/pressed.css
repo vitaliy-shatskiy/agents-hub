@@ -1,0 +1,30 @@
+/* The kit draws a pressed toggle chip like its rest, so it gets an outline; forced colours drop box-shadow, so
+   there a system-colour outline. */
+.ah-chip__check {
+  display: inline-flex;
+  flex: none;
+}
+
+.ah-chip--btn.ah-chip--on,
+.ah-chip--btn.ah-chip--on:hover {
+  box-shadow: inset 0 0 0 2px var(--border-contrast);
+}
+
+.ah-chip--btn.ah-chip--on-fill,
+.ah-chip--btn.ah-chip--on-fill:hover {
+  background: var(--selection);
+  color: var(--text);
+}
+
+.ah-seg__item[aria-checked="true"],
+.ah-seg__item[aria-checked="true"]:hover {
+  box-shadow: inset 0 0 0 1px var(--border-contrast);
+}
+
+@media (forced-colors: active) {
+  .ah-chip--btn.ah-chip--on,
+  .ah-seg__item[aria-checked="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

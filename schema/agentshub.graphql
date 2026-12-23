@@ -1,0 +1,2120 @@
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}
+
+"The query root."
+type Query {
+  "Fetches an object given its ID."
+  node("ID of the object." id: ID!): Node @cost(weight: "10")
+  "Lookup nodes by a list of IDs."
+  nodes("The list of node IDs." ids: [ID!]!): [Node]! @cost(weight: "10")
+  "The signed-in user, and for a read-only agent session when it ends and its link's provenance."
+  viewer: Viewer @cost(weight: "10")
+  "The hub's state for the status bar."
+  hubStatus: HubStatus! @cost(weight: "10")
+  "The projects by key, keyset-paged: 50 per page unless first says otherwise, at most 100."
+  projects(first: Int, after: String): ProjectConnection! @cost(weight: "10")
+  "The site user's live passkeys, oldest first, at most 50."
+  passkeys: PasskeyList! @cost(weight: "10")
+  "The tasks matching the filter in the order, keyset-paged: 100 per page at most."
+  tasks(
+    filter: TaskFilterInput!
+    orderBy: TaskOrder! = UPDATED_DESC
+    first: Int = 100
+    after: String
+  ): TaskConnection! @cost(weight: "10")
+  "The counts of the footer, the tree and the board for the filter (one function: they always agree)."
+  taskCounts(filter: TaskFilterInput!): TaskCounts! @cost(weight: "10")
+  "The six saved views' counts in the scope: waiting, ready, in-progress, blocked, by-agent, recent."
+  viewCounts(projects: [String!], org: OrgScope! = ALL): [ViewCount!]!
+    @cost(weight: "10")
+  "A task by its display id (the card; its own project's scope, whatever the toolbar's); null when there is none."
+  task(displayId: String!): Task @cost(weight: "10")
+  "Tasks labelled needs-owner, not done or dropped, in the scope; P0 first, then the oldest; 50 per page."
+  waitingForMe(
+    projects: [String!]
+    org: OrgScope! = ALL
+    first: Int = 50
+    after: String
+  ): WaitingConnection! @cost(weight: "10")
+  """
+  The tasks whose rows lie in (afterSeq, untilSeq], at most 200 (else
+  truncated: refetch),
+  each with whether it still matches filter; only tasks of the organisations the list's rows can
+  come from.
+  """
+  changedTasks(afterSeq: Long!, untilSeq: Long!, filter: TaskFilterInput!): ChangedTasks!
+    @cost(weight: "10")
+  """
+  Task, note, label and link changes of the projects (none = every one) of the organisations org
+  admits, newest
+  first.
+  """
+  activity(
+    projects: [String!]
+    org: OrgScope! = ALL
+    author: AuthorKind
+    first: Int = 50
+    after: String
+  ): ActivityConnection! @cost(weight: "10")
+  "The bulk bar's cap (MaxBulk)."
+  taskLimits: TaskLimits!
+  "False on a hub with Memory off: the Facts place shows its empty state (D148)."
+  memoryEnabled: Boolean! @cost(weight: "10")
+  "The facts the filter keeps, stale first (or in the card's order), keyset-paged: 100 per page at most."
+  facts(
+    filter: FactFilterInput!
+    orderBy: FactOrder! = STALE_FIRST
+    first: Int = 100
+    after: String
+  ): FactConnection! @cost(weight: "10")
+  "The footer's total, its groups and each chip's count, from the rows facts pages through."
+  factCounts(filter: FactFilterInput!): FactCounts! @cost(weight: "10")
+  """
+  A fact by its display id as the scope sees it; null outside the scope (no text, no organisation) or when there
+  is none.
+  """
+  fact(displayId: String!, scope: FactScopeInput!): Fact @cost(weight: "10")
+  "The cards the scope sees, by slug; at most 500, with the total."
+  memoryCards(scope: FactScopeInput!): MemoryCardList! @cost(weight: "10")
+  "One card's file the scope sees, byte for byte, beside the hub's rendering."
+  cardFile(card: ID!, scope: FactScopeInput!): CardFile! @cost(weight: "10")
+  """
+  The open back-flow conflicts the scope sees, newest first; at most 50: those on a card it sees that name a fact it
+  sees,
+  and the notices (no fact on either side) of the cards it sees. Read from the open conflicts, never from the tree's
+  capped card listing.
+  """
+  memoryConflicts(scope: FactScopeInput!): [FactConflict!]! @cost(weight: "10")
+  """
+  The facts of the scope whose change-log rows lie in (afterSeq, untilSeq],
+  at most 200
+  (else truncated: refetch), each with whether it matches filter now, its group and its key in
+  the list. The ids are
+  filtered by the scope before anything is loaded or counted: a fact outside it is never a row or an id; an answer
+  that stops short
+  of untilSeq for any reason is truncated.
+  """
+  changedFacts(afterSeq: Long!, untilSeq: Long!, filter: FactFilterInput!): ChangedFacts!
+    @cost(weight: "10")
+  """
+  The import review of the roots the scope owns whole (architecture 8.1, V2(a): a work project's never holds a personal root): the
+  line totals of the import's verify and what it could not
+  resolve, the similar pairs the owner has not kept apart (Search off: none, vectorsUsed false), and the
+  scope's directories
+  and how many of them are switched. An unresolved item whose file is a card the scope does not see is left out and
+  not counted (V3).
+  """
+  importReview(scope: FactScopeInput!): ImportReview! @cost(weight: "10")
+  """
+  Fact changes of the scope (new, a new wording, superseded, retired, stale, verified, edited), newest first. A fact
+  outside the scope is never a row; refused on a hub with Memory off (D148).
+  """
+  factActivity(scope: FactScopeInput!, first: Int = 50, after: String): FactActivityConnection!
+    @cost(weight: "10")
+  """
+  The configured roots and the hub's directories, personal organisations first, then the config's order; at most
+  200.
+  """
+  memoryDirectories: DirectoryList! @cost(weight: "10")
+  "The directory's byte-for-byte comparison, cached until the next memory change (D151)."
+  directoryComparison(id: ID!): DirectoryComparison! @cost(weight: "10")
+  """
+  The walk from focus; at most 1,000 nodes and 4,000 edges. With asOf, rows
+  are read as of that instant (D154; visibility as now) and compared with the current walk.
+  """
+  graphWalk(
+    focus: String!
+    mode: GraphWalkMode!
+    depth: Int!
+    scope: GraphScopeInput
+    asOf: DateTime
+  ): GraphWalk! @cost(weight: "10")
+  """
+  At most 3 independent paths of at most 6 steps between two nodes (D158), and the other edges among their
+  nodes.
+  """
+  graphPaths(from: String!, to: String!, scope: GraphScopeInput): GraphPaths!
+    @cost(weight: "10")
+  "One node in the scope, as it is now; null when it is not a live node the scope sees."
+  graphNode(ref: String!, scope: GraphScopeInput): GraphNode @cost(weight: "10")
+  "Nodes whose key ends with the text or whose label equals it, key matches first; at most 50 (D162)."
+  graphSearch(text: String!, scope: GraphScopeInput): GraphSearch!
+    @cost(weight: "10")
+  """
+  At most 6 nodes the scope sees, tasks before other kinds and the newest first; empty when the graph holds
+  nothing there, null on a hub with Graph off.
+  """
+  graphStart(scope: GraphScopeInput): [GraphNode!] @cost(weight: "10")
+  graphActivity(scope: GraphScopeInput, first: Int = 50, after: String): GraphActivityConnection!
+    @cost(weight: "10")
+  "The eight cards (D180), the newest generation the scope sees and when they were read."
+  atlasHome(scope: GraphScopeInput): AtlasHome! @cost(weight: "10")
+  "A view's raw set (D167), now or as of asOf (D170)."
+  atlasView(view: AtlasViewId!, scope: GraphScopeInput, asOf: DateTime): AtlasSet!
+    @cost(weight: "10")
+  "Per view its first 6 matches and its total (D162); views without a match are left out."
+  atlasSearch(text: String!, scope: GraphScopeInput): [AtlasHitGroup!]!
+    @cost(weight: "10")
+  "A node of a view with its edges of the view; null when it is not in the view or not visible to the scope."
+  atlasNode(
+    view: AtlasViewId!
+    ref: String!
+    scope: GraphScopeInput
+    asOf: DateTime
+  ): AtlasNodeDetail @cost(weight: "10")
+  """
+  The generations the scope sees, newest first, keyset by id, at most 50 a page, each with the scope's counts
+  (D182).
+  """
+  atlasGenerations(scope: GraphScopeInput, first: Int, after: String): AtlasGenerationConnection!
+    @cost(weight: "10")
+  """
+  The live Tasks overlay (D171): the project's tasks whose graph node cites, names or links to a file under a
+  container's folder, counted per status; at most 200 containers. A project the scope does not see answers no task.
+  """
+  atlasTaskOverlay(
+    project: String!
+    containers: [String!]!
+    scope: GraphScopeInput
+  ): AtlasTaskOverlay! @cost(weight: "10")
+  "Named atlasSourceVerdicts: no query field is named for a check; this one only reads recorded results."
+  atlasSourceVerdicts(scope: GraphScopeInput, first: Int, after: String): AtlasSourceCheckConnection!
+    @cost(weight: "10")
+  "False on a hub with no usage snapshot configured: the site leaves the Agents place out."
+  agentUsageEnabled: Boolean!
+  "The agent usage snapshot with its runs in [from, to) (unset: the last 7 days) and its state."
+  agentUsage(from: DateTime, to: DateTime): AgentUsage! @cost(weight: "10")
+  """
+  The newest steps (1 to 50) of the undo or redo stack, read anew each time (no client
+  stack).
+  """
+  undoPreview(direction: UndoDirection!, steps: Int!): UndoPreview!
+    @cost(weight: "10")
+}
+
+"The mutation root."
+type Mutation {
+  "Ends this browser's sign-in and every other one: the security stamp rotates and open subscriptions end."
+  signOut: Boolean! @cost(weight: "10")
+  """
+  Runs the agent usage exporter once (or the configured export task, waiting up to 60 s) and reads the snapshot with
+  its runs in [from, to). error: no new snapshot was written; the snapshot is the previous one.
+  """
+  refreshAgentUsage(from: DateTime, to: DateTime): AgentUsageRefresh!
+    @cost(weight: "10")
+  """
+  Removes a passkey after a fresh step-up for it in this session (D118, else STEP_UP_REQUIRED); never the last
+  of a host name (D119).
+  """
+  removePasskey(id: ID!, grant: String!): RemovedPasskey! @cost(weight: "10")
+  "Creates a task; a resent key of this session returns the first one and creates nothing."
+  createTask(input: CreateTaskInput!, key: String!): Task! @cost(weight: "10")
+  updateTask(id: ID!, revision: Long!, patch: TaskPatchInput!): Task!
+    @cost(weight: "10")
+  "BLOCKED is refused (it comes from links); DEFERRED needs deferUntil."
+  setTaskStatus(
+    id: ID!
+    revision: Long!
+    status: TaskStatus!
+    reason: String
+    deferUntil: DateTime
+  ): Task! @cost(weight: "10")
+  setTaskLabel(id: ID!, revision: Long!, label: String!, present: Boolean!): Task!
+    @cost(weight: "10")
+  "Adds a note; a resent key of this session adds nothing."
+  addTaskNote(id: ID!, revision: Long!, text: String!, key: String!): Task!
+    @cost(weight: "10")
+  """
+  Links this task <type> other (a display id), or other to this
+  task when not
+  outgoing; the revision is this task's either way.
+  """
+  addTaskLink(
+    id: ID!
+    revision: Long!
+    other: String!
+    type: String!
+    outgoing: Boolean! = true
+  ): Task! @cost(weight: "10")
+  removeTaskLink(id: ID!, revision: Long!, linkId: Long!): Task!
+    @cost(weight: "10")
+  "Drops this task as a duplicate of original (a display id) and links them."
+  closeAsDuplicate(id: ID!, revision: Long!, original: String!): Task!
+    @cost(weight: "10")
+  "Answers \"Waiting for you\": the note, needs-owner removed, the outcome's status."
+  answerWaiting(
+    id: ID!
+    revision: Long!
+    note: String!
+    outcome: AnswerOutcome!
+  ): Task! @cost(weight: "10")
+  "The owner releases an agent's claim."
+  releaseTask(id: ID!, revision: Long!): Task! @cost(weight: "10")
+  "Any stale pair: CONFLICT naming every stale task, nothing written. BLOCKED and DEFERRED are refused."
+  setTasksStatus(tasks: [TaskAtInput!]!, status: TaskStatus!, reason: String): [Task!]!
+    @cost(weight: "10")
+  setTasksPriority(tasks: [TaskAtInput!]!, priority: Priority!): [Task!]!
+    @cost(weight: "10")
+  setTasksLabel(tasks: [TaskAtInput!]!, label: String!, present: Boolean!): [Task!]!
+    @cost(weight: "10")
+  """
+  The owner confirms a project an agent created: confirmed, with the next colour slot; a confirmed one changes
+  nothing.
+  """
+  confirmProject(id: ID!): Project! @cost(weight: "10")
+  updateFact(
+    id: ID!
+    revision: Long!
+    patch: FactPatchInput!
+    scope: FactScopeInput!
+  ): FactWrite! @cost(weight: "10")
+  "The dialog form of an edit (D150): a new wording; refused when text, why and how are the current ones."
+  supersedeFact(
+    id: ID!
+    revision: Long!
+    text: String!
+    why: String
+    howToApply: String
+    scope: FactScopeInput!
+  ): FactWrite! @cost(weight: "10")
+  retireFact(id: ID!, revision: Long!, reason: String, scope: FactScopeInput!): RetiredFact!
+    @cost(weight: "10")
+  """
+  Someone looked at the fact: the stale mark cleared, verified now; allowed on a file-owned fact (it changes no
+  wording).
+  """
+  markFactVerified(id: ID!): Fact! @cost(weight: "10")
+  "Runs the fact's registered check now; allowed on a file-owned fact."
+  runFactCheck(id: ID!): CheckRun! @cost(weight: "10")
+  "Owner only, no fresh passkey: closes a back-flow conflict (D149)."
+  resolveConflict(id: ID!, keep: ConflictKeep!, revision: Long!): ConflictResolution!
+    @cost(weight: "10")
+  "The import review's Keep: the pair is recorded as kept apart; owner only, no step-up (it writes no fact)."
+  keepSimilarPair(a: ID!, b: ID!): Boolean! @cost(weight: "10")
+  "Runs the back-flow over this card now, even for content already read; any caller may ping it, so no step-up."
+  readCardFile(card: ID!, scope: FactScopeInput!): CardRead! @cost(weight: "10")
+  "Whether the switch or switch back would run now. The switch probe writes temporary files, hence a mutation."
+  checkSwitch(id: ID!, back: Boolean!): SwitchCheck! @cost(weight: "10")
+  importDirectory(id: ID!, grant: String!): ImportResult! @cost(weight: "10")
+  "The switch (D92, D146): each step is published to directorySwitch; the answer comes after the write pass."
+  switchDirectory(id: ID!, grant: String!): MemoryDirectory! @cost(weight: "10")
+  switchBackDirectory(id: ID!, grant: String!): MemoryDirectory!
+    @cost(weight: "10")
+  "Merges a similar pair (D96) behind a fresh passkey for the pair's merge subject; the older fact is kept."
+  mergeFacts(a: ID!, b: ID!, grant: String!): Fact! @cost(weight: "10")
+  """
+  Reverts (or puts back) the previewed steps in one write. A stack that moved is CONFLICT with
+  
+      reason:
+      UNDO_STACK_CHANGED
+  
+  ; a task at another revision CONFLICT with stale; a resent key writes once.
+  """
+  applyUndo(direction: UndoDirection!, steps: [UndoStepInput!]!, key: String!): UndoResult!
+    @cost(weight: "10")
+}
+
+"The subscription root: changes(afterSeq) (D105)."
+type Subscription {
+  "A change after the Seq the client last saw."
+  changes(afterSeq: Long!): ChangeEvent!
+  "A step of the directory's switch."
+  directorySwitch(id: ID!): SwitchStep!
+}
+
+type ActivityConnection {
+  edges: [ActivityEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ActivityEdge {
+  cursor: String!
+  node: ActivityItem!
+}
+
+"One change of the feed, the task it belongs to (a link's: its source) and the project."
+type ActivityItem {
+  project: Project! @cost(weight: "10")
+  "Opaque, stable across reads and unique per change row and item kind: Relay stores each event once under it."
+  id: ID!
+  entry: HistoryEntry!
+  taskDisplayId: String
+}
+
+"""
+The agent usage snapshot for a period: runs in [from, to), quotas, credits, down-now and sources; ageSeconds
+since generated (null without a snapshot), error why it is unreadable.
+"""
+type AgentUsage {
+  state: AgentUsageState!
+  generated: DateTime
+  ageSeconds: Long
+  error: String
+  sources: [AgentUsageSource!]!
+  runs: [AgentUsageRun!]!
+  quotas: [AgentUsageQuota!]!
+  credits: [AgentUsageCredit!]!
+  down: [AgentUsageDown!]!
+}
+
+"""
+A credit account's grant against its ledger spend: leftUsdEstimate is grants minus spend (no platform read),
+the pace is
+what is left per day to the nearest expiry.
+"""
+type AgentUsageCredit {
+  account: String!
+  grantUsd: Float!
+  spentUsd: Float!
+  leftUsdEstimate: Float!
+  granted: DateTime
+  expires: DateTime
+  paceUsdPerDayNeeded: Float
+}
+
+"An agent class the router reports down now."
+type AgentUsageDown {
+  class: String!
+  reason: String!
+  lastSeen: DateTime
+}
+
+"A free pool's use today; spent null when the quota script could not tell."
+type AgentUsageQuota {
+  pool: String!
+  usedToday: Float
+  limitToday: Float
+  spent: Boolean
+}
+
+"""
+What a refresh ended with: the snapshot for the period after it, and the exporter's failure (its exit code and last
+stderr line,
+or the cap) when it wrote none - the snapshot is then the previous one.
+"""
+type AgentUsageRefresh {
+  usage: AgentUsage!
+  error: String
+}
+
+"""
+One agent run: class claude, local, 3p or credit; status ok, failed, timeout, no_answer or
+error.
+"""
+type AgentUsageRun {
+  ts: DateTime
+  class: String!
+  model: String
+  status: String!
+  costUsd: Float!
+  costEstimated: Boolean!
+  seconds: Float
+  effort: String
+  harness: String
+  tokens: AgentUsageTokens
+  project: String
+}
+
+"""
+A source the exporter read: ok false with its error when it was missing or unreadable, skipped
+malformed lines.
+"""
+type AgentUsageSource {
+  name: String!
+  ok: Boolean!
+  rows: Int!
+  skipped: Int
+  error: String
+}
+
+type AgentUsageTokens {
+  in: Long!
+  out: Long!
+  cacheRead: Long!
+  cacheWrite: Long!
+}
+
+"One container's live tasks (D171), counted per display status (statuses with tasks only, by status)."
+type AtlasContainerTasks {
+  container: String!
+  counts: [AtlasTaskCount!]!
+}
+
+"""
+An edge of the Atlas: its stored line and attribute text (D165, D166). Its id carries its type ("AtlasEdge:<id
+>", base64).
+work: the edge or either end is of a work organisation.
+"""
+type AtlasEdge {
+  id: ID!
+  from: String!
+  to: String!
+  kind: String!
+  origin: String!
+  sourcePath: String
+  line: Int
+  attrs: String
+  work: Boolean!
+}
+
+"""
+A generation (D169, D182) with the counts of the scope's organisations only. Its id carries its type
+("AtlasGeneration:<id>",
+base64), so Relay's store never merges it with another type's record. counted false: the run touched the
+scope's
+organisations without counting for them (a refresh over several) - its zeros are no numbers. views: the views
+the run's origins feed, what an Atlas Activity row names (empty on a run recorded before). countedOrgIds:
+the scope's organisations it counted for, whose source checks a push's row says.
+"""
+type AtlasGeneration {
+  id: ID!
+  startedAt: DateTime!
+  at: DateTime!
+  by: String!
+  slots: Int!
+  added: Int!
+  removed: Int!
+  dropped: Int!
+  attrsChanged: Int!
+  problems: Int!
+  notes: Int!
+  counted: Boolean!
+  views: [AtlasViewId!]!
+  countedOrgIds: [Long!]!
+}
+
+type AtlasGenerationConnection {
+  edges: [AtlasGenerationEdge!]!
+  pageInfo: PageInfo!
+}
+
+type AtlasGenerationEdge {
+  cursor: String!
+  node: AtlasGeneration!
+}
+
+"A view's search hits: its first 6 and how many it has in all (D162)."
+type AtlasHitGroup {
+  view: AtlasViewId!
+  total: Int!
+  hits: [AtlasNode!]!
+}
+
+"The Atlas home (D180): the eight cards, the newest generation the scope sees, when it was read."
+type AtlasHome {
+  "The Dynamic view's scenarios in the home's scope, by key, at most 200; read only when asked."
+  scenarios(first: Int = 200): [AtlasScenario!]! @cost(weight: "10")
+  views: [AtlasViewCard!]!
+  generation: AtlasGeneration
+  readAt: DateTime!
+}
+
+"""
+A node of the Atlas (D167): its attribute rows as stored, its source (first row's file and line, else its first
+edge's file),
+its source-changed mark (D169), the off feature switch of its module (D177), its hub project keys.
+"""
+type AtlasNode {
+  ref: String!
+  kind: String!
+  key: String!
+  label: String!
+  work: Boolean!
+  unresolved: Boolean!
+  attrs: [AtlasNodeAttr!]!
+  sourcePath: String
+  line: Int
+  sourceChanged: AtlasSourceChange
+  offSwitch: String
+  projectKeys: [String!]!
+}
+
+"""
+One attribute row of a node as stored (graph_NodeAttr): json is the stored canonical text,
+numbers as spelled.
+"""
+type AtlasNodeAttr {
+  origin: String!
+  sourcePath: String!
+  line: Int
+  json: String!
+}
+
+"A node of a view with its edges of the view, a keyset connection of 100 per page by edge id."
+type AtlasNodeDetail {
+  "The node's edges of the view in the same scope and at the same instant, by edge id."
+  edges(first: Int = 100, after: String): GraphNodeEdgeConnection!
+    @cost(weight: "10")
+  node: AtlasNode!
+  """
+  The instant read (D170: an instant inside a run is read at its end), the far ends of the edges too; null for
+  now.
+  """
+  asOf: DateTime
+}
+
+"A scenario of the Dynamic view as the home's tree lists it: its ref, its key (the view's path), its label."
+type AtlasScenario {
+  ref: String!
+  key: String!
+  label: String!
+}
+
+"""
+A view's raw set (D167): at most 2,000 nodes and 6,000 edges, edgesTotal counted before the cuts;
+asOf the instant
+read (D170: an instant inside a run is read at its end), null for now. As of an instant, a node's
+projectKeys and offSwitch
+are still today's: the repositories registered now and this hub's feature switches now.
+"""
+type AtlasSet {
+  view: AtlasViewId!
+  nodes: [AtlasNode!]!
+  edges: [AtlasEdge!]!
+  nodesCapped: Boolean!
+  edgesCapped: Boolean!
+  edgesTotal: Int!
+  attrsCapped: Boolean!
+  generation: AtlasGeneration
+  asOf: DateTime
+  readAt: DateTime!
+}
+
+"A source file of a node that changed after the latest generation (D169)."
+type AtlasSourceChange {
+  path: String!
+  at: DateTime!
+}
+
+"""
+One check of one view's sources: outcome changed (with sourcesChanged),
+unchanged or not-run (with its reason; never a pass). Its id carries its type, as a
+generation's does. orgId: the organisation checked, against its own newest push.
+"""
+type AtlasSourceCheck {
+  id: ID!
+  at: DateTime!
+  view: AtlasViewId!
+  outcome: String!
+  sourcesChanged: Int!
+  reason: String
+  orgId: Long!
+}
+
+"A page of atlasSourceVerdicts."
+type AtlasSourceCheckConnection {
+  edges: [AtlasSourceCheckEdge!]!
+  pageInfo: PageInfo!
+}
+
+"One row of atlasSourceVerdicts with its cursor."
+type AtlasSourceCheckEdge {
+  cursor: String!
+  node: AtlasSourceCheck!
+}
+
+type AtlasTaskCount {
+  status: String!
+  count: Int!
+}
+
+"""
+The live Tasks overlay (D171): per container its tasks by status; total counts a task once, however many
+containers it
+touches.
+"""
+type AtlasTaskOverlay {
+  containers: [AtlasContainerTasks!]!
+  total: Int!
+  readAt: DateTime!
+}
+
+"One count of a home card or a view's totals line (D180)."
+type AtlasUnit {
+  unit: String!
+  count: Int!
+}
+
+"""
+A home card: the view's units (D180) over its cut set, capped = "2,000+"; stale:
+source-changed,
+age or null (D169).
+"""
+type AtlasViewCard {
+  view: AtlasViewId!
+  units: [AtlasUnit!]!
+  capped: Boolean!
+  generatedAt: DateTime
+  stale: String
+}
+
+type BackupState {
+  lastVerifiedAt: DateTime
+  "The newest copy is verified, the last attempt had no problem and the last restore test did not fail."
+  ok: Boolean!
+  "The last attempt's first problem, else a failed restore test's reason; null when there is neither."
+  error: String
+  "The last restore test of the newest copy (D14); null when none ran or backups are off."
+  restoreTest: RestoreTestState
+}
+
+"""
+One card's file as read now, beside the hub's rendering (CardFileView): the bytes exactly as
+read, base64.
+"""
+type CardFile {
+  card: MemoryCard!
+  bytesBase64: String
+  sha256: String
+  size: Long!
+  tooLarge: Boolean!
+  missing: Boolean!
+  unreadable: String
+  hasBom: Boolean!
+  lineEnding: String!
+  endsWithNewline: Boolean!
+  name: String
+  type: String
+  description: String
+  generated: String!
+  equal: Boolean!
+  firstDifference: RoundTripDiff
+  spans: [FactSpan!]!
+}
+
+type CardRead {
+  file: CardFile!
+  "The pass took something in (an update, an insert or a retirement)."
+  changed: Boolean!
+}
+
+type ChangedFact {
+  fact: Fact!
+  "The fact matches the screen's filter now."
+  matches: Boolean!
+  group: FactGroup!
+  orderKey: FactOrderKey!
+}
+
+type ChangedFacts {
+  facts: [ChangedFact!]!
+  "The position the answer covers: the next afterSeq."
+  untilSeq: Long!
+  "More than 200 facts of the scope changed: refetch the screen."
+  truncated: Boolean!
+}
+
+type ChangedTask {
+  task: Task!
+  "The task matches the screen's filter now; a row that stopped matching stays, dimmed."
+  matches: Boolean!
+}
+
+type ChangedTasks {
+  tasks: [ChangedTask!]!
+  "The position the answer covers: the next afterSeq."
+  untilSeq: Long!
+  "More than 200 tasks changed: refetch the screen."
+  truncated: Boolean!
+}
+
+"""
+A change-log row as the site sees it; Truncated marks the end of a capped backlog (the client
+refetches), with
+the last Seq sent and no row.
+"""
+type ChangeEvent {
+  seq: Long!
+  entity: String
+  entityId: Long
+  op: String
+  at: DateTime
+  agent: String
+  session: String
+  truncated: Boolean!
+}
+
+type CheckRun {
+  holds: Boolean!
+  detail: String!
+  fact: Fact!
+  """
+  False: the check could not look (an unreadable path or repository, git failing); the fact is neither
+  stale nor verified.
+  """
+  ran: Boolean!
+}
+
+type ConflictResolution {
+  fact: Fact
+  """
+  The card files the generator left: the conflict's own card as path: reason, any other
+  only counted (the write names no scope, architecture 8.1, V3).
+  """
+  notWritten: [String!]!
+}
+
+"One hunk; Position is its 0-based place in git's output, Lines the lines sent in Text."
+type DiffHunk {
+  header: String!
+  text: String!
+  lines: Int!
+  matched: [String!]!
+  collapsed: Boolean!
+  position: Int!
+}
+
+"A directory's byte-for-byte comparison with the hub's rendering (the directory's round trip)."
+type DirectoryComparison {
+  directory: ID!
+  identical: Boolean!
+  files: Int!
+  differing: Int!
+  unreadable: Int!
+  lines: [String!]!
+  firstDifferingCard: MemoryCard
+}
+
+type DirectoryList {
+  items: [MemoryDirectory!]!
+  switched: Int!
+  total: Int!
+  "The directory a switch or switch back runs on now; null when none."
+  inProgress: MemoryDirectory
+}
+
+type EcoInfo {
+  "When the eco mode began, from the flag's since; null when the flag has none."
+  since: DateTime
+  "When the eco mode ends; null = until the flag changes."
+  until: DateTime
+}
+
+"""
+A fact, a Relay node over F-<id>. Every link is read in the node's scope (architecture 8.1: null or left out
+outside it). A write answers in the caller's scope; a fact it moved out, and every answer of a write that names no
+scope, is bare: movedOut true, only the fact's own fields, lists empty and objects null - refetch it in your
+scope. node(id) carries no scope, so it answers null.
+"""
+type Fact implements Node {
+  orgName: String! @cost(weight: "10")
+  "The fact's organisation is a work one."
+  work: Boolean! @cost(weight: "10")
+  project: Project @cost(weight: "10")
+  """
+  Where the fact came from: ref is the card's path for a card's fact, null when the scope does not see that
+  card (architecture 8.1
+  V3: the fact may stand in a card of another project, and the first card that held it names it).
+  """
+  source: FactSource! @cost(weight: "10")
+  """
+  One line per source that marked the fact stale; empty while it is fresh. A card or file the scope does not see is
+  named
+  "(outside this scope)" (architecture 8.1, V3).
+  """
+  staleReasons: [String!]! @cost(weight: "10")
+  """
+  The file, when a card of the fact is in a shadow-phase directory; the hub, when it is shown only by flipped ones;
+  none
+  when no directory shows it.
+  """
+  owner: CardOwner! @cost(weight: "10")
+  "The path of the first file-owned card that shows the fact and the scope sees; null when none (architecture 8.1, V3)."
+  fileOwnedPath: String @cost(weight: "10")
+  "The cards that show the fact, by slug; at most first (1 to 50)."
+  cards(first: Int = 50): [MemoryCard!]! @cost(weight: "10")
+  cardCount: Int! @cost(weight: "10")
+  supersedes: Fact @cost(weight: "10")
+  supersededBy: Fact @cost(weight: "10")
+  mergedInto: Fact @cost(weight: "10")
+  """
+  The newest open back-flow conflict that names the fact on a card the scope sees (its card is non-null); null
+  when
+  none.
+  """
+  conflict: FactConflict @cost(weight: "10")
+  """
+  The fact's own change-log rows, newest first, 20 per page. A fact may move between organisations, so every row is
+  kept and unseen cards and files are redacted (V3).
+  """
+  history(first: Int = 20, after: String): FactHistoryConnection!
+    @cost(weight: "10")
+  """
+  D145: for a stale fact, the changes of its cited files (at most 5) since it was verified or created, read by the
+  hub's git in the configured repositories only; empty for a fresh or retired fact.
+  """
+  sourceChanges: [SourceChange!]! @cost(weight: "10")
+  "The fact as of at from its change log; null before it existed."
+  asOf(at: DateTime!): FactVersion @cost(weight: "10")
+  """
+  The facts it superseded (oldest first) and its successors up to the live one, each read in this scope, at most
+  cap a side; capped when the scope sees more links on a side than the cap (architecture 8.1: never
+  for links it
+  does not see).
+  """
+  chain(cap: Int = 20): FactChain! @cost(weight: "10")
+  """
+  True when this answer is not read in the caller's scope: the write moved the fact out of it, or the write names no
+  scope.
+  Only the fact's own fields are filled (its words, organisation, freshness, check and revision); project,
+  source.ref,
+  fileOwnedPath and every link are null, every list is empty, owner is NONE. Refetch the fact in your
+  scope.
+  """
+  movedOut: Boolean!
+  "The display id; the node id is built from it."
+  id: ID!
+  "The internal id: a fact change event's entityId."
+  rowId: Long!
+  displayId: String!
+  type: FactType!
+  kind: String
+  text: String!
+  why: String
+  howToApply: String
+  validFrom: DateTime!
+  validTo: DateTime
+  verifiedAt: DateTime
+  freshness: Freshness!
+  "A registered check failed, is overdue or never ran (D143)."
+  needsCheck: Boolean!
+  checkId: String
+  retireReason: String
+  revision: Long!
+  "When any field last changed (a stale mark too), with the server's full precision."
+  updatedAt: DateTime!
+}
+
+"A page of factActivity."
+type FactActivityConnection {
+  edges: [FactActivityEdge!]!
+  pageInfo: PageInfo!
+}
+
+"One row of factActivity with its cursor."
+type FactActivityEdge {
+  cursor: String!
+  node: FactActivityItem!
+}
+
+"One fact change of the feed: the fact's display id, what the change says, who wrote it and when."
+type FactActivityItem {
+  "Opaque, unique per change row: Relay stores each event once under it."
+  id: ID!
+  factDisplayId: String!
+  what: String!
+  "s: and the session's first 8 characters, else the agent; null when the row names neither."
+  by: String
+  at: DateTime!
+}
+
+type FactChain {
+  older: [Fact!]!
+  newer: [Fact!]!
+  capped: Boolean!
+}
+
+"A back-flow conflict (D149), a Relay node over its id; node(id) answers null (no scope)."
+type FactConflict implements Node {
+  "The hub's overridden wording; null when it is the wording of a fact the scope does not see."
+  hubText: String @cost(weight: "10")
+  "The file's applied wording; null when it is the wording of a fact the scope does not see."
+  fileText: String @cost(weight: "10")
+  hubFact: Fact @cost(weight: "10")
+  fileFact: Fact @cost(weight: "10")
+  id: ID!
+  rowId: Long!
+  """
+  The card, as the scope sees it: memoryConflicts and Fact.conflict give only conflicts on a card the
+  scope
+  sees.
+  """
+  card: MemoryCard!
+  notice: String!
+  detectedAt: DateTime!
+  revision: Long!
+  choices: [ConflictKeep!]!
+  "both, hub-retired, file-dropped or content-kept."
+  kind: String!
+}
+
+"A page of the fact list; its total count is factCounts.total of the same filter (one function)."
+type FactConnection {
+  totalCount: Int! @cost(weight: "10")
+  edges: [FactEdge!]!
+  pageInfo: PageInfo!
+}
+
+type FactCounts {
+  total: Int!
+  byGroup: [GroupCount!]!
+  stale: Int!
+  needsCheck: Int!
+  conflicts: Int!
+  fileOwned: Int!
+  personalShown: Int!
+  retired: Int!
+}
+
+type FactEdge {
+  cursor: String!
+  node: Fact!
+  group: FactGroup!
+  orderKey: FactOrderKey!
+}
+
+type FactHistoryConnection {
+  edges: [FactHistoryEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type FactHistoryEdge {
+  cursor: String!
+  node: FactHistoryEntry!
+}
+
+type FactHistoryEntry {
+  seq: Long!
+  op: String!
+  by: Provenance!
+  changes: [FieldDiff!]!
+}
+
+type FactOrderKey {
+  stale: Boolean!
+  updatedAt: DateTime!
+  rowId: Long!
+  ordinal: Int!
+}
+
+type FactSource {
+  kind: String!
+  ref: String
+}
+
+type FactSpan {
+  fact: Fact!
+  firstLine: Int!
+  lastLine: Int!
+}
+
+type FactVersion {
+  seq: Long!
+  at: DateTime!
+  revision: Long!
+  type: FactType!
+  kind: String
+  text: String!
+  why: String
+  howToApply: String
+  validFrom: DateTime!
+  validTo: DateTime
+  verifiedAt: DateTime
+  freshness: Freshness!
+  staleReasons: [String!]!
+  retireReason: String
+}
+
+type FactWrite {
+  fact: Fact!
+  "The old fact when the write made a new one."
+  superseded: Fact
+}
+
+"One field of one write, printed as the site shows it; text fields carry both values whole."
+type FieldDiff {
+  field: String!
+  from: String
+  to: String
+}
+
+"A page of graphActivity."
+type GraphActivityConnection {
+  edges: [GraphActivityEdge!]!
+  pageInfo: PageInfo!
+}
+
+"One row of graphActivity with its cursor."
+type GraphActivityEdge {
+  cursor: String!
+  node: GraphActivityItem!
+}
+
+"One hand-made edge change: what happened, the edge's ends (kind:key) and kind, who and when."
+type GraphActivityItem {
+  "Opaque, unique per change row: Relay stores each event once under it."
+  id: ID!
+  what: String!
+  from: String!
+  kind: String!
+  to: String!
+  "s: and the session's first 8 characters, else the agent; null when the row names neither."
+  by: String
+  at: DateTime!
+}
+
+"""
+A walk read as of At (D154): the nodes and edges added and removed since (the as-of set against the
+current walk
+of the same question, in the same scope), and the instants the graph around both changed, at most 20 each way,
+nearest first.
+"""
+type GraphAsOf {
+  at: DateTime!
+  addedNodes: Int!
+  removedNodes: Int!
+  addedEdges: Int!
+  removedEdges: Int!
+  """
+  The walk then or now was cut to its cap (1,000 nodes, 4,000 edges): the counts compare the two cut sets, so they
+  are at least, not exact (the banner says so).
+  """
+  atLeast: Boolean!
+  before: [DateTime!]!
+  after: [DateTime!]!
+}
+
+type GraphEdge {
+  id: ID!
+  from: String!
+  to: String!
+  kind: String!
+  origin: String!
+  sourcePath: String
+  confidence: Float!
+  "The edge, or either end, is of a work organisation."
+  work: Boolean!
+}
+
+type GraphFactState {
+  stale: Boolean!
+  "Visible to the scope but no longer live."
+  retired: Boolean!
+  staleReason: String
+}
+
+type GraphKindCount {
+  kind: String!
+  count: Int!
+}
+
+"""
+A graph node one hop from the task: its kind and key, its label as stored, the edge's kind and whether the
+task is its source.
+"""
+type GraphNeighbour {
+  kind: String!
+  key: String!
+  label: String!
+  edge: String!
+  outgoing: Boolean!
+}
+
+"""
+A graph node as the explorer shows it, a Relay node: its id is the global id of (scope, ref), so node(id:)
+re-reads it with
+the scope it was read in and the same checks.
+"""
+type GraphNode implements Node {
+  "The node's edges in the scope, 100 per page by edge id, with their total and the count per kind."
+  edges(first: Int = 100, after: String): GraphNodeEdgeConnection!
+    @cost(weight: "10")
+  "(scope, ref); the node id is built from it."
+  id: ID!
+  "kind:key."
+  ref: String!
+  kind: String!
+  key: String!
+  label: String!
+  "The node's organisation is a work one."
+  work: Boolean!
+  unresolved: Boolean!
+  "A fact node's freshness; null for any other node."
+  fact: GraphFactState
+  "A task node's UBT state; null for any other node and for a task of an organisation the scope does not see."
+  task: GraphTaskState
+}
+
+type GraphNodeEdge {
+  edge: GraphEdge!
+  other: GraphNode!
+  outgoing: Boolean!
+}
+
+type GraphNodeEdgeConnection {
+  total: Int!
+  byKind: [GraphKindCount!]!
+  edges: [GraphNodeEdgeEdge!]!
+  pageInfo: PageInfo!
+}
+
+type GraphNodeEdgeEdge {
+  cursor: String!
+  node: GraphNodeEdge!
+}
+
+type GraphPath {
+  nodes: [GraphNode!]!
+  edges: [GraphEdge!]!
+}
+
+type GraphPaths {
+  from: GraphNode!
+  to: GraphNode!
+  paths: [GraphPath!]!
+  others: [GraphEdge!]!
+  maxSteps: Int!
+}
+
+type GraphSearch {
+  nodes: [GraphNode!]!
+  "More admitted matches than the 50 listed (D162)."
+  capped: Boolean!
+}
+
+"""
+A task node's UBT state, only where the task's own organisation is visible. ColourSlot: null for an
+unconfirmed project (D131).
+"""
+type GraphTaskState {
+  code: String!
+  title: String!
+  status: String!
+  project: String!
+  colourSlot: Int
+}
+
+"""
+A walk: the focus (also first among Nodes), at most 1,000 more nodes nearest first, the edges among
+them (at
+most 4,000, the walk's own steps first) and their total; every set and count holds only what the scope sees.
+"""
+type GraphWalk {
+  focus: GraphNode!
+  nodes: [GraphNode!]!
+  edges: [GraphEdge!]!
+  rules: [GraphWalkRule!]!
+  nodesCapped: Boolean!
+  edgesTotal: Int!
+  edgesCapped: Boolean!
+  readAt: DateTime!
+  "With asOf: how the picture differs from now; null otherwise."
+  asOf: GraphAsOf
+}
+
+type GraphWalkRule {
+  kind: String!
+  direction: GraphDirection!
+}
+
+type GroupCount {
+  group: FactGroup!
+  count: Int!
+}
+
+type HistoryConnection {
+  edges: [HistoryEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type HistoryEdge {
+  cursor: String!
+  node: HistoryEntry!
+}
+
+type HistoryEntry {
+  seq: Long!
+  """
+  task, note, label, link; readiness for a row that only flipped the derived blocked flag (Op blocked
+  or
+  unblocked).
+  """
+  kind: String!
+  op: String!
+  by: Provenance!
+  changes: [FieldDiff!]!
+  text: String
+  "For a readiness entry: the task whose change in the same write flipped the flag."
+  cause: String
+  "undo or redo when an undo or redo wrote the row."
+  marker: String
+}
+
+type HubStatus {
+  version: String!
+  backup: BackupState!
+  queue: QueueState!
+  workers: [WorkerState!]!
+  eco: EcoInfo
+  "The change log's newest Seq (0 when empty): the shell subscribes to the changes after it."
+  lastSeq: Long!
+}
+
+type ImportResult {
+  directory: MemoryDirectory!
+  cards: Int!
+  facts: Int!
+  sourceLines: Int!
+  linesLanded: Int!
+  unreadable: [String!]!
+}
+
+type ImportReview {
+  sourceLines: Int!
+  linesLanded: Int!
+  unresolved: [UnresolvedItem!]!
+  unresolvedCount: Int!
+  similar: [SimilarPairItem!]!
+  similarCount: Int!
+  vectorsUsed: Boolean!
+  switched: Int!
+  directories: Int!
+}
+
+"""
+A memory card, a Relay node over its row id; node(id) answers null (no scope). Its counts are of the live
+facts the
+scope sees (the tree's card listing, read once a request and only when asked); a card the scope's listing does not
+hold
+counts none and does not differ.
+"""
+type MemoryCard implements Node {
+  orgName: String! @cost(weight: "10")
+  work: Boolean! @cost(weight: "10")
+  """
+  The project of the first directory (by id) of the scope's that shows the card (architecture 8.1, V3); null when that directory
+  has no
+  project, never another directory's.
+  """
+  project: Project @cost(weight: "10")
+  facts: Int! @cost(weight: "10")
+  stale: Int! @cost(weight: "10")
+  "The hub's rendering differs from the file, byte for byte."
+  differs: Boolean! @cost(weight: "10")
+  id: ID!
+  rowId: Long!
+  slug: String!
+  realPath: String!
+  type: FactType
+  description: String
+  owner: CardOwner!
+}
+
+type MemoryCardList {
+  items: [MemoryCard!]!
+  totalCount: Int!
+}
+
+"""
+A memory directory, a Relay node over the key of its path: one id for a configured root not yet imported and for
+the hub's directory of that path. Step-up targets are built here; the client sends them verbatim.
+"""
+type MemoryDirectory implements Node {
+  project: Project @cost(weight: "10")
+  """
+  The projects whose sessions read it: its project, or - a directory of no project - every project of its
+  organisation.
+  """
+  shownBy: [Project!]! @cost(weight: "10")
+  id: ID!
+  key: String!
+  path: String!
+  realPath: String
+  orgName: String!
+  work: Boolean!
+  "A directory of no project: every project of its organisation reads it."
+  noProject: Boolean!
+  cards: Int!
+  facts: Int!
+  state: DirectoryState!
+  flippedAt: DateTime
+  configOrder: Int!
+  "Every row: an import reads a configured root again (a hub directory no root names is refused by the import)."
+  importStepUp: StepUpTarget!
+  "Only where a switch can act: an imported directory in the shadow phase (or switching now); null otherwise."
+  switchStepUp: StepUpTarget
+  "Only where a switch back can act: a switched directory; null otherwise."
+  switchBackStepUp: StepUpTarget
+}
+
+"A note; By is the session, else the agent, of the write that created it."
+type Note {
+  noteId: ID!
+  text: String!
+  createdAt: DateTime!
+  by: String
+}
+
+type NoteConnection {
+  edges: [NoteEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type NoteEdge {
+  cursor: String!
+  node: Note!
+}
+
+"""
+Forward paging only: the site pages down a list. HasPreviousPage and
+StartCursor
+complete Relay's connection contract: no list pages backward, so the former is always false.
+"""
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+"A live passkey of the site user (Settings > Passkeys), a Relay node identified by its credential id."
+type Passkey implements Node {
+  "The credential id; the node id is built from it."
+  id: ID!
+  "The credential id, base64url: the subject of the removal's step-up."
+  credentialId: String!
+  name: String
+  "The relying party id the passkey was registered for."
+  hostname: String!
+  createdAt: DateTime!
+  lastUsedAt: DateTime
+  """
+  This browser signed in with it; false everywhere for a sign-in from before the site kept the passkey in its
+  cookie.
+  """
+  thisSession: Boolean!
+  "Another live passkey has the same host name: the last one of a host name stays (D119)."
+  removable: Boolean!
+}
+
+"The live passkeys, oldest first, at most 50, and how many host names they cover."
+type PasskeyList {
+  items: [Passkey!]!
+  hostnames: Int!
+}
+
+"A project, a Relay node identified by its key."
+type Project implements Node {
+  "The project's organisation is a work one."
+  work: Boolean! @cost(weight: "10")
+  "When it was created: its creation row's time, else its oldest log row's; null when it has no log row at all."
+  createdAt: DateTime @cost(weight: "10")
+  "Who created it, from its creation log row; null when it has none (seeded before the log)."
+  createdBy: Provenance @cost(weight: "10")
+  "The project's key; the node id is built from it."
+  id: ID!
+  key: String!
+  name: String!
+  "The badge and tint slot, 1 to 8; none for an unconfirmed project."
+  colourSlot: Int
+  "The owner created or confirmed it."
+  confirmed: Boolean!
+}
+
+type ProjectConnection {
+  edges: [ProjectEdge!]!
+  pageInfo: PageInfo!
+}
+
+type ProjectEdge {
+  cursor: String!
+  node: Project!
+}
+
+type Provenance {
+  at: DateTime!
+  agent: String
+  session: String
+  account: String
+  model: String
+  tokens: Long
+}
+
+type QueueState {
+  "Writes in the hub's offline queue directory not replayed yet."
+  waiting: Int!
+  "Queued writes the replay set aside."
+  rejected: Int!
+}
+
+type RemovedPasskey {
+  name: String
+  hostname: String!
+  "This browser signed in with it: the session stays signed in."
+  thisSession: Boolean!
+}
+
+type RestoreTestState {
+  at: DateTime!
+  "ok, failed or skipped (no verified copy yet)."
+  outcome: String!
+  "A failed test's problems, a skipped one's reason, a passed one's task count."
+  reason: String
+  "The last passed test; null when none passed."
+  lastOkAt: DateTime
+}
+
+type RetiredFact {
+  fact: Fact!
+  "The cards the fact left (real paths), those the caller's scope sees (architecture 8.1, V3)."
+  leftCards: [String!]!
+}
+
+type RoundTripDiff {
+  line: Int!
+  expected: String!
+  actual: String!
+  reason: String!
+}
+
+type SimilarPairItem {
+  a: Fact!
+  b: Fact!
+  score: Float!
+  merge: StepUpTarget!
+}
+
+"""
+One cited file: the commits after Since, the ranked hunks of the committed and the uncommitted diff, or why
+nothing could be read (Problem). One line cap covers both diffs, committed first; DiffLines and HunksTotal
+count before it.
+"""
+type SourceChange {
+  path: String!
+  repository: String
+  since: DateTime!
+  commits: [SourceCommit!]!
+  commitsTotal: Int!
+  hunks: [DiffHunk!]!
+  uncommitted: [DiffHunk!]!
+  diffLines: Int!
+  hunksTotal: Int!
+  diffCut: Boolean!
+  terms: [String!]!
+  problem: String
+}
+
+type SourceCommit {
+  hash: String!
+  author: String!
+  at: DateTime!
+  subject: String!
+}
+
+type StatusCount {
+  status: TaskStatus!
+  count: Int!
+}
+
+"""
+What the client sends to /auth/stepup/options, verbatim: the client never builds an action or a
+subject.
+"""
+type StepUpTarget {
+  action: String!
+  subject: String!
+}
+
+"Whether a switch (or switch back) would run now and why not, asked when the dialog opens, before any passkey."
+type SwitchCheck {
+  directory: ID!
+  ready: Boolean!
+  reasons: [String!]!
+  cardFiles: [String!]!
+  cardFileCount: Int!
+  "A work organisation's directory while a personal one is still in the shadow phase."
+  workBeforePersonal: Boolean!
+}
+
+"""
+A step of a switch (D146): 1 compare byte for byte, 2 keep the originals in the hub, 3 mark the directory
+hub-owned, 4 write
+the generated files; then one with Done (or Error).
+"""
+type SwitchStep {
+  directory: ID!
+  step: Int!
+  of: Int!
+  name: String!
+  done: Boolean!
+  error: String
+}
+
+"A task, a Relay node identified by its internal id."
+type Task implements Node {
+  project: Project! @cost(weight: "10")
+  "The task's organisation is a work one."
+  work: Boolean! @cost(weight: "10")
+  "Why the task is blocked, one line per blocker; empty when it is not blocked."
+  blockedReason: [String!]! @cost(weight: "10")
+  "Who created it, who last changed it, its versions and the agents' tokens."
+  stats: TaskStats! @cost(weight: "10")
+  "The internal id; the node id is built from it."
+  id: ID!
+  "The internal id: a task change event's entityId."
+  rowId: Long!
+  displayId: String!
+  type: String!
+  title: String!
+  "The display status: BLOCKED for a blocked open or in-progress task."
+  status: TaskStatus!
+  "The stored status, never BLOCKED (the board places a started blocked task under in progress)."
+  storedStatus: TaskStatus!
+  isBlocked: Boolean!
+  priority: Priority!
+  size: TaskSize
+  "Hours, rounded to 2 places."
+  hours: Float
+  description: String
+  design: String
+  acceptance: String
+  deferUntil: DateTime
+  dueAt: DateTime
+  externalSystem: String
+  externalId: String
+  claimedBy: String
+  closedAt: DateTime
+  closedReason: String
+  labels: [String!]!
+  "Labelled needs-owner."
+  waitingForOwner: Boolean!
+  revision: Long!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  "Notes oldest first, 50 per page."
+  notes(first: Int = 50, after: String): NoteConnection! @cost(weight: "10")
+  "Live links, readiness types first then by id, at most 100, and how many there are."
+  links(first: Int = 100): TaskLinks! @cost(weight: "10")
+  """
+  The task's changes, newest first, 20 per page (at most 100); field keeps the task rows
+  that changed it.
+  """
+  history(first: Int = 20, after: String, field: String, author: AuthorKind): HistoryConnection!
+    @cost(weight: "10")
+  """
+  The task as it was at at, its labels and links then; null before it existed. Read-only by
+  construction.
+  """
+  asOf(at: DateTime!): TaskVersion @cost(weight: "10")
+  """
+  The task's graph neighbours one hop away, at most 20, in the card's scope: a node of another organisation is not
+  listed, a
+  fact the scope may not see is neither listed nor counted (it takes no slot). Graph off, or no node for the task:
+  none.
+  """
+  neighbours: [GraphNeighbour!]! @cost(weight: "10")
+}
+
+type TaskConnection {
+  edges: [TaskEdge!]!
+  pageInfo: PageInfo!
+  "Every task the filter matches: the footer's number."
+  totalCount: Int!
+}
+
+type TaskCounts {
+  total: Int!
+  byStatus: [StatusCount!]!
+  "The board's columns: a started blocked task counts under in progress."
+  byBoardColumn: [StatusCount!]!
+}
+
+type TaskEdge {
+  cursor: String!
+  node: Task!
+}
+
+"The limits the client reads instead of repeating them."
+type TaskLimits {
+  "The most tasks one bulk write takes."
+  bulk: Int!
+}
+
+"""
+A live link seen from the task: Outgoing = this task is its source. Other is null
+when the other task's
+organisation is outside the card's scope: its display id only.
+"""
+type TaskLink {
+  linkId: Long!
+  type: String!
+  outgoing: Boolean!
+  readiness: Boolean!
+  otherDisplayId: String!
+  other: Task
+}
+
+type TaskLinks {
+  items: [TaskLink!]!
+  totalCount: Int!
+}
+
+"""
+A link as it was; the other task's title and status as they were then, null when its organisation is outside
+the card's scope.
+"""
+type TaskLinkVersion {
+  linkId: Long!
+  type: String!
+  outgoing: Boolean!
+  readiness: Boolean!
+  otherDisplayId: String!
+  otherTitle: String
+  otherStatus: TaskStatus
+}
+
+type TaskStats {
+  created: Provenance!
+  lastChange: Provenance!
+  "The task's own log rows."
+  versions: Int!
+  "Tokens of every row of the task, its notes, labels and links whose agent is not the owner."
+  agentTokens: Long!
+}
+
+"A task as of an instant (read-only: no mutation takes these fields)."
+type TaskVersion {
+  "Its last log row at or before At."
+  seq: Long!
+  at: DateTime!
+  revision: Long!
+  title: String!
+  type: String!
+  status: TaskStatus!
+  priority: Priority!
+  size: TaskSize
+  hours: Float
+  description: String
+  design: String
+  acceptance: String
+  deferUntil: DateTime
+  dueAt: DateTime
+  labels: [String!]!
+  links: [TaskLinkVersion!]!
+  closedAt: DateTime
+  closedReason: String
+}
+
+"One change of a step: Owner is the value the step's write left, Current the value now, Result the value after."
+type UndoChange {
+  entity: String!
+  entityId: Long!
+  taskDisplayId: String!
+  kind: UndoChangeKind!
+  field: String!
+  text: String
+  owner: String
+  current: String
+  result: String
+  conflict: Boolean!
+  confirmable: Boolean!
+  reason: String
+  currentBy: Provenance
+}
+
+"""
+The owner's undo stack as the site reads it: steps newest first, capReached when the next step
+would pass the
+bulk cap.
+"""
+type UndoPreview {
+  steps: [UndoStep!]!
+  more: Boolean!
+  capReached: Boolean!
+}
+
+"What an apply did: the tasks as they are now, the change lines reverted and kept."
+type UndoResult {
+  tasks: [Task!]!
+  reverted: Int!
+  kept: Int!
+}
+
+"One owner site write: the tasks it touches at their revision now (sent back on apply) and its change lines."
+type UndoStep {
+  writeId: Long!
+  at: DateTime!
+  tasks: [UndoTask!]!
+  changes: [UndoChange!]!
+}
+
+type UndoTask {
+  taskId: ID!
+  displayId: String!
+  revision: Long!
+}
+
+type UnresolvedItem {
+  kind: String!
+  card: String!
+  line: Int
+  detail: String!
+}
+
+"A saved view of the tree and how many tasks it holds in the scope."
+type ViewCount {
+  view: String!
+  count: Int!
+}
+
+type Viewer {
+  name: String!
+  "When this read-only agent session ends; null for the owner's own session."
+  readOnlyUntil: DateTime
+  """
+  The agent that asked for the session's link; null for the owner's own session or a link that named
+  none.
+  """
+  agent: String
+  "That agent's Claude Code session id; null likewise."
+  agentSession: String
+  "When the session's link was made; null for the owner's own session."
+  linkMadeAt: DateTime
+  "Who made the link (owner); null for the owner's own session."
+  linkMadeBy: String
+}
+
+type WaitingConnection {
+  edges: [WaitingEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type WaitingEdge {
+  cursor: String!
+  node: WaitingItem!
+}
+
+type WaitingItem {
+  task: Task!
+  "When needs-owner was last added; AskedBy is that write."
+  since: DateTime!
+  askedBy: Provenance!
+  "The first paragraph of the description, else the newest note."
+  question: String
+  "The newest note when it is not the question."
+  contextNote: String
+}
+
+type WorkerState {
+  name: String!
+  awake: Boolean!
+}
+
+"The node interface is implemented by entities that have a global unique identifier."
+interface Node {
+  id: ID!
+}
+
+input CreateTaskInput {
+  project: String!
+  title: String!
+  type: String
+  priority: Priority
+  size: TaskSize
+  description: String
+  labels: [String!]
+  "Required for P0 and P1 (the hub refuses such a task without it)."
+  acceptance: String
+}
+
+"""
+The site's fact filter (FactFilter); Personal shows the personal group,
+Text is a
+full-text filter over text, why and how.
+"""
+input FactFilterInput {
+  scope: FactScopeInput!
+  "The facts of one card (its MemoryCard id)."
+  card: ID
+  types: [FactType!]
+  staleOnly: Boolean! = false
+  needsCheckOnly: Boolean! = false
+  conflictsOnly: Boolean! = false
+  fileOwnedOnly: Boolean! = false
+  personal: Boolean! = true
+  includeRetired: Boolean! = false
+  text: String
+}
+
+"""
+A change to a fact's wording or kind; null = unchanged, "" clears why, how and kind. A new text, why or how is a
+new fact
+that supersedes this one. No check fields: a check is registered code (D95).
+"""
+input FactPatchInput {
+  text: String
+  why: String
+  howToApply: String
+  kind: String
+}
+
+"""
+Whose facts a read sees (D144): a project's, an organisation's, or - neither named - the personal ones only.
+Never both.
+"""
+input FactScopeInput {
+  project: String
+  org: String
+}
+
+"""
+The toolbar's scope (D161): nothing = "All projects" = the personal organisations only; a project; the org filter
+(WORK, PERSONAL, or an organisation's name).
+"""
+input GraphScopeInput {
+  project: String
+  org: String
+}
+
+"A task and the revision the client saw (a bulk write)."
+input TaskAtInput {
+  id: ID!
+  revision: Long!
+}
+
+"The list's filter; null or empty = no condition. Statuses are display statuses."
+input TaskFilterInput {
+  projects: [String!]
+  org: OrgScope! = ALL
+  statuses: [TaskStatus!]
+  types: [String!]
+  priorities: [Priority!]
+  sizes: [TaskSize!]
+  "Every one must be present."
+  labels: [String!]
+  readyOnly: Boolean! = false
+  blockedOnly: Boolean! = false
+  changedSince: DateTime
+  changedBy: AuthorKind
+  changedBySession: String
+  text: String
+}
+
+"Fields to change; a field left out stays; Clear empties the named ones."
+input TaskPatchInput {
+  title: String
+  type: String
+  priority: Priority
+  size: TaskSize
+  hours: Float
+  description: String
+  design: String
+  acceptance: String
+  deferUntil: DateTime
+  dueAt: DateTime
+  clear: [TaskField!]
+}
+
+"A conflicting change the owner confirmed (its entity, id and field as the preview named them)."
+input UndoFieldInput {
+  entity: String!
+  entityId: Long!
+  field: String!
+}
+
+input UndoStepInput {
+  writeId: Long!
+  tasks: [TaskAtInput!]!
+  confirmed: [UndoFieldInput!]
+}
+
+"""
+How the snapshot was found: ok, missing (no file yet), unreadable (does not parse),
+stale (older than an hour).
+"""
+enum AgentUsageState {
+  OK
+  MISSING
+  UNREADABLE
+  STALE
+}
+
+enum AnswerOutcome {
+  OPEN
+  DONE
+  DROP
+}
+
+"The eight Atlas views (D101); one to one with AtlasView by name."
+enum AtlasViewId {
+  LANDSCAPE
+  PROJECT
+  DYNAMIC
+  DEPLOYMENT
+  DATA_MODEL
+  MATRIX
+  DECISIONS
+  HOOKS
+}
+
+enum AuthorKind {
+  OWNER
+  AGENT
+}
+
+"Who holds the truth of a card file (D92): no directory shows it, its file, or the hub."
+enum CardOwner {
+  NONE
+  FILE
+  HUB
+}
+
+"A back-flow conflict's choices (D149): keep the file edit, use the database edit, retire the fact again."
+enum ConflictKeep {
+  FILE
+  DATABASE
+  RETIRE_AGAIN
+}
+
+"""
+A memory directory's state on the site: a configured root the hub has not imported, the shadow phase, a switch
+running
+now, switched. "Ready to switch" is not stored: shadow plus an identical comparison.
+"""
+enum DirectoryState {
+  NOT_IMPORTED
+  SHADOW
+  SWITCHING
+  SWITCHED
+}
+
+"Where a fact of a scope comes from, in table order (D108)."
+enum FactGroup {
+  OWN
+  ORGANISATION
+  PERSONAL
+  EVERYWHERE
+}
+
+"The order of the site's fact list: stale first, or the card's file order (only with a card)."
+enum FactOrder {
+  STALE_FIRST
+  CARD_ORDER
+}
+
+"A fact's type, from its card's metadata.type (D99); stored as its name."
+enum FactType {
+  USER
+  FEEDBACK
+  PROJECT
+  REFERENCE
+}
+
+"A fact's state on the site: fresh, stale (\"check\", the agents' word), retired."
+enum Freshness {
+  FRESH
+  CHECK
+  RETIRED
+}
+
+enum GraphDirection {
+  BOTH
+  OUT
+  IN
+}
+
+"Neighbourhood follows every edge kind both ways (depth 1-3); Impact what depends on the focus (depth 1-4)."
+enum GraphWalkMode {
+  NEIGHBOURHOOD
+  IMPACT
+}
+
+"Which organisations a list reads: every one, the personal ones, the work ones."
+enum OrgScope {
+  ALL
+  PERSONAL
+  WORK
+}
+
+"Task priority, P0 highest. Stored as its name."
+enum Priority {
+  P0
+  P1
+  P2
+  P3
+  P4
+}
+
+enum TaskField {
+  SIZE
+  HOURS
+  DESCRIPTION
+  DESIGN
+  ACCEPTANCE
+  DEFER_UNTIL
+  DUE_AT
+}
+
+"""
+List orders. Number: project key (ordinal), then number. UpdatedDesc: UpdatedAt desc, Id desc. Priority: P0 first,
+then UpdatedAt desc, Id desc (the board's order). Newest: CreatedAt desc, Id desc.
+"""
+enum TaskOrder {
+  NUMBER
+  UPDATED_DESC
+  PRIORITY
+  NEWEST
+}
+
+"A task's t-shirt size. Stored as its name."
+enum TaskSize {
+  XS
+  S
+  M
+  L
+}
+
+"""
+A task's status on the site: the display statuses (BLOCKED = a blocked open or in-progress task) and, for
+storedStatus, the stored ones (never BLOCKED).
+"""
+enum TaskStatus {
+  OPEN
+  IN_PROGRESS
+  BLOCKED
+  WAITING
+  DEFERRED
+  WATCH
+  DONE
+  DROPPED
+}
+
+"What a change line does: a field (a status with its closed fields counts as one), a create, or a removal flag."
+enum UndoChangeKind {
+  FIELD
+  STATUS
+  CREATE
+  REMOVAL
+}
+
+enum UndoDirection {
+  UNDO
+  REDO
+}
+
+"The `DateTime` scalar type represents a date and time with time zone offset information."
+scalar DateTime
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/date-time.html")
+
+"The `Long` scalar type represents a signed 64-bit integer."
+scalar Long
+  @specifiedBy(url: "https://scalars.graphql.org/chillicream/long.html")
+
+"The purpose of the `cost` directive is to define a `weight` for GraphQL types, fields, and arguments. Static analysis can use these weights when calculating the overall cost of a query or response."
+directive @cost(
+  "The `weight` argument defines what value to add to the overall cost for every appearance, or possible appearance, of a type, field, argument, etc."
+  weight: String!
+) on
+  | SCALAR
+  | OBJECT
+  | FIELD_DEFINITION
+  | ARGUMENT_DEFINITION
+  | ENUM
+  | INPUT_FIELD_DEFINITION

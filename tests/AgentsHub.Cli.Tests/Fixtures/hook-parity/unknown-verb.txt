@@ -1,0 +1,4 @@
+## stdout
+## stderr
+aghub hook: unknown event 'stop'; use session-start, prompt, pre-tool, post-tool, end or subagent-start
+## calls

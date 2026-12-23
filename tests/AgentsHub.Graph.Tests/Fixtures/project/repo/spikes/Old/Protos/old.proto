@@ -1,0 +1,8 @@
+syntax = "proto3";
+package cafe.old;
+
+// a spike's service: no rpc of the repository
+service OldOrders { rpc Find (FindRequest) returns (FindReply); }
+
+message FindRequest {}
+message FindReply {}

@@ -1,0 +1,279 @@
+/* React Aria positions its portaled popovers inline, so the design's anchor offsets give way inside them. */
+.ah-overlay {
+  z-index: var(--layer-menu);
+  outline: none;
+}
+.ah-overlay > .ah-popover,
+.ah-overlay .ah-menu {
+  position: static;
+}
+/* React Aria's pressable rule, served here instead of an inline <style> (CSP). */
+[data-react-aria-pressable] {
+  touch-action: pan-x pan-y pinch-zoom;
+}
+.ah-stripe__btn[aria-expanded="true"] {
+  background: var(--bg-active);
+  color: var(--icon);
+}
+/* The gear is a menu, never pressed: the Settings screen is shown by aria-current. */
+.ah-stripe__btn--focused[aria-current="page"],
+.ah-stripe__btn--focused[aria-current="page"]:hover {
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+}
+/* Hover never selects. */
+.ah-palette__item--active {
+  background: var(--selection);
+}
+.ah-palette__item:hover:not(.ah-palette__item--active),
+.ah-menu__item:hover:not(.ah-menu__item--active) {
+  background: var(--bg-hover);
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+.ah-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg-window);
+}
+.ah-island__body--stack .ah-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.ah-table tfoot td {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--layer-sticky);
+  background: var(--bg-island);
+  box-shadow: inset 0 1px 0 var(--border-divider);
+}
+.ah-filter.ah-filter {
+  min-width: 0;
+  margin: var(--space-12) 0 0;
+  padding: 0 var(--space-12);
+  border: 0;
+}
+.ah-filter:last-child {
+  padding-bottom: var(--space-12);
+}
+.ah-filter .ah-filter__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: auto;
+}
+.ah-filter__row > .ah-check {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.ah-filter__face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.ah-filter__face > .ah-swatch,
+.ah-filter__face > .ah-icon {
+  flex: none;
+}
+.ah-filter__count {
+  margin-left: auto;
+}
+.ah-act-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ah-act {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 5px var(--space-12) var(--space-6);
+  box-shadow: inset 0 -1px 0 var(--border-subtle);
+}
+.ah-act__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 20px;
+  min-width: 0;
+}
+.ah-act__head > * {
+  flex: none;
+}
+.ah-act__head > .ah-secondary:first-child {
+  display: flex;
+}
+.ah-act__head > .ah-act__who {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-act__head > .ah-act__age {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.ah-act__what {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 16px;
+  min-width: 0;
+}
+.ah-act__what > * {
+  flex: none;
+}
+.ah-act__what > .ah-act__subject {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ah-act__what > .ah-act__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-inbox__foot {
+  min-width: 0;
+}
+.ah-inbox__by {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.ah-inbox__by > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ah-inbox__foot > .ah-session,
+.ah-inbox__foot > .ah-inbox__answer {
+  flex: none;
+}
+.ah-act__new {
+  display: inline-flex;
+  margin-right: var(--space-2);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ah-tabstrip {
+  flex: 1;
+  min-width: 0;
+  margin-left: calc(-1 * var(--space-6));
+}
+.ah-toolrow {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 36px;
+  padding: var(--space-4) var(--space-6);
+  box-shadow: inset 0 -1px 0 var(--border-divider);
+}
+.ah-toolrow__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-left: auto;
+}
+.ah-right {
+  display: flex;
+  flex: none;
+  min-height: 0;
+}
+.ah-right__panes {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 300px;
+  min-height: 0;
+}
+.ah-right__panes > .ah-island,
+.ah-right__panes .ah-split__pane > .ah-island {
+  flex: 1 1 0;
+}
+.ah-right > .ah-stripe {
+  margin-right: calc(-1 * var(--gap-island));
+}
+.ah-right--closed > .ah-stripe {
+  margin-left: calc(-1 * var(--gap-island));
+}
+.ah-topbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--size-header);
+  padding-right: var(--space-8);
+}
+.ah-topbar__side {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: max-content;
+}
+.ah-topbar__side--end {
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+.ah-topbar__scope {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--size-header);
+  padding: 0 var(--space-12) 0 var(--space-6);
+  border-radius: 0 0 var(--radius-xl) 0;
+}
+.ah-topbar__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ah-topbar__search {
+  flex: 0 1 420px;
+  min-width: 200px;
+}
+.ah-topbar__field {
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+}
+/* The field is a button: the kit's 100 % tall input box would put its words at the top. */
+.ah-topbar__placeholder {
+  height: auto;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-topbar__agent {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--space-8);
+  color: var(--text);
+  font: var(--type-body);
+  white-space: nowrap;
+}
+.ah-topbar__agent .ah-icon {
+  color: var(--icon);
+}
+
+.ah-left-split {
+  display: contents;
+}
+.ah-left-split > .ah-split > .ah-split__pane--second:has(> .ah-island--collapsed) {
+  flex: none !important;
+}

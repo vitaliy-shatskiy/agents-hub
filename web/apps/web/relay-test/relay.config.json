@@ -1,0 +1,12 @@
+{
+  "src": "./src",
+  "schema": "./schema.graphql",
+  "language": "typescript",
+  "eagerEsModules": true,
+  "excludes": ["**/node_modules/**", "**/__generated__/**"],
+  "persistConfig": {
+    "file": "./persisted-operations.json",
+    "algorithm": "SHA256",
+    "include_query_text": true
+  }
+}

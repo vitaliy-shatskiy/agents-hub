@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- The aghub install verbs' library: every step reaches the machine only through the port in Machine/, so the tests run
+         unelevated on fakes; the Windows adapters of that port live in Windows/, tested on real temporary folders by
+         AgentsHub.Install.Windows.Tests alone. -->
+    <ItemGroup>
+        <InternalsVisibleTo Include="AgentsHub.Install.Windows.Tests"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- the event source of the service (Windows/WindowsEventLog) -->
+        <PackageReference Include="System.Diagnostics.EventLog"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Paths\AgentsHub.Paths.csproj"/>
+        <!-- SwapJournal.Read: the one reader of the swap journal -->
+        <ProjectReference Include="..\AgentsHub.Hooks\AgentsHub.Hooks.csproj"/>
+        <!-- DatabaseCopy: a backup or probe copy is opened only through Storage, never with a connection of its own -->
+        <ProjectReference Include="..\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- Schema/: the schema of a backup copy, read-only; the same SQLite the hub's storage runs on (MIT) -->
+        <PackageReference Include="Microsoft.Data.Sqlite"/>
+    </ItemGroup>
+</Project>

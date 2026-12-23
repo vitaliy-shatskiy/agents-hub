@@ -1,0 +1,13 @@
+# Generated or vendored: never formatted.
+node_modules
+**/dist
+pnpm-lock.yaml
+design.lock.json
+apps/web/src/design
+design-system
+**/__generated__
+**/__golden__
+apps/web/persisted-operations.json
+**/playwright-report
+**/test-results
+**/e2e/__screens__

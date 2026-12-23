@@ -1,0 +1,159 @@
+/* The design kit has no FilterBar rules; these use its tokens and classes. */
+.ah-fbar-row {
+  display: flex;
+  flex: none;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+  min-height: var(--size-control);
+}
+/* Never wraps or scrolls: only Search shrinks, then the line folds step by step (data-fold). */
+.ah-fbar-row.ah-tbar {
+  overflow: hidden;
+}
+.ah-fbar-row > .ah-icon {
+  margin-left: var(--space-4);
+}
+/* Two classes: the kit's .ah-field sets min-width 0 and may load later. */
+.ah-fbar-row > .ah-tsearch {
+  flex: 0 1 200px;
+  min-width: 180px;
+}
+.ah-fbar-row > .ah-tsearch--narrow {
+  flex-basis: 140px;
+  min-width: 140px;
+}
+.ah-tsearch .ah-input {
+  height: 28px;
+}
+.ah-tsearch .ah-input__el::-webkit-search-cancel-button {
+  display: none;
+}
+.ah-tsearch__pop {
+  width: 260px;
+  padding: var(--space-6);
+}
+.ah-tbar[data-fold="7"] .ah-seg__item > span,
+.ah-tbar[data-fold="8"] .ah-seg__item > span {
+  display: none;
+}
+.ah-fbar-row > .ah-icon {
+  flex: none;
+  color: var(--icon-muted);
+}
+.ah-fbar-row > .ah-chip {
+  flex: none;
+}
+.ah-fbar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+.ah-fbar__end {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  margin-left: auto;
+}
+
+.ah-fchip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 1px;
+}
+.ah-fchip__main {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.ah-fchip__value {
+  color: var(--text);
+  font-weight: 600;
+}
+.ah-fchip__x {
+  justify-content: center;
+  width: var(--size-chip);
+  padding: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.ah-fbar__panel {
+  display: flex;
+  flex-direction: column;
+  width: 300px;
+  min-width: 300px;
+  max-width: 300px;
+  max-height: 420px;
+  overflow: hidden;
+}
+.ah-fbar__find .ah-input {
+  height: 28px;
+}
+.ah-fbar__list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 0;
+  overflow-y: auto;
+}
+.ah-fbar__row {
+  height: 24px;
+}
+.ah-fbar__row:hover {
+  background: var(--bg-hover);
+}
+.ah-fbar__row-val {
+  flex: none;
+  max-width: 120px;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-fbar__row .ah-icon:last-child {
+  color: var(--icon-muted);
+}
+
+.ah-fbar__head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  height: 28px;
+}
+.ah-fbar__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-fbar__count {
+  flex: none;
+  color: var(--text-secondary);
+}
+.ah-fbar__value {
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-8);
+}
+.ah-fbar__value .ah-check__text {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+.ah-fbar__foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}

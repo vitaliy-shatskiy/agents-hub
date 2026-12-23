@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- Test only: the web smoke's graph (web/apps/web/e2e); never published, never in the installer -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+        <InvariantGlobalization>true</InvariantGlobalization>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\AgentsHub.Core\AgentsHub.Core.csproj"/>
+    </ItemGroup>
+</Project>

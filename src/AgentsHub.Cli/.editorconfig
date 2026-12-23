@@ -1,0 +1,19 @@
+[*.cs]
+# An executable: there is no caller's synchronization context to keep.
+dotnet_diagnostic.CA2007.severity = none
+# The types are public for AgentsHub.Cli.Tests, which drives them directly.
+dotnet_diagnostic.CA1515.severity = none
+
+[Queue/LocalQueue.cs]
+# The type is a queue of writes on disk; the suffix names it truly.
+dotnet_diagnostic.CA1711.severity = none
+
+[Verbs/Invocation.cs]
+# The System.CommandLine.Invocation namespace is never imported beside this type.
+dotnet_diagnostic.CA1724.severity = none
+# Succeeded is the verb's record of its rpcs, appended in order; nothing derives from it.
+dotnet_diagnostic.CA1002.severity = none
+
+# Line endings match .gitattributes (LF), so dotnet format and the build's style check agree with git.
+[*]
+end_of_line = lf

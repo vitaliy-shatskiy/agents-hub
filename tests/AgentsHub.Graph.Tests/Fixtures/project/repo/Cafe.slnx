@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cafe.Contracts/Cafe.Contracts.csproj" />
+    <Project Path="src\Cafe.Core\Cafe.Core.csproj" />
+    <Project Path="src/Cafe.Menu/Cafe.Menu.csproj" />
+    <Project Path="src/Cafe.Cli/Cafe.Cli.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cafe.Tests/Cafe.Tests.csproj" />
+  </Folder>
+</Solution>
