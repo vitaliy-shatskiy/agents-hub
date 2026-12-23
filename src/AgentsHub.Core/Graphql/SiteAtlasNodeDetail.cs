@@ -19,7 +19,7 @@ public sealed class SiteAtlasNodeDetail
     public SiteAtlasNode Node { get; }
 
     /// <summary>
-    ///     The instant read (D170: an instant inside a run is read at its end), the far ends of the edges too; null for
+    ///     The instant read (an instant inside a run is read at its end), the far ends of the edges too; null for
     ///     now.
     /// </summary>
     public DateTimeOffset? AsOf { get; }

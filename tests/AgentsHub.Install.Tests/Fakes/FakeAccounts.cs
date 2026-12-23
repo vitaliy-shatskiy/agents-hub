@@ -10,8 +10,8 @@ internal sealed class FakeAccounts(CallLog log) : IAccounts
 
     private readonly Dictionary<string, LocalAccount> _accounts = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Profiles by SID or folder name, with whether their hive is loaded.</summary>
-    private readonly Dictionary<string, bool> _profiles = new(StringComparer.OrdinalIgnoreCase);
+    /// <summary>Profiles by SID.</summary>
+    private readonly Dictionary<string, (string Folder, bool HiveLoaded)> _profiles = new(StringComparer.OrdinalIgnoreCase);
 
     private readonly Dictionary<string, List<string>> _rights = new(StringComparer.OrdinalIgnoreCase);
     private int _nextRid = 1100;
@@ -68,13 +68,23 @@ internal sealed class FakeAccounts(CallLog log) : IAccounts
     public ProfileRemoval DeleteProfile(string sid)
     {
         log.Write($"account delete-profile {sid}");
-        return RemoveProfile(sid);
+        if (!_profiles.TryGetValue(sid, out var profile))
+            return ProfileRemoval.NotFound;
+        if (profile.HiveLoaded)
+            return ProfileRemoval.HiveLoaded;
+        _profiles.Remove(sid);
+        return ProfileRemoval.Removed;
     }
 
-    public ProfileRemoval DeleteProfileFolder(string accountName)
+    public IReadOnlyList<string> OrphanProfiles(string accountName)
     {
-        log.Write($"account delete-profile-folder {accountName}");
-        return RemoveProfile(accountName);
+        log.Read($"account orphan-profiles {accountName}");
+        return
+        [
+            .. _profiles.Where(p => string.Equals(p.Value.Folder, accountName, StringComparison.OrdinalIgnoreCase) &&
+                                    !_accounts.Values.Any(a => string.Equals(a.Sid, p.Key, StringComparison.OrdinalIgnoreCase)))
+                .Select(p => p.Key),
+        ];
     }
 
     /// <summary>Arranges without a recorded call.</summary>
@@ -83,25 +93,15 @@ internal sealed class FakeAccounts(CallLog log) : IAccounts
         _accounts[account.Name] = account;
     }
 
-    /// <summary>Arranges by SID or folder name, without a recorded call.</summary>
-    public void AddProfile(string sidOrFolder, bool hiveLoaded)
+    /// <summary>Arranges without a recorded call.</summary>
+    public void AddProfile(string sid, bool hiveLoaded, string folder = "aghub")
     {
-        _profiles[sidOrFolder] = hiveLoaded;
+        _profiles[sid] = (folder, hiveLoaded);
     }
 
-    public bool HasProfile(string sidOrFolder)
+    public bool HasProfile(string sid)
     {
-        return _profiles.ContainsKey(sidOrFolder);
-    }
-
-    private ProfileRemoval RemoveProfile(string key)
-    {
-        if (!_profiles.TryGetValue(key, out var loaded))
-            return ProfileRemoval.NotFound;
-        if (loaded)
-            return ProfileRemoval.HiveLoaded;
-        _profiles.Remove(key);
-        return ProfileRemoval.Removed;
+        return _profiles.ContainsKey(sid);
     }
 
     private void Require(string name)

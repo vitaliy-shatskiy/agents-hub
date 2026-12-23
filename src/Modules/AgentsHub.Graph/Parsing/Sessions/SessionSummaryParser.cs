@@ -175,11 +175,11 @@ public sealed partial class SessionSummaryParser : IFileOnlyParser
     // the hash must follow the repository's name or path, as CommitParser reads it
     private static bool TiedToRepo(string line, string commitKey)
     {
-        var at = commitKey.LastIndexOf('@');
+        var at = commitKey.LastIndexOf('@', StringComparison.Ordinal);
         if (at <= 0)
             return false;
         var (repo, hash) = (commitKey[..at], commitKey[(at + 1)..]);
-        var name = Regex.Escape(repo[(repo.LastIndexOf('/') + 1)..]);
+        var name = Regex.Escape(repo[(repo.LastIndexOf('/', StringComparison.Ordinal) + 1)..]);
         var path = string.Join(@"[\\/]+", repo.Split('/').Select(Regex.Escape));
         return Regex.IsMatch(line,
             @"(?<![\w./\\:-])(?:" + path + "|" + name + @")(?:@|\s*:\s*|\s+)`?" + Regex.Escape(hash) +

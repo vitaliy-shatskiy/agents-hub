@@ -65,7 +65,7 @@ public sealed partial class PlanWiringTests
         var planned = outcome as Planned;
         Assert.True(planned is not null, string.Join('\n', outcome.Lines));
         Assert.Contains(
-            $@"[4 rights] grant read and execute to the owner's user: icacls.exe ""{GoldenMachine.DataDir}\bin"" /grant ""*{GoldenMachine.OwnerSid}:(OI)(CI)RX"" /Q   # D183: aghub runs non-elevated; never on {GoldenMachine.DataDir} itself, data\, secrets\ or the backups; logged like the others",
+            $@"[4 rights] grant read and execute to the owner's user: icacls.exe ""{GoldenMachine.DataDir}\bin"" /grant ""*{GoldenMachine.OwnerSid}:(OI)(CI)RX"" /Q   # aghub runs non-elevated; never on {GoldenMachine.DataDir} itself, data\, secrets\ or the backups; logged like the others",
             planned.Lines, StringComparer.Ordinal);
         Assert.DoesNotContain(planned.Lines, l => l.Contains("the owner's grant on", StringComparison.Ordinal));
         Assert.Empty(fake.Log.Writes);

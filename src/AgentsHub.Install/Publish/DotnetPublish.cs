@@ -21,12 +21,13 @@ public sealed record DotnetPublish(string Name, string Project, IReadOnlyList<st
             true),
     ];
 
-    public IReadOnlyList<string> CommandLine(string repo, string stage)
+    /// <param name="version">Stamped into the build; null: the project's own.</param>
+    public IReadOnlyList<string> CommandLine(string repo, string stage, string? version)
     {
         var output = Output.Length == 0 ? stage : Path.Combine(stage, Output);
         return
         [
-            "publish", Path.Combine(repo, Project), "-c", "Release", .. Arguments, "-o", output, "--nologo", "-v", "q",
+            "publish", Path.Combine(repo, Project), "-c", "Release", .. Arguments, .. version is null ? [] : (string[])[$"-p:Version={version}"], "-o", output, "--nologo", "-v", "q",
         ];
     }
 }

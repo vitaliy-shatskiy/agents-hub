@@ -115,11 +115,7 @@ public static class AtlasViewVerbs
         };
         var limit = new Option<int>("--limit")
         { Description = $"Rows per table, 1 to {MaxLimit} (default 50)", DefaultValueFactory = _ => 50 };
-        limit.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > MaxLimit))
-                r.AddError($"--limit must be 1 to {MaxLimit}, not {n}");
-        });
+        limit.UpTo(MaxLimit);
         // the site's address keys (web/packages/core atlas/url.ts)
         (Option<string[]> Option, string Key)[] lists =
         [

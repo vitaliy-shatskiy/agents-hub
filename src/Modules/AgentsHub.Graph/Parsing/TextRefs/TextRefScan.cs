@@ -56,7 +56,7 @@ public static partial class TextRefScan
                 continue;
             }
 
-            if (table && line.TrimStart().StartsWith('|'))
+            if (table && line.TrimStart().StartsWith('|', StringComparison.Ordinal))
                 continue;
             table = false;
             var mark = FenceMark(line);
@@ -151,7 +151,7 @@ public static partial class TextRefScan
 
     private static bool IsTableStart(List<(int Line, string Text)> lines, int i)
     {
-        return lines[i].Text.TrimStart().StartsWith('|') && i + 1 < lines.Count &&
+        return lines[i].Text.TrimStart().StartsWith('|', StringComparison.Ordinal) && i + 1 < lines.Count &&
                lines[i + 1].Text.Contains('|', StringComparison.Ordinal)
                && TableSeparator().IsMatch(lines[i + 1].Text);
     }

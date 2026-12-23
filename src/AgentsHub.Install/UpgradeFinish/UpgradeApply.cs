@@ -52,6 +52,8 @@ public static class UpgradeApply
 
         // only after a verified upgrade, never a failure: what is in use stays for a later run, the replaced version is the rollback
         lines.AddRange(new BinRetention(machine).AfterUpgrade(o.BinRoot, o.Version, stage, liveDir));
+        if (!HubSwitches.Enabled(plan.NewSettings).Contains(HubSwitches.Search, StringComparer.Ordinal))
+            return result with { Lines = lines }; // Search off: no embedding worker ever starts
         lines.Add(await EmbeddingCheck.RunAsync(machine, o.BinRoot, stage,
             SettingLines.ValueOf(plan.NewSettings, "Hub__PipeName") ?? pipe, ct).ConfigureAwait(false));
         return result with { Lines = lines };

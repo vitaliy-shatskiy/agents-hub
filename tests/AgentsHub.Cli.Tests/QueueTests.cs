@@ -13,7 +13,7 @@ public sealed class QueueTests : IDisposable
     private static readonly string Probe = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..",
         "..", "QueueAppendProbe", "bin",
         Path.GetFileName(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)))!,
-        "net10.0", "QueueAppendProbe.exe"));
+        "net11.0", "QueueAppendProbe.exe"));
 
     private readonly string _root = Path.Combine(Path.GetTempPath(), "aghub-tests", Guid.NewGuid().ToString("N"));
 

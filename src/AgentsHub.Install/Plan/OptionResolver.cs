@@ -57,7 +57,7 @@ public static partial class OptionResolver
             : "");
         var gitPath = o.GitPath ?? kept.SayRegistered("GitPath", "Graph__GitPath") ?? "";
 
-        var version = o.Version ?? inputs.Checkout.HeadVersion;
+        var version = o.Version ?? inputs.Source.Version;
         if (VersionRefusal(version, c) is { } versionRefusal)
         {
             stop = text.Failed("version", versionRefusal);
@@ -81,7 +81,8 @@ public static partial class OptionResolver
             HookJournalDir = Path.GetFullPath(hookJournalDir ?? inputs.Defaults.HookJournalDir),
             BackupDir = backup,
             Version = version,
-            Repo = inputs.Checkout.Repo,
+            Repo = inputs.Source.Root,
+            Package = (inputs.Source as PackageFacts)?.Package,
             EcoFlagPath = ecoFlag,
             AgentUsageSnapshot = Path.IsPathFullyQualified(snapshot) ? Path.GetFullPath(snapshot) : snapshot,
             AgentUsageTask = task,
@@ -121,10 +122,15 @@ public static partial class OptionResolver
             return $"version '{version}' is not a directory name";
         if (string.Equals(version, "current", StringComparison.OrdinalIgnoreCase))
             return $"version 'current' is the name of the link to the installed version: choose another {c.Flag("Version")}";
-        // the names of a version's siblings and leftovers, which a later run deletes
-        return StampOrLeftover().IsMatch(version)
+        return IsStampOrLeftover(version)
             ? $"version '{version}' ends like a directory this installer makes and deletes: choose another {c.Flag("Version")}"
             : null;
+    }
+
+    /// <summary>The names of a version's siblings and leftovers, which a later run deletes.</summary>
+    internal static bool IsStampOrLeftover(string version)
+    {
+        return StampOrLeftover().IsMatch(version);
     }
 
     private static string? BackupRefusal(string dataDir, string backup)

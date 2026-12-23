@@ -135,7 +135,7 @@ One numbered item per decision. A later decision can supersede or amend an earli
 1. The product is Agents Hub, and its first module is UBT. The name is neutral, because agents of any vendor use the same CLI.
 2. The code lives in a repository of its own, `agents-hub`.
 3. The hub runs natively on Windows, not in Docker. Windows Task Scheduler starts it at logon. *(Superseded by D63: a Windows service starts at boot.)*
-4. The core runs on ASP.NET Core and .NET 10 LTS with the normal JIT runtime. NativeAOT is used only where a measurement shows the need; today that is the hook program.
+4. The core runs on ASP.NET Core and .NET 11 with the normal JIT runtime. .NET 11 is a standard-term release (STS), not LTS: Microsoft supports it until 14 November 2028. NativeAOT is used only where a measurement shows the need; today that is the hook program.
 5. Code is split into modules and vertical slices, one class per endpoint. *(Amended by D111: the API of the site is a GraphQL schema, and the few HTTP routes are minimal APIs.)*
 6. Heavy modules are separate processes from the start. The core wakes them on request and stops them after 10 idle minutes. The reason is memory.
 7. The program that runs a machine's other Claude Code hooks stays separate from the hub, and the hub reads its statistics. *(Not built; the hub reads only the journal of its own hooks.)*
@@ -244,7 +244,7 @@ One numbered item per decision. A later decision can supersede or amend an earli
 77. An imported row keeps its old number in the external id.
 78. The Windows service and the hub account come last in the first slice. During development the core is a console program.
 79. The database is not encrypted at rest. Its access list protects it, and the risk of a stolen disk is accepted.
-80. `aghub` prints TOON by default and JSON with `--json`. There is no output for people; they use the site.
+80. `aghub` prints TOON by default and JSON with `--json`. There is no output for people; they use the site. The one-time links to the site are the exception: each stands alone on its line, to be clicked.
 81. The first verbs are ready, list, show, add, note, claim, close, link, find, capsule and repair-blocked. The fact verbs follow with memory.
 82. The capsule holds, in this order: changed, mine, ready (five at most), worktrees, pointers. Rows are dropped from the end when the budget runs out. Tasks that wait for the owner are not in it.
 83. The project of a session comes from its directory. An unknown directory gets a capsule without a project and a hint to register it.

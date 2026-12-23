@@ -72,7 +72,7 @@ public sealed class GitTestContainer : IDisposable
     public static void Use(IServiceCollection services)
     {
         services.AddSingleton(s =>
-            new GitProcess(s.GetRequiredService<GitOptions>(), Name, log: s.GetService<ILogger<GitProcess>>()));
+            new GitProcess(s.GetRequiredService<GitOptions>(), Name, TestTimeouts.Hang, s.GetService<ILogger<GitProcess>>()));
     }
 
     /// <summary>Grants read of the repository's <c>.git</c> only, never the working tree. Windows only.</summary>

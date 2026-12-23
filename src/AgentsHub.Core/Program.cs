@@ -188,7 +188,11 @@ public static partial class Program
         services.AddSingleton(features);
         services.AddSingleton(TimeProvider.System);
         services.AddSingleton(s =>
-            new HubWriter(db, s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<HubWriter>>()));
+        {
+            // the writer opens the database file before any hosted service starts
+            HubMigration.CreateDataDirectory(db);
+            return new HubWriter(db, s.GetRequiredService<TimeProvider>(), s.GetRequiredService<ILogger<HubWriter>>());
+        });
         services.AddSingleton(s => new HubReader(db, s.GetRequiredService<ILogger<HubReader>>()));
         services.AddSingleton<IUbtService>(s =>
             new UbtService(s.GetRequiredService<HubWriter>(), s.GetRequiredService<HubReader>(),

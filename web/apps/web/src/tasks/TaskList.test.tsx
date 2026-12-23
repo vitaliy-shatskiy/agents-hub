@@ -165,7 +165,7 @@ function stubWidth(w: number) {
     class {
       constructor(private cb: ResizeObserverCallback) {}
       observe() {
-        setTimeout(() => this.cb([{ contentRect: { width: w } } as ResizeObserverEntry], this as unknown as ResizeObserver), 0);
+        setTimeout(() => this.cb([{ contentRect: { width: w } } as ResizeObserverEntry], this), 0);
       }
       disconnect() {}
       unobserve() {}
@@ -194,7 +194,7 @@ describe("TaskList footer", () => {
     tree.resolve(treeAnswer);
     await waitFor(() => expect(document.querySelector(".ah-tree__meta")).not.toBeNull());
     emitChange();
-    await screen.findByText("11 of 11 · All projects", {}, { timeout: 3000 });
+    await screen.findByText("11 of 11 · All projects");
     footers.stop();
     expect(rowIds()).toHaveLength(12);
     expect(rowEl("T5")!.className).toContain("ah-row--out");
@@ -211,7 +211,7 @@ describe("TaskList footer", () => {
     renderScreen();
     await screen.findByText("12 of 112 · All projects · more rows load on scroll");
     emitChange();
-    await screen.findByText("11 of 111 · All projects · more rows load on scroll", {}, { timeout: 3000 });
+    await screen.findByText("11 of 111 · All projects · more rows load on scroll");
     expect(rowIds()).toHaveLength(12);
   });
 
@@ -221,7 +221,7 @@ describe("TaskList footer", () => {
     await screen.findByText("12 of 12 · All projects");
     const footers = watchFooter();
     emitChange();
-    await waitFor(() => expect(rowIds()).toHaveLength(13), { timeout: 3000 });
+    await waitFor(() => expect(rowIds()).toHaveLength(13));
     footers.stop();
     for (const s of footers.seen) {
       const m = /^(\d+) of (\d+)/.exec(s);
@@ -236,7 +236,7 @@ describe("TaskList footer", () => {
     await screen.findByText("12 of 12 · All projects");
     const footers = watchFooter();
     emitChange();
-    await screen.findByText("13 of 13 · All projects", {}, { timeout: 3000 });
+    await screen.findByText("13 of 13 · All projects");
     footers.stop();
     expect(rowIds()).toHaveLength(13);
     expect(footers.seen.filter((s) => /^\d+ of \d+/.test(s))).toEqual(["12 of 12 · All projects", "13 of 13 · All projects"]);
@@ -313,7 +313,7 @@ describe("TaskList live rows", () => {
     renderScreen();
     await screen.findByText("12 of 12 · All projects");
     emitChange();
-    await waitFor(() => expect(rowIds()[0]).toBe("T13"), { timeout: 3000 });
+    await waitFor(() => expect(rowIds()[0]).toBe("T13"));
     expect(rowEl("T13")!.className).toContain("ah-row--pulse");
     expect(screen.queryByText(/ new$/)).toBeNull();
     expect(hub.named("TaskListQuery")).toHaveLength(1);
@@ -330,7 +330,7 @@ describe("TaskList live rows", () => {
     const scroller = document.querySelector<HTMLElement>(".ah-table-wrap")!;
     Object.defineProperty(scroller, "scrollTop", { configurable: true, writable: true, value: 300 });
     emitChange();
-    const pill = await screen.findByRole("button", { name: "Show 1 new task (Home)" }, { timeout: 3000 });
+    const pill = await screen.findByRole("button", { name: "Show 1 new task (Home)" });
     expect(pill.textContent).toBe("1 new");
     expect(rowEl("T13")).toBeNull();
     expect(rowIds()).toHaveLength(12);
@@ -354,7 +354,7 @@ describe("TaskList live rows", () => {
     const grid = screen.getByRole("grid");
     fireEvent.mouseEnter(grid);
     emitChange();
-    await screen.findByRole("button", { name: "Show 1 new task (Home)" }, { timeout: 3000 });
+    await screen.findByRole("button", { name: "Show 1 new task (Home)" });
     expect(rowEl("T13")).toBeNull();
     fireEvent.keyDown(grid, { key: "Home" });
     await waitFor(() => expect(rowIds()[0]).toBe("T13"));
@@ -476,7 +476,7 @@ describe("TaskList selection and bulk", () => {
     expect(await screen.findByRole("menuitem", { name: "Open" })).toBeTruthy();
     await pick("menuitem", "Close as duplicate...");
     const dialog = await screen.findByRole("dialog", { name: "Close as duplicate" });
-    const original = await within(dialog).findByRole("menuitemradio", { name: "DEMO-3 The original" }, { timeout: 3000 });
+    const original = await within(dialog).findByRole("menuitemradio", { name: "DEMO-3 The original" });
     expect(within(dialog).queryByRole("menuitemradio", { name: /DEMO-12/ })).toBeNull();
     await userEvent.click(original);
     await userEvent.click(original);
@@ -566,7 +566,7 @@ describe("TaskList reload and replay", () => {
     await screen.findByText("12 of 12 · All projects");
     const footers = watchFooter();
     emitChange();
-    await screen.findByText("14 of 250 · All projects · more rows load on scroll", {}, { timeout: 3000 });
+    await screen.findByText("14 of 250 · All projects · more rows load on scroll");
     footers.stop();
     expect(rowIds()[0]).toBe("T40");
     expect(rowIds()).toHaveLength(14);

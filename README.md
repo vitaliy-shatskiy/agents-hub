@@ -1,87 +1,179 @@
-# Agents Hub
-
-A local hub for LLM coding agents on one Windows PC: one task tracker, one memory and one map of the code, shared by every project and every agent session.
+<div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/media/tasks-dark.png">
-  <img alt="The Tasks screen: thirteen tasks of a web shop with status, priority and size, a question waiting for the owner on the left, the properties of the selected task on the right" src="docs/media/tasks-light.png" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/hero-dark.svg">
+  <img alt="Agents Hub. Your coding agents forget everything between sessions. Agents Hub remembers. Agent sessions close a task, note a cause and store a fact; the hub keeps tasks, facts and a map of the code; the next session starts knowing what was learned" src="docs/media/hero-light.svg" width="100%">
 </picture>
+
+<h3>A local task tracker, memory and map of the code for Claude Code and other coding agents, on your own Windows PC.</h3>
+
+<p>
+  <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3DA639"></a>
+  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D6">
+  <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-512BD4">
+</p>
+
+<p><a href="#what-it-is">What it is</a> · <a href="#how-it-works">How it works</a> · <a href="#install">Install</a> · <a href="#usage">Usage</a> · <a href="#configuration">Configuration</a> · <a href="#documentation">Documentation</a></p>
+
+</div>
+
+- For a developer who runs Claude Code or other coding agents on Windows, often several sessions at once.
+- Without it every session starts from zero: two agents take the same task, and a cause found yesterday is searched for again today.
+- With it an agent asks what is ready, claims a task, leaves notes and closes it. The next session reads on from there.
+- You watch the work in the browser, change it, and answer the questions the agents leave for you.
+
+<p align="center">
+  <a href="docs/media/demo.mp4"><img alt="The task board of a demo shop: an agent claims a task, adds a note and closes it, and two blocked tasks become open; the owner answers a waiting question and opens the graph of the task" src="docs/media/demo.gif" width="100%"></a>
+</p>
+
+> [!IMPORTANT]
+> Windows only, for one person on one PC. The program is not signed: download it only from the [releases of this repository](https://github.com/vitaliy-shatskiy/agents-hub/releases). Its author uses it daily, but promises no compatibility between versions. An independent project, not affiliated with Anthropic.
 
 ## What it is
 
-Coding agents forget. Each session starts without knowing what the last one did, which tasks are open, or what was learned about the project. Agents Hub keeps that state in one place and hands it to the agent.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/feature-tasks-dark.svg"><img alt="" src="docs/media/feature-tasks-light.svg" width="48" height="48"></picture><br>
+      <b>Tasks</b><br>
+      Projects, tasks, notes and links, with priorities and a "blocked" state the hub works out itself. The history names the session behind every change.
+    </td>
+    <td width="50%" valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/feature-facts-dark.svg"><img alt="" src="docs/media/feature-facts-light.svg" width="48" height="48"></picture><br>
+      <b>Memory as facts</b><br>
+      Markdown memory cards are cut into short facts with a type, a source and a history. When a file a fact cites changes, the fact is marked stale.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/feature-search-dark.svg"><img alt="" src="docs/media/feature-search-light.svg" width="48" height="48"></picture><br>
+      <b>Search</b><br>
+      One command over tasks and facts: by words, by links and, with a local embedding model of your choice, by meaning.
+    </td>
+    <td valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/feature-graph-dark.svg"><img alt="" src="docs/media/feature-graph-light.svg" width="48" height="48"></picture><br>
+      <b>Graph and Atlas</b><br>
+      Tasks, facts, files, commits and parts of the code are linked. The Atlas draws maps from the links: projects, components, tables, decisions.
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/feature-context-dark.svg"><img alt="" src="docs/media/feature-context-light.svg" width="48" height="48"></picture><br>
+      <b>Session context</b><br>
+      Claude Code hooks give each session a short summary at its start, then the facts that belong to the file or prompt at hand.
+    </td>
+    <td valign="top">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/media/feature-site-dark.svg"><img alt="" src="docs/media/feature-site-light.svg" width="48" height="48"></picture><br>
+      <b>Web site</b><br>
+      All of it in the browser, on <code>localhost</code> and behind a passkey. A change an agent makes shows at once.
+    </td>
+  </tr>
+</table>
 
-- **Tasks.** Projects, tasks, notes and links with priorities and a computed "blocked" state. Agents ask for the tasks nothing blocks, claim one, add notes and close it. Every change is logged with the session that made it.
-- **Memory as facts.** Markdown memory cards are cut into short facts with a type, a source and a history. When a file a fact cites changes, the fact is marked stale.
-- **Search.** `aghub find` searches tasks and facts by full text, by meaning (a local embedding model, optional) and by links.
-- **Graph and Atlas.** Tasks, facts, files, commits and parts of the code are linked. The Atlas draws maps from those links: projects, components, tables, hooks, decisions.
-- **Session context.** Claude Code hooks give each session a short summary at its start and add the facts that belong to the file or prompt at hand.
-- **Web site.** A site on `localhost`, signed in with a passkey, shows and edits all of it.
+A new install tracks tasks. Memory, graph, search and scheduled jobs are [switched on](#configuration) when you want them.
 
-How it is built: a .NET 10 Windows service owns one SQLite database. Agents reach it only through the `aghub` command over a named pipe, and the browser only through `http://localhost:18960/`. Nothing listens on the network. When the service is down, `aghub` queues writes and the hub replays them later.
+## How it works
 
-The hub serves one person, called the owner in the documentation: the Windows user who installed it. It is not a team server.
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/how-it-works-dark.svg">
+  <img alt="Coding agents call aghub, and Claude Code runs the hooks; both reach the Windows service over a named pipe. The service owns one SQLite database. aghub writes to a queue file while the service is down. The browser reaches the service on localhost, signed in with a passkey" src="docs/media/how-it-works-light.svg" width="100%">
+</picture>
+</p>
 
-**Maturity:** its author uses it daily on one machine. There is no promise of compatibility between versions.
+A .NET 11 Windows service under an account of its own owns one SQLite database. Agents reach it only through the `aghub` command and the hooks, over a named pipe; the browser only through `http://localhost:18960/`. While the service is down, `aghub` puts writes into a queue file, and the hub replays them later.
+
+The hub serves one person, called the **owner** in the documentation: the Windows user who installed it. It is not a team server.
 
 ## Requirements
 
-To install and run:
-
 - Windows, x64, with administrator rights for the installer
-- .NET SDK 10.0.4xx, 10.0.401 or later (`global.json` pins it), and the ASP.NET Core 10 runtime, which the SDK includes
-- Node.js 24 or later and [pnpm](https://pnpm.io) on `PATH`, in the version `web/package.json` names
-- Visual Studio or its Build Tools with the "Desktop development with C++" workload: the hook program is compiled to native code
-- Git on `PATH`
+- the .NET Runtime 11 and the ASP.NET Core Runtime 11, x64: the first step below installs both
 
 Optional:
 
-- [Claude Code](https://code.claude.com/docs) for the session hooks. Any other agent can call `aghub` directly.
-- A text embedding model in ONNX format on disk, for search by meaning; [which models work](docs/operations.md#the-embedding-model)
+- [Claude Code](https://code.claude.com/docs) for the hooks. Any other agent can call `aghub` directly.
+- the [Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist), x64, for search by meaning
+- [Node.js](https://nodejs.org) 24 or later, for `aghub atlas view`
 
 ## Install
 
-There are no prebuilt packages. The installer builds the hub from a checkout and registers it as a Windows service. Open an **elevated** terminal as the user whose agents will call the hub:
+Want your own Claude Code to help? Hand it [docs/setup-with-claude-code.md](docs/setup-with-claude-code.md): it checks the requirements, connects the hooks and tells you which steps are yours.
 
-```powershell
-git clone https://github.com/vitaliy-shatskiy/agents-hub.git
-cd agents-hub
-dotnet run --project src/AgentsHub.Cli -- install            # dry run: prints the plan, changes nothing
-dotnet run --project src/AgentsHub.Cli -- install --apply    # installs
-```
-
-The installer creates a local account `aghub` that can only run the service, puts data and binaries under `%ProgramData%\AgentsHub`, and starts the service `AgentsHub`. A failed first install undoes what it made.
-
-Then:
-
-1. Add the directory of `aghub` to the machine `PATH`; the installer does not. In the elevated terminal:
+1. Install the two .NET runtimes:
 
    ```powershell
-   $cli = "$env:ProgramData\AgentsHub\bin\current\cli"
-   $key = [Microsoft.Win32.Registry]::LocalMachine.OpenSubKey('SYSTEM\CurrentControlSet\Control\Session Manager\Environment', $true)
-   $path = $key.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
-   if ($path.Split(';') -notcontains $cli) { $key.SetValue('Path', "$($path.TrimEnd(';'));$cli", 'ExpandString') }
-   [Environment]::SetEnvironmentVariable('AGHUB_PATH_ADDED', $null, 'Machine')   # tells running programs that the environment changed
+   winget install Microsoft.DotNet.Runtime.11 Microsoft.DotNet.AspNetCore.11
    ```
 
-   Terminals that are already open keep the old `PATH`: open a new one for the next steps, and restart Claude Code.
+2. Download `agents-hub-<version>-win-x64.zip` and its `.sha256` file from the [latest release](https://github.com/vitaliy-shatskiy/agents-hub/releases/latest). In the folder of the download, compare the hash. Version 0.1.0 stands for yours here:
 
-2. Register a project:
+   ```powershell
+   (Get-FileHash agents-hub-0.1.0-win-x64.zip).Hash -eq (-split (Get-Content agents-hub-0.1.0-win-x64.zip.sha256))[0]    # True
+   ```
+
+   `True` means that the file is the one of the release. The program is not signed, so Windows cannot name its publisher, and [Smart App Control](https://learn.microsoft.com/windows/apps/develop/smart-app-control/overview) blocks it where that is on.
+
+3. Extract it. `aghub.exe` does not work from inside the zip:
+
+   ```powershell
+   Expand-Archive agents-hub-0.1.0-win-x64.zip
+   ```
+
+4. Open a terminal with **Run as administrator**, as the Windows user whose agents will call the hub, and go to the extracted folder. See what the installer would do. This changes nothing:
+
+   ```powershell
+   .\cli\aghub.exe install
+   ```
+
+   `You must install .NET to run this application`, or `install or update .NET`, means that a runtime of step 1 is missing.
+
+5. Install:
+
+   ```powershell
+   .\cli\aghub.exe install --apply
+   ```
+
+   It creates the local account `aghub`, which can only run the service, starts the service `AgentsHub`, and puts `aghub` on the machine `Path` (`--no-path` leaves `Path` alone). Data and programs go into `C:\ProgramData\AgentsHub`. A failed first install undoes what it made. You can delete the zip and the extracted folder afterwards.
+
+6. Open a **new** administrator terminal: the old one does not know the new `Path`. Register your first project:
 
    ```powershell
    aghub project add --key DEMO --name "Demo shop" --path C:\src\demo-shop
    ```
 
-3. For Claude Code, merge the `hooks` block of [`deploy/hooks.settings.json`](deploy/hooks.settings.json) into your Claude Code settings. It calls `aghub-hook`, which lies beside `aghub`.
-4. The first visit to the web site needs a passkey. Run `aghub site enroll` in a new elevated terminal and open the link it prints. The link registers your first passkey and works once, for 10 minutes. Without it the site shows only a sign-in page.
+7. Get the link for your first visit to the web site, and open it in the browser:
 
-A new install tracks tasks only. Memory, graph, search and scheduled jobs are switched on afterwards; see [Configuration](#configuration).
+   ```powershell
+   aghub site enroll
+   ```
 
-To upgrade, open an elevated terminal in the directory of the checkout, pull and run `aghub install`, then `aghub install --apply`. To remove the hub, run `aghub install uninstall`. Both are described in [docs/operations.md](docs/operations.md), with backup, restore and rollback.
+   The link registers your passkey. It works once, for 10 minutes. Afterwards the site is at `http://localhost:18960/`.
 
+8. Connect Claude Code: merge the `hooks` block of [`deploy/hooks.settings.json`](deploy/hooks.settings.json) into your `~/.claude/settings.json`, and restart Claude Code.
+
+To upgrade, download and extract the new version, and run **its own** `.\cli\aghub.exe install --apply` in an administrator terminal. The installed `aghub` holds only its own version. To remove the hub, run `aghub install uninstall --apply`. Without `--apply` both only print their plan. [docs/operations.md](docs/operations.md) describes both, with backup, restore and rollback.
+
+### Build from source
+
+A build needs these instead of the two runtimes:
+
+- .NET SDK 11.0.101 or a later 11.0
+- Node.js 24.15 or later and [pnpm](https://pnpm.io) 12
+- Visual Studio or its Build Tools with the "Desktop development with C++" workload: the hook program is compiled to native code
+- Git
+
+In an administrator terminal:
+
+```powershell
+git clone https://github.com/vitaliy-shatskiy/agents-hub.git
+cd agents-hub
+dotnet run --project src/AgentsHub.Cli -- install            # dry run
+dotnet run --project src/AgentsHub.Cli -- install --apply
+```
+
+Go on with step 6. To upgrade, pull and run `aghub install --apply` in the checkout. Later runs that change a setting need the checkout too.
 ## Usage
-
-`aghub` prints [TOON](https://github.com/toon-format/toon), a compact table format that costs an agent few tokens. Add `--json` for JSON. Commands use the project of the current directory.
 
 What can be worked on now:
 
@@ -111,7 +203,11 @@ closed[1]{id,status}:
   DEMO-12,done
 ```
 
-More commands:
+Commands use the project of the current directory. They print [TOON](https://github.com/toon-format/toon), a compact table format that costs an agent few tokens; `--json` gives JSON.
+
+<details>
+<summary><b>More commands</b></summary>
+<br>
 
 | Command | What it does |
 |---|---|
@@ -126,16 +222,20 @@ More commands:
 
 `aghub --help` lists every command, and `aghub <command> --help` its options. Exit codes are `0` done, `1` refused or found a problem, `2` could not run.
 
-The site is at `http://localhost:18960/` (first visit: `aghub site enroll`), with the places Tasks, Facts, Graph, Atlas and Settings, and Agents once the hub has a [usage report](docs/operations.md#the-usage-report).
+</details>
 
-The Graph shows what is linked to a task, here two facts and three tasks:
+The web site has the places Tasks, Facts, Graph, Atlas and Settings, and Agents once the hub has a [usage report](docs/operations.md#the-usage-report).
 
+**The Graph** shows what is linked to a task, here two facts and three tasks:
+
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/graph-dark.png">
   <img alt="The Graph around the task about failing refunds: two facts link to it, it blocks two tasks and links to a third" src="docs/media/graph-light.png" width="100%">
 </picture>
+</p>
 
-The Atlas draws the code of a project, here the payment components of the shop and what the selected one uses:
+**The Atlas** draws the code of a project, here the payment components of the shop and what the selected one uses:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/atlas-dark.png">
@@ -144,11 +244,7 @@ The Atlas draws the code of a project, here the payment components of the shop a
 
 ## Configuration
 
-The service reads its settings from its own registry entry. The installer writes them; you never edit them by hand.
-
-Run the commands below in an elevated terminal in the directory of the checkout. A run without `--enable` or `--disable` also upgrades the hub to what the checkout holds.
-
-**Features** are four switches, off after a first install:
+Four features are off after a first install:
 
 | Switch | Turns on | Needs |
 |---|---|---|
@@ -157,12 +253,18 @@ Run the commands below in an elevated terminal in the directory of the checkout.
 | `Search` | search over facts, search by meaning | `Memory` |
 | `Scheduling` | hourly and nightly jobs: indexing, checks, memory rescan, restore test | `Memory` |
 
+In an administrator terminal:
+
 ```powershell
 aghub install --enable Graph,Memory            # dry run
 aghub install --enable Graph,Memory --apply    # restarts the installed version with the switches on
 ```
 
-**Memory directories and the embedding model** go into a JSON file of your own:
+<details>
+<summary><b>Memory directories and the embedding model</b></summary>
+<br>
+
+They go into a JSON file of your own:
 
 ```json
 {
@@ -179,63 +281,38 @@ aghub install --enable Graph,Memory --apply    # restarts the installed version 
 aghub install --config-file C:\hub\hub.json --apply
 ```
 
-The embedding needs the `Search` switch. Leave the `Embedding` section out until search is on. `ModelDir` holds `model.onnx` and the model's tokenizer file. Most models also need a pooling and two prefixes, which their model card names: [docs/operations.md](docs/operations.md#the-embedding-model) has the keys and a complete example.
+This restarts the hub with the new settings. A hub built from source is also upgraded to what the checkout holds.
 
-**Paths** (`--data-dir`, `--backup-dir`, `--queue-dir` and others) are options of `aghub install`. Every setting is listed in [docs/operations.md](docs/operations.md#settings).
+The embedding needs the `Search` switch and the Visual C++ Redistributable. Leave the `Embedding` section out until search is on. `ModelDir` holds `model.onnx` and the model's tokenizer file. Most models also need a pooling and two prefixes, which their model card names: [docs/operations.md](docs/operations.md#the-embedding-model) says which models work, and has the keys and a complete example.
+
+</details>
+
+The installer writes the settings of the service; never edit them by hand. Every setting and path option is listed in [docs/operations.md](docs/operations.md#settings).
+
+## Documentation
+
+- [docs/setup-with-claude-code.md](docs/setup-with-claude-code.md): the setup, written for your own Claude Code
+- [docs/operations.md](docs/operations.md): install, upgrade, settings, backup, restore, uninstall
+- [docs/features.md](docs/features.md): every feature, how to reach it, and the test that proves it
+- [docs/spec.md](docs/spec.md): what the product does, and the numbered decisions behind it
+- [docs/architecture.md](docs/architecture.md): processes, data, transport, security
+- [docs/decision-map.md](docs/decision-map.md): where each decision lives in the code
+- [web/design-system/README.md](web/design-system/README.md): the design system of the site
+- [SECURITY.md](SECURITY.md): what the security boundary covers, and how to report a vulnerability
 
 ## Development
 
-Besides the [requirements](#requirements), development needs:
-
-- PowerShell 7 (`pwsh`), for the scripts in `tools/` and `deploy/`
-- the Chromium that Playwright drives, for the browser tests. Install it after the web dependencies, and again when the Playwright version changes:
-
-  ```powershell
-  pnpm --dir web --filter "@agentshub/web" exec playwright install chromium
-  ```
-
-Build and format from the repository root.
-
-| Step | Command |
-|---|---|
-| Build | `dotnet build AgentsHub.slnx` |
-| Unit tests | `dotnet test --solution AgentsHub.slnx --filter-not-trait "Category=Integration" --ignore-exit-code 8` |
-| All .NET tests | `dotnet test --solution AgentsHub.slnx` |
-| Web dependencies | `pnpm --dir web install --frozen-lockfile` |
-| Web build | `pnpm --dir web build` |
-| Web tests | `pnpm --dir web test` |
-| Browser tests | `pnpm --dir web e2e` |
-| Format | `dotnet format whitespace AgentsHub.slnx`, `dotnet format style AgentsHub.slnx` and `pnpm --dir web format` |
-
-A development hub runs as a console program beside an installed one, on its own pipe, port and data:
+From the repository root:
 
 ```powershell
+dotnet build AgentsHub.slnx
+dotnet test --solution AgentsHub.slnx
 pnpm --dir web install --frozen-lockfile
 pnpm --dir web build
-$env:DOTNET_ENVIRONMENT = 'Development'
-dotnet run --project src/AgentsHub.Core -- --Hub:PipeName=agents-hub-dev --Hub:SitePort=18961 "--Hub:WebRoot=$PWD\web\apps\web\dist"
+pnpm --dir web test
 ```
 
-In another terminal, set `$env:AGHUB_PIPE = 'agents-hub-dev'` and run `dotnet run --project src/AgentsHub.Cli -- ready`. Development data is in `%LOCALAPPDATA%\AgentsHub\dev`. The same setup is a run configuration in `.run/` for JetBrains Rider.
-
-The development site asks for a passkey of its own. In an **elevated** terminal in the checkout, then open the link it prints:
-
-```powershell
-$env:AGHUB_PIPE = 'agents-hub-dev'
-dotnet run --project src/AgentsHub.Cli -- site enroll
-```
-
-Warnings are errors, except the analyzer rules listed in `AnalyzerFindingsNotAsErrorsUntilFixed` in [`Directory.Build.props`](Directory.Build.props); the web lint allows as many warnings as `--max-warnings` in [`web/package.json`](web/package.json) says, and both only shrink. A project under `src/` may use only the projects declared for it in [`DeclaredDependencies.cs`](tests/AgentsHub.Architecture.Tests/DeclaredDependencies.cs); a test checks it.
-
-Documentation:
-
-- [docs/spec.md](docs/spec.md): what the product does, and the numbered decisions behind it
-- [docs/architecture.md](docs/architecture.md): processes, data, transport, security
-- [docs/operations.md](docs/operations.md): install, upgrade, settings, backup, restore, uninstall
-- [docs/features.md](docs/features.md): every feature, how to reach it, and the test that proves it
-- [docs/decision-map.md](docs/decision-map.md): where each decision lives in the code
-- [SECURITY.md](SECURITY.md): what the security boundary covers, and how to report a vulnerability
-- [web/design-system/README.md](web/design-system/README.md): the design system of the site
+[CONTRIBUTING.md](CONTRIBUTING.md) has the rest: the tools, the faster test runs, a development hub beside an installed one, and the rules a change must meet.
 
 ## License
 

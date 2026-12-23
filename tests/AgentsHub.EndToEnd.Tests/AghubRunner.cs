@@ -10,7 +10,7 @@ public static class AghubRunner
     /// <summary><c>aghub.exe</c> in the CLI project's output for this test build's configuration.</summary>
     public static readonly string Exe = Path.Combine(RepoRoot.Find(), "src", "AgentsHub.Cli", "bin",
         Path.GetFileName(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)))!,
-        "net10.0", "aghub.exe");
+        "net11.0", "aghub.exe");
 
     /// <summary>
     ///     A start info for <see cref="Exe" /> with redirected UTF-8 output and no inherited queue or cache location: the
@@ -67,6 +67,6 @@ public static class AghubRunner
             throw;
         }
 
-        return (p.ExitCode, await stdout, await stderr);
+        return (p.ExitCode, await stdout, HookStderr.WithoutJournalCap(await stderr));
     }
 }

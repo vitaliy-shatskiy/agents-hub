@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { readState, repo } from "./hub";
 
-export const aghubExe = resolve(repo, "src/AgentsHub.Cli/bin/Debug/net10.0/aghub.exe");
+export const aghubExe = resolve(repo, "src/AgentsHub.Cli/bin/Debug/net11.0/aghub.exe");
 
 export interface AghubResult {
   code: number;

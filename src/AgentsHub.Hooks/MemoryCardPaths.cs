@@ -41,7 +41,7 @@ public static class MemoryCardPaths
     internal static bool OnFixedDrive(string fullPath)
     {
         if (!OperatingSystem.IsWindows())
-            return fullPath.StartsWith('/');
+            return fullPath.StartsWith('/', StringComparison.Ordinal);
         if (fullPath.Length < 3 || !char.IsAsciiLetter(fullPath[0]) || fullPath[1] != ':' ||
             fullPath[2] is not ('\\' or '/'))
             return false;

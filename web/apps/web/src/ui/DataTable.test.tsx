@@ -184,7 +184,7 @@ function stubWidth(w: number) {
     class {
       constructor(private cb: ResizeObserverCallback) {}
       observe() {
-        act(() => this.cb([{ contentRect: { width: w } } as ResizeObserverEntry], this as unknown as ResizeObserver));
+        act(() => this.cb([{ contentRect: { width: w } } as ResizeObserverEntry], this));
       }
       disconnect() {}
       unobserve() {}

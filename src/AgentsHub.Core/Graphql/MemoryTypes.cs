@@ -22,7 +22,7 @@ public enum SiteFreshness
     Retired
 }
 
-/// <summary>Who holds the truth of a card file (D92): no directory shows it, its file, or the hub.</summary>
+/// <summary>Who holds the truth of a card file: no directory shows it, its file, or the hub.</summary>
 [GraphQLName("CardOwner")]
 public enum SiteCardOwner
 {
@@ -80,7 +80,7 @@ public sealed class FactNode(FactRow row, FactScope scope, bool movedOut = false
     public DateTimeOffset? VerifiedAt => View.VerifiedAt;
     public SiteFreshness Freshness => MemoryShapes.Freshness(View);
 
-    /// <summary>A registered check failed, is overdue or never ran (D143).</summary>
+    /// <summary>A registered check failed, is overdue or never ran.</summary>
     public bool NeedsCheck => row.NeedsCheck;
 
     public string? CheckId => View.CheckId;
@@ -320,7 +320,7 @@ public sealed class FactNode(FactRow row, FactScope scope, bool movedOut = false
     }
 
     /// <summary>
-    ///     D145: for a stale fact, the changes of its cited files (at most 5) since it was verified or created, read by the
+    ///     For a stale fact, the changes of its cited files (at most 5) since it was verified or created, read by the
     ///     hub's git in the configured repositories only; empty for a fresh or retired fact.
     /// </summary>
     public async Task<IReadOnlyList<SourceChange>> GetSourceChangesAsync(IResolverContext context, CancellationToken ct)
@@ -485,7 +485,7 @@ public sealed record FactHistoryConnection(IReadOnlyList<FactHistoryEdge> Edges,
 [GraphQLName("FactChain")]
 public sealed record SiteFactChain(IReadOnlyList<FactNode> Older, IReadOnlyList<FactNode> Newer, bool Capped);
 
-/// <summary>A back-flow conflict (D149), a Relay node over its id; <c>node(id)</c> answers null (no scope).</summary>
+/// <summary>A back-flow conflict, a Relay node over its id; <c>node(id)</c> answers null (no scope).</summary>
 /// <param name="card">
 ///     The conflict's card as read when the conflict was found to be one the scope sees (never read again
 ///     by id).

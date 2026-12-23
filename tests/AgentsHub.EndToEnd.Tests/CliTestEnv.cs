@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using AgentsHub.Core;
 using AgentsHub.Core.Queue;
 using Microsoft.AspNetCore.Builder;
@@ -7,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 namespace AgentsHub.EndToEnd.Tests;
 
 /// <summary>A hub core that can be stopped and started again over the same database, pipe and queue directory.</summary>
-public sealed partial class CliTestEnv : IAsyncDisposable
+public sealed class CliTestEnv : IAsyncDisposable
 {
     private readonly string _dbPath;
     private readonly string _root;
@@ -99,21 +98,8 @@ public sealed partial class CliTestEnv : IAsyncDisposable
             info.Environment["AGHUB_HOOK_TRACE"] = "1";
         else
             info.Environment.Remove("AGHUB_HOOK_TRACE");
-        var (exit, stdout, stderr) = await AghubRunner.RunAsync(info, stdin);
-        return (exit, stdout, WithoutJournalCap(stderr));
+        return await AghubRunner.RunAsync(info, stdin);
     }
-
-    /// <summary>
-    ///     A loaded machine may outlast the 100 ms cap of the run journal; the hook then says so in one stderr line, which is no
-    ///     output of the verb (the cap itself: HookRunLogTests, on a fake clock). Any other journal failure stays.
-    /// </summary>
-    internal static string WithoutJournalCap(string stderr)
-    {
-        return JournalCap().Replace(stderr, "");
-    }
-
-    [GeneratedRegex(@"^aghub hook [a-z -]+: run journal not written: the write outlasted \d+ ms\r?\n", RegexOptions.Multiline, 1000)]
-    private static partial Regex JournalCap();
 
     /// <summary>The <c>SessionStart</c> rpc alone: the capsule is never reported delivered.</summary>
     public Task<CapsuleReply> StartSessionAsync(string sessionKey)

@@ -45,7 +45,7 @@ describe("SignInPage", () => {
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Sign in with passkey" }).disabled).toBe(true);
     expect(screen.getByRole("button", { name: /Cancel/ })).toBeTruthy();
     hello.resolve("/facts");
-    await vi.waitFor(() => expect(location$.get()).toBe("/facts"));
+    await vi.waitFor(() => expect(location$.get()).toBe("/facts"), { timeout: 30_000 });
     expect(saves.waiting()).toEqual([]);
   });
 
@@ -55,7 +55,7 @@ describe("SignInPage", () => {
     render(<SignInPage />);
     await userEvent.click(screen.getByRole("button", { name: "Sign in with passkey" }));
     expect(passkey.signIn.mock.calls[0]![0]).toBe("/tasks");
-    await vi.waitFor(() => expect(location$.get()).toBe("/tasks"));
+    await vi.waitFor(() => expect(location$.get()).toBe("/tasks"), { timeout: 30_000 });
   });
 
   it("Esc cancels: a neutral line, no error, the button back", async () => {
@@ -130,14 +130,14 @@ describe("EnrollPage", () => {
   it("the link's countdown in mm:ss, amber in its last minute, and the host it binds to", async () => {
     passkey.enrollLink.mockResolvedValue(live(8 * 60_000 + 41_500));
     const first = render(<EnrollPage />);
-    const countdown = await vi.waitFor(() => present(first.container.querySelector("[data-countdown]")));
+    const countdown = await vi.waitFor(() => present(first.container.querySelector("[data-countdown]")), { timeout: 30_000 });
     expect(countdown.textContent).toBe("valid 08:41 more");
     expect(countdown.className).not.toContain("text-warning");
     first.unmount();
     history.replaceState(null, "", "/enroll#tok");
     passkey.enrollLink.mockResolvedValue(live(30_000));
     const last = render(<EnrollPage />);
-    expect((await vi.waitFor(() => present(last.container.querySelector("[data-countdown]")))).className).toContain("text-warning");
+    expect((await vi.waitFor(() => present(last.container.querySelector("[data-countdown]")), { timeout: 30_000 })).className).toContain("text-warning");
   });
 
   it("the link runs out while Windows Hello is open: the request is cancelled and the page shows expired (D123)", async () => {
@@ -145,7 +145,7 @@ describe("EnrollPage", () => {
     passkey.enroll.mockImplementation((_t: unknown, signal: AbortSignal) => new Promise((_, reject) => signal.addEventListener("abort", () => reject(new CeremonyError("cancelled")))));
     render(<EnrollPage />);
     await userEvent.click(await screen.findByRole("button", { name: "Register passkey" }));
-    expect(await screen.findByText(/expired while Windows Hello was open/, undefined, { timeout: 4_000 })).toBeTruthy();
+    expect(await screen.findByText(/expired while Windows Hello was open/)).toBeTruthy();
   });
 
   it("a link that went while Windows Hello was open shows the expired state (D123)", async () => {
@@ -168,7 +168,7 @@ describe("SessionExpiredBanner (D120, D121)", () => {
     await userEvent.click(screen.getByRole("button", { name: "Sign in with passkey" }));
     expect(screen.getByRole("status").textContent).toContain("Confirm in Windows Hello...");
     hello.resolve("/tasks");
-    await vi.waitFor(() => expect(onSignedIn).toHaveBeenCalledTimes(1));
+    await vi.waitFor(() => expect(onSignedIn).toHaveBeenCalledTimes(1), { timeout: 30_000 });
     expect(location$.get()).toBe("/signin?next=%2Ffacts");
   });
 

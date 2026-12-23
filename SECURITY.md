@@ -6,7 +6,11 @@ Report it privately, through GitHub: open the [**Security**](https://github.com/
 
 Say which version you run (`aghub --version`), what an attacker needs to start with, what they reach, and the steps that show it.
 
-There are no releases to patch: a fix goes to `main`, and an upgrade is `git pull` and `aghub install --apply`.
+Only the latest release gets fixes: a fix ships as a new release, and [Upgrade](docs/operations.md#upgrade) says how to install it.
+
+## Downloads
+
+The programs are not signed. Download them only from the [releases](https://github.com/vitaliy-shatskiy/agents-hub/releases) of this repository, and compare the zip with the `.sha256` file beside it, as the [README](README.md#install) shows. A matching hash shows that the download is the file of the release. It does not protect against a changed release.
 
 ## What the boundary covers
 

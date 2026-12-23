@@ -73,7 +73,7 @@ public sealed partial class SigninLinkTests(LiveHubFixture hub) : IClassFixture<
 
         Assert.True(exit == 0, stderr);
         var printed = Regex.Match(stdout,
-            $"^signinLink\\{{url,access,minutes,expires\\}}: \"(?<url>{Regex.Escape(hub.Origin)}/signin-link\\?token=[A-Za-z0-9_-]{{43}})\",read-only,30,\"\\d\\d\\.\\d\\d\\.\\d{{4}} \\d\\d:\\d\\d\"\n\\z",
+            $"^(?<url>{Regex.Escape(hub.Origin)}/signin-link\\?token=[A-Za-z0-9_-]{{43}})\nWorks once, until \\d\\d\\.\\d\\d\\.\\d{{4}} \\d\\d:\\d\\d\\. The session it opens is read-only [^\n]+\n\\z",
             RegexOptions.None, Wait);
         Assert.True(printed.Success, stdout);
         Assert.Equal(before + 1, hub.Scalar(Links));

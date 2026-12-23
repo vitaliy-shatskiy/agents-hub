@@ -23,7 +23,7 @@ public static class GrantPlanner
         var usage = AgentUsage(guard, options, log, lines, blocked);
         if (options.HookJournalDir is { } journal)
             lines.Add(new PlanLine(PlanLine.Rights, GrantLines.HookJournal(journal, options.AccountSid)));
-        var eco = options.EcoFlagPath is null ? null : EcoFolderGrant.Plan(guard, options.EcoFlagPath, options.OwnerSid ?? "", options.AccountSid, options.HubDirs);
+        var eco = options.EcoFlagPath is null ? null : EcoFolderGrant.Plan(guard, options.EcoFlagPath, options.OwnerSid ?? "", options.AccountSid, options.HubDirs());
         lines.Add(new PlanLine(PlanLine.Rights, GrantLines.Eco(eco, options.Names)));
         if (eco is { Blocks: true })
             blocked.Add($"eco flag {options.EcoFlagPath}: {eco.Reason}");
@@ -92,9 +92,9 @@ public static class GrantPlanner
     {
         var n = options.Names;
         List<string> refused = [];
-        if (options.EcoFlagPath is { } eco && EcoFolderGrant.Refusal(guard, eco, options.HubDirs) is { } ecoRefusal)
+        if (options.EcoFlagPath is { } eco && EcoFolderGrant.Refusal(guard, eco, options.HubDirs()) is { } ecoRefusal)
             refused.Add($"{n.Flag("EcoFlagPath")} {eco}: {ecoRefusal}");
-        if (AgentUsageGrant.Refusal(guard, options.AgentUsageSnapshot, options.AgentUsageTask, options.HubDirs, n) is { } usage)
+        if (AgentUsageGrant.Refusal(guard, options.AgentUsageSnapshot, options.AgentUsageTask, options.HubDirs(), n) is { } usage)
             refused.Add($"{n.Flag("AgentUsageSnapshot")} {options.AgentUsageSnapshot}: {usage}");
         if (options.HookJournalDir is { } journal &&
             HookJournalGrant.Refusal(guard, journal, [.. new[] { options.DataDir, options.BackupDir, options.QueueDir }.OfType<string>()]) is { } hook)

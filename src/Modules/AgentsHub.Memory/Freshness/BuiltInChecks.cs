@@ -23,9 +23,10 @@ public sealed class CheckRegistry : ICheckRegistry
             new GitRefExistsCheck(paths, git)
         ];
         _checks = all.ToDictionary(c => c.Id, StringComparer.Ordinal);
+        Ids = [.. _checks.Keys.Order(StringComparer.Ordinal)];
     }
 
-    public IReadOnlyList<string> Ids => [.. _checks.Keys.Order(StringComparer.Ordinal)];
+    public IReadOnlyList<string> Ids { get; }
 
     public ICheck? Find(string id)
     {
@@ -206,7 +207,7 @@ internal sealed class CheckPaths(IReadOnlyList<string> roots)
     {
         var full = RealPaths.Resolve(Path.GetFullPath(path));
         var trimmed = full.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
-        return trimmed.Length == 0 || trimmed.EndsWith(':') ? full : trimmed;
+        return trimmed.Length == 0 || trimmed.EndsWith(':', StringComparison.Ordinal) ? full : trimmed;
     }
 }
 

@@ -4,7 +4,7 @@ using HotChocolate.Resolvers;
 
 namespace AgentsHub.Core.Graphql;
 
-/// <summary>The Atlas home (D180): the eight cards, the newest generation the scope sees, when it was read.</summary>
+/// <summary>The Atlas home: the eight cards, the newest generation the scope sees, when it was read.</summary>
 [GraphQLName("AtlasHome")]
 public sealed record SiteAtlasHome(
     IReadOnlyList<SiteAtlasCard> Views,

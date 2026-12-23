@@ -13,7 +13,7 @@ Where each decision of [spec.md](spec.md) section 8 lives today.
 | D1 | built: README.md | The product is Agents Hub, and its first module is UBT. The name is ne... |
 | D2 | n/a: met by this repository | The code lives in a repository of its own, agents-hub. |
 | D3 | n/a: the logon start is superseded by D63 (service at boot) | The hub runs natively on Windows, not in Docker. Windows Task Schedule... |
-| D4 | built: Directory.Build.props | The core runs on ASP.NET Core and .NET 10 LTS with the normal JIT runt... |
+| D4 | built: Directory.Build.props | The core runs on ASP.NET Core and .NET 11 with the normal JIT runtime.... |
 | D5 | n/a: overtaken by the build - HotChocolate GraphQL (D111), no IEndpoint, no source generator | Code is split into modules and vertical slices, one class per endpoint... |
 | D6 | built: src/AgentsHub.Core/Embedding/ProcessWorkerLauncher.cs | Heavy modules are separate processes from the start. The core wakes th... |
 | D7 | n/a: not built: the hub reads only the journal of its own hooks | The program that runs a machine's other Claude Code hooks stays separa... |

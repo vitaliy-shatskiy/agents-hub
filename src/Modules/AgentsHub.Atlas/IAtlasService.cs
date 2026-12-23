@@ -101,7 +101,7 @@ public sealed record AtlasScope(IReadOnlyCollection<long> Orgs, AdmitNodes Admit
                         .Order(StringComparer.Ordinal))))));
 }
 
-/// <summary>A source file of a node that changed after the latest generation (D169).</summary>
+/// <summary>A source file of a node that changed after the latest generation.</summary>
 public sealed record AtlasSourceChange(string Path, DateTimeOffset At);
 
 /// <summary>

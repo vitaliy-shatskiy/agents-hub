@@ -14,6 +14,7 @@ export const shell = {
   "shell.org.personal": "Personal",
   "shell.org.work": "Work",
   "shell.rightStripe": "Right tool windows",
+  "shell.closeTip": "Close (Esc)",
   "shell.back": "Back",
   "shell.forward": "Forward",
   "shell.waiting.label": "{n} waiting for you",

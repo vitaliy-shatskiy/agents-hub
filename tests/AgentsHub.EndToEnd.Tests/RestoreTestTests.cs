@@ -421,7 +421,7 @@ public sealed class RestoreTestTests(RestoreTestCopies copies) : IClassFixture<R
     {
         var seed = Assert.Single(SchedulerService.Seeds(HubFeatures.None, MemoryConfig.None),
             s => string.Equals(s.Kind, RestoreTestJob.JobKind, StringComparison.Ordinal));
-        var cron = new CronExpression(seed.Cron) { TimeZone = TimeZoneInfo.Local };
+        var cron = new CronExpression(seed.Cron, TimeZoneInfo.Local);
         var first = TimeZoneInfo.ConvertTime(cron.GetNextValidTimeAfter(Start)!.Value, TimeZoneInfo.Local);
         var second = TimeZoneInfo.ConvertTime(cron.GetNextValidTimeAfter(first)!.Value, TimeZoneInfo.Local);
 

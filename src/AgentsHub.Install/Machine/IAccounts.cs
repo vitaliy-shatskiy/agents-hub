@@ -23,6 +23,9 @@ public interface IAccounts
 
     ProfileRemoval DeleteProfile(string sid);
 
-    /// <summary>For an account whose SID no longer maps (after a reboot): the folder is found by the account's name.</summary>
-    ProfileRemoval DeleteProfileFolder(string accountName);
+    /// <summary>
+    ///     The SIDs of the profiles that removed accounts of this name left: the SID maps to no account any more, the folder
+    ///     is named <c>&lt;name&gt;</c>, or <c>&lt;name&gt;.&lt;PC&gt;</c> when the first one was still there.
+    /// </summary>
+    IReadOnlyList<string> OrphanProfiles(string accountName);
 }

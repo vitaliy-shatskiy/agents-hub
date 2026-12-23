@@ -1,3 +1,9 @@
 packages:
   - packages/*
   - apps/*
+
+# 7 days in minutes: an install refuses a version published more recently, a locked one too
+minimumReleaseAge: 10080
+
+# an install under a Node.js outside engines.node fails instead of warning
+engineStrict: true

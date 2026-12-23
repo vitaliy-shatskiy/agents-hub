@@ -25,7 +25,7 @@ public sealed partial class WorkerTests : IDisposable
     private static readonly string WorkerExe = Path.Combine(RepoRoot.Find(), "src", "Workers",
         "AgentsHub.Worker.Indexer", "bin",
         Path.GetFileName(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)))!,
-        "net10.0", EmbeddingConfig.WorkerFile);
+        "net11.0", EmbeddingConfig.WorkerFile);
 
     private readonly ListLog<WorkerActivator> _log = new();
     private readonly string _root = Directory.CreateTempSubdirectory("aghub-worker-").FullName;

@@ -72,7 +72,7 @@ public sealed class HookWiringParser(HarnessSetup harness, ProjectSetup project)
     private static (string Exe, string Tail) Executable(string command)
     {
         string first, rest;
-        if (command.Length > 1 && command[0] is '"' or '\'' && command.IndexOf(command[0], 1) is var close and > 0)
+        if (command.Length > 1 && command[0] is '"' or '\'' && command.IndexOf(command[0], 1, StringComparison.Ordinal) is var close and > 0)
         {
             (first, rest) = (command[1..close], command[(close + 1)..]);
         }

@@ -74,6 +74,21 @@ internal sealed class FakeFiles(CallLog log, TimeProvider time) : IFiles
             _nodes.Remove(key);
     }
 
+    /// <summary>What a tree's removal answers instead of deleting it; null deletes.</summary>
+    public Func<string, TreeRemoval?>? OnRemoveTree { get; set; }
+
+    public TreeRemoval RemoveTree(string path)
+    {
+        if (OnRemoveTree?.Invoke(path) is { Left.Count: > 0 } left)
+        {
+            log.Write($"file delete-tree {path}");
+            return left;
+        }
+
+        DeleteTree(path);
+        return OnRemoveTree?.Invoke(path) ?? new TreeRemoval(null, []);
+    }
+
     public void Move(string source, string destination)
     {
         log.Write($"file move {source} {destination}");
@@ -86,6 +101,8 @@ internal sealed class FakeFiles(CallLog log, TimeProvider time) : IFiles
         {
             _nodes[destination + key[source.Length..]] = _nodes[key];
             _nodes.Remove(key);
+            if (_versions.Remove(key, out var version))
+                _versions[destination + key[source.Length..]] = version;
         }
     }
 
@@ -97,6 +114,9 @@ internal sealed class FakeFiles(CallLog log, TimeProvider time) : IFiles
         if (_nodes.ContainsKey(destination))
             throw new IOException($"{destination} exists");
         Put(destination, [.. node.Content]);
+        // the version resource is part of the file
+        if (_versions.TryGetValue(source, out var version))
+            _versions[destination] = version;
     }
 
     public long FreeBytes(string path)

@@ -237,13 +237,13 @@ public sealed class MemoryVerbTests : IDisposable
             {
                 ["FactMerge"] = _ =>
                     throw new RpcException(new Status(StatusCode.FailedPrecondition,
-                        "only the owner merges facts (D96)"))
+                        "only the owner merges facts"))
             }
         };
 
         var result = await hub.RunAsync("memory", "merge", "F-9", "F-1", "--write");
 
-        Assert.Equal((1, "", "error: only the owner merges facts (D96)\n"), result);
+        Assert.Equal((1, "", "error: only the owner merges facts\n"), result);
         var sent = hub.One<FactMergeRequest>("FactMerge");
         Assert.Equal(("F-9", "F-1"), (sent.Keep, sent.Drop));
     }

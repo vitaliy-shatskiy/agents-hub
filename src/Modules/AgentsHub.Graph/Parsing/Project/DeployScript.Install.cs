@@ -120,7 +120,7 @@ public static partial class DeployScript
             var ls = fn.Body.Split('\n');
             var head = ls[0];
             var at = Regex.Match(head, @"\)|\s\{|\{", RegexOptions.None, Regex.InfiniteMatchTimeout);
-            var open = head.IndexOf('{', at.Success ? at.Index : 0);
+            var open = head.IndexOf('{', at.Success ? at.Index : 0, StringComparison.Ordinal);
             ls[0] = open >= 0 ? head[(open + 1)..] : "";
             ls[^1] = Regex.Replace(ls[^1], @"\}\s*$", "", RegexOptions.None, Regex.InfiniteMatchTimeout);
             return string.Join('\n', ls);

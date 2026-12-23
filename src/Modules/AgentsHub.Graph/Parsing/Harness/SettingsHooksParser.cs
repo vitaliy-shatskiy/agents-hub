@@ -111,16 +111,16 @@ public sealed partial class SettingsHooksParser(HarnessSetup setup) : IGraphPars
     internal static string ScopeOf(string path, string home)
     {
         var p = Resolved(path);
-        var slash = p.LastIndexOf('/');
+        var slash = p.LastIndexOf('/', StringComparison.Ordinal);
         var name = p[(slash + 1)..];
         var dir = slash > 0 ? p[..slash] : "";
         if (IsManagedDir(dir) && string.Equals(name, "managed-settings.json", HarnessText.PathComparison))
             return "managed";
-        var parentSlash = dir.LastIndexOf('/');
+        var parentSlash = dir.LastIndexOf('/', StringComparison.Ordinal);
         if (parentSlash > 0 && string.Equals(dir[(parentSlash + 1)..], "managed-settings.d", HarnessText.PathComparison)
                             && IsManagedDir(dir[..parentSlash]) && name.EndsWith(".json", HarnessText.PathComparison))
             return "managed";
-        var dirSlash = dir.LastIndexOf('/');
+        var dirSlash = dir.LastIndexOf('/', StringComparison.Ordinal);
         if (dirSlash < 0 || !string.Equals(dir[(dirSlash + 1)..], ".claude", HarnessText.PathComparison))
             return "unknown";
         var inHome = string.Equals(dir[..dirSlash], Resolved(home), HarnessText.PathComparison);
@@ -144,7 +144,7 @@ public sealed partial class SettingsHooksParser(HarnessSetup setup) : IGraphPars
                 continue;
             if (part == "..")
             {
-                if (parts.Count > 1 || (parts.Count == 1 && parts[0].Length > 0 && !parts[0].EndsWith(':')))
+                if (parts.Count > 1 || (parts.Count == 1 && parts[0].Length > 0 && !parts[0].EndsWith(':', StringComparison.Ordinal)))
                     parts.RemoveAt(parts.Count - 1);
                 continue;
             }

@@ -14,7 +14,7 @@ public sealed partial class CardParser : ICardParser
         // BOM after a first one stays in line 1, where the round trip reproduces it)
         var hasBom = source.HasBom;
         var text = source.Text;
-        if (!hasBom && text.StartsWith('\uFEFF'))
+        if (!hasBom && text.StartsWith('\uFEFF', StringComparison.Ordinal))
             (hasBom, text) = (true, text[1..]);
         var (lines, ending, endsWithNewline) = SplitLines(text);
         var frontmatter = ReadFrontmatter(lines);
@@ -111,7 +111,7 @@ public sealed partial class CardParser : ICardParser
             var line = lines[i];
             var trimmed = line.TrimStart();
             var indent = Indent(line);
-            if (trimmed.Length == 0 || trimmed.StartsWith('#'))
+            if (trimmed.Length == 0 || trimmed.StartsWith('#', StringComparison.Ordinal))
                 continue;
             var listEntry = trimmed == "-" || trimmed.StartsWith("- ", StringComparison.Ordinal);
             if (listEntry)
@@ -259,7 +259,7 @@ public sealed partial class CardParser : ICardParser
             {
                 kind = BlockKind.Table;
                 end = i + 1; // the header and its separator, whatever the separator starts with
-                while (end + 1 < lines.Count && lines[end + 1].TrimStart().StartsWith('|'))
+                while (end + 1 < lines.Count && lines[end + 1].TrimStart().StartsWith('|', StringComparison.Ordinal))
                     end++;
             }
             else if (line.Trim().Length == 0)
@@ -362,7 +362,7 @@ public sealed partial class CardParser : ICardParser
 
     private static bool IsTableStart(IReadOnlyList<string> lines, int i)
     {
-        return lines[i].TrimStart().StartsWith('|') && i + 1 < lines.Count &&
+        return lines[i].TrimStart().StartsWith('|', StringComparison.Ordinal) && i + 1 < lines.Count &&
                lines[i + 1].Contains('|', StringComparison.Ordinal)
                && TableSeparator().IsMatch(lines[i + 1]);
     }

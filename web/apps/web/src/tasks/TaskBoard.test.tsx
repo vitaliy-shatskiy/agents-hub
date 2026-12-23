@@ -204,7 +204,7 @@ function renderScreen(loc = "/tasks?view=board") {
 }
 let seq = 0;
 const emitChange = () => act(() => changeBus.emit(taskEvent(++seq)));
-const liveAnswered = (n: number) => waitFor(() => expect(hub.named("LiveTasksQuery").length).toBeGreaterThanOrEqual(n), { timeout: 3000 });
+const liveAnswered = (n: number) => waitFor(() => expect(hub.named("LiveTasksQuery").length).toBeGreaterThanOrEqual(n));
 
 /** Records every DOM state of the open columns: a head's count must match its cards. */
 function watchBoard() {
@@ -488,7 +488,7 @@ describe("TaskBoard on the screen's one live request", () => {
     setOnServer(onServer("T1"), "in_progress");
     liveRows = [onServer("T1")];
     emitChange();
-    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull());
     await actAsync(() => undefined);
     w.stop();
     expect(w.bad).toEqual([]);
@@ -510,7 +510,7 @@ describe("TaskBoard on the screen's one live request", () => {
     model.push(five);
     liveRows = [five];
     emitChange();
-    await waitFor(() => expect(realCard("in_progress", "T5")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("in_progress", "T5")).not.toBeNull());
     expect(
       within(col("in_progress"))
         .getAllByRole("button", { name: /^Task \d$/ })
@@ -533,7 +533,7 @@ describe("TaskBoard on the screen's one live request", () => {
     setOnServer(onServer("T9"), "open");
     liveRows = [onServer("T9")];
     emitChange();
-    await waitFor(() => expect(realCard("open", "T9")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("open", "T9")).not.toBeNull());
     await userEvent.click(toggle("done"));
     await waitFor(() => expect(col("done").querySelector(".ah-bcol__body")).not.toBeNull());
     await actAsync(() => undefined);
@@ -559,7 +559,7 @@ describe("TaskBoard on the screen's one live request", () => {
     liveRows = [onServer("T1")];
     emitChange();
     await liveAnswered(1);
-    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull());
     gate.resolve();
     await pastWindow(50);
     expect(document.querySelector("[data-moved]")).toBeNull();
@@ -582,7 +582,7 @@ describe("TaskBoard on the screen's one live request", () => {
     await liveAnswered(1);
     await actAsync(() => undefined);
     gate.resolve();
-    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull());
     expect(realCard("open", "T1")).toBeNull();
     expect(placeholderIn("open", "T1")).not.toBeNull();
     expect(countIn("in_progress")).toBe("3");
@@ -619,7 +619,7 @@ describe("TaskBoard on the screen's one live request", () => {
     setOnServer(onServer("T1"), "in_progress");
     liveRows = [onServer("T1")];
     emitChange();
-    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("in_progress", "T1")).not.toBeNull());
     expect(
       within(col("in_progress"))
         .getAllByRole("button", { name: /^Task \d$/ })
@@ -636,7 +636,7 @@ describe("TaskBoard on the screen's one live request", () => {
     onServer("T1").revision++;
     liveRows = [onServer("T1")];
     emitChange();
-    await waitFor(() => expect(countIn("open")).toBe("0"), { timeout: 3000 });
+    await waitFor(() => expect(countIn("open")).toBe("0"));
     const card = realCard("open", "T1")!;
     expect(card).not.toBeNull();
     expect(card.nextElementSibling!.textContent).toContain("No longer matches the filter");
@@ -660,7 +660,7 @@ describe("TaskBoard numbers and pager: the hub's counts, never the cards that ha
     onServer("T30").revision++;
     liveRows = [onServer("T30")];
     emitChange();
-    await waitFor(() => expect(countIn("open")).toBe("50"), { timeout: 3000 });
+    await waitFor(() => expect(countIn("open")).toBe("50"));
     expect(realCard("open", "T30")!.nextElementSibling!.textContent).toContain("No longer matches the filter");
     await userEvent.click(showMore("open", 1));
     await waitFor(() => expect(realCard("open", "T1")).not.toBeNull());
@@ -676,7 +676,7 @@ describe("TaskBoard numbers and pager: the hub's counts, never the cards that ha
     setOnServer(onServer("T30"), "in_progress");
     liveRows = [onServer("T30")];
     emitChange();
-    await waitFor(() => expect(realCard("in_progress", "T30")).not.toBeNull(), { timeout: 3000 });
+    await waitFor(() => expect(realCard("in_progress", "T30")).not.toBeNull());
     expect(countIn("open")).toBe("50");
     expect(countIn("in_progress")).toBe("1");
     expect(placeholderIn("open", "T30")).not.toBeNull();

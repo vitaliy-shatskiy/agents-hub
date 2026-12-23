@@ -13,7 +13,7 @@ public sealed class SiteVerbTests : IDisposable
     }
 
     [Fact]
-    public async Task SiteVerb_PrintsOneToonLine()
+    public async Task SiteEnroll_Plain_TheLinkIsALineOfItsOwn()
     {
         var expires = new DateTimeOffset(new DateTime(2026, 10, 9, 11, 20, 0, DateTimeKind.Local))
             .ToUnixTimeMilliseconds();
@@ -28,14 +28,15 @@ public sealed class SiteVerbTests : IDisposable
         var (exit, stdout, stderr) = await hub.RunAsync("site", "enroll");
 
         Assert.Equal(0, exit);
-        // TOON spec 7.2 quotes a value holding a colon
-        Assert.Equal("enroll{url,expires}: \"http://localhost:18960/enroll#t0k\",\"09.10.2026 11:20\"\n", stdout);
+        // a terminal's click or copy takes the whole line, so the line is the link and nothing else
+        Assert.Equal(["http://localhost:18960/enroll#t0k", "Works once, until 09.10.2026 11:20.", ""],
+            stdout.Split('\n'), StringComparer.Ordinal);
         Assert.Equal("", stderr);
         Assert.Equal("SiteEnroll", Assert.Single(hub.Calls).Rpc);
     }
 
     [Fact]
-    public async Task SigninLink_PrintsOneToonLine_WithItsMinutes()
+    public async Task SigninLink_Plain_TheLinkIsALineOfItsOwn_AndItsMinutesAreSent()
     {
         var expires = new DateTimeOffset(new DateTime(2026, 10, 9, 13, 20, 0, DateTimeKind.Local))
             .ToUnixTimeMilliseconds();
@@ -55,8 +56,10 @@ public sealed class SiteVerbTests : IDisposable
 
         Assert.Equal(0, exit);
         Assert.Equal(
-            "signinLink{url,access,minutes,expires}: \"http://localhost:18960/signin-link?token=t0k\",read-only,45,\"09.10.2026 13:20\"\n",
-            stdout);
+        [
+            "http://localhost:18960/signin-link?token=t0k",
+            "Works once, until 09.10.2026 13:20. The session it opens is read-only and ends at the same time.", ""
+        ], stdout.Split('\n'), StringComparer.Ordinal);
         Assert.Equal("", stderr);
         Assert.Equal(45, ((SiteSigninLinkRequest)Assert.Single(hub.Calls).Request).Minutes);
     }

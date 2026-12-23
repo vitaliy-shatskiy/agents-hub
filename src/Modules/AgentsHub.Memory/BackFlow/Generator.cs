@@ -293,10 +293,10 @@ internal static class MemoryFiles
     /// <summary>A dot, a name, a dot, 32 lower-case hex digits, <see cref="TempSuffix"/>.</summary>
     internal static bool IsOwnTemp(string name)
     {
-        if (!name.StartsWith('.') || !name.EndsWith(TempSuffix, StringComparison.Ordinal))
+        if (!name.StartsWith('.', StringComparison.Ordinal) || !name.EndsWith(TempSuffix, StringComparison.Ordinal))
             return false;
         var stem = name[1..^TempSuffix.Length];
-        var dot = stem.LastIndexOf('.');
+        var dot = stem.LastIndexOf('.', StringComparison.Ordinal);
         return dot > 0 && stem.Length - dot - 1 == 32 &&
                stem[(dot + 1)..].All(c => c is >= '0' and <= '9' or >= 'a' and <= 'f');
     }

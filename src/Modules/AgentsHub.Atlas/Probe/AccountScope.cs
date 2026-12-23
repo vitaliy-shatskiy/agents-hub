@@ -9,7 +9,7 @@ public static class AccountScope
     public static bool IsForeign(string name, string machineName)
     {
         ArgumentNullException.ThrowIfNull(name);
-        var slash = name.LastIndexOf('\\');
+        var slash = name.LastIndexOf('\\', StringComparison.Ordinal);
         var (scope, rest) = slash < 0 ? (".", name) : (name[..slash], name[(slash + 1)..]);
         if (string.Equals(scope, ".", StringComparison.Ordinal)
             || string.Equals(scope, machineName, StringComparison.OrdinalIgnoreCase))

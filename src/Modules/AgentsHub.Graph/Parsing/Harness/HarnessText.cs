@@ -77,7 +77,7 @@ public static partial class HarnessText
         var starts = LineStarts.GetValue(text, static t =>
         {
             var list = new List<int> { 0 };
-            for (var i = t.IndexOf('\n', StringComparison.Ordinal); i >= 0; i = t.IndexOf('\n', i + 1))
+            for (var i = t.IndexOf('\n', StringComparison.Ordinal); i >= 0; i = t.IndexOf('\n', i + 1, StringComparison.Ordinal))
                 list.Add(i + 1);
             return [.. list];
         });
@@ -162,20 +162,20 @@ public static partial class HarnessText
     {
         ArgumentNullException.ThrowIfNull(path);
         var p = path.Replace('\\', '/');
-        return p.StartsWith('/') || (p.Length >= 3 && char.IsAsciiLetter(p[0]) && p[1] == ':' && p[2] == '/');
+        return p.StartsWith('/', StringComparison.Ordinal) || (p.Length >= 3 && char.IsAsciiLetter(p[0]) && p[1] == ':' && p[2] == '/');
     }
 
     public static string DirectoryOf(string path)
     {
         var p = Norm(path);
-        var slash = p.LastIndexOf('/');
+        var slash = p.LastIndexOf('/', StringComparison.Ordinal);
         return slash <= 0 ? slash == 0 ? "/" : "" : p[..slash];
     }
 
     public static string FileNameOf(string path)
     {
         var p = Norm(path);
-        return p[(p.LastIndexOf('/') + 1)..];
+        return p[(p.LastIndexOf('/', StringComparison.Ordinal) + 1)..];
     }
 
     /// <summary>Joins a relative path, resolving . and .. textually.</summary>
@@ -184,13 +184,13 @@ public static partial class HarnessText
         ArgumentNullException.ThrowIfNull(directory);
         ArgumentNullException.ThrowIfNull(relative);
         var joined = Norm(directory + "/" + relative);
-        var rooted = joined.StartsWith('/');
+        var rooted = joined.StartsWith('/', StringComparison.Ordinal);
         var parts = new List<string>();
         foreach (var s in joined.Split('/'))
         {
             if (s is "" or ".")
                 continue;
-            if (s == ".." && parts.Count > 0 && parts[^1] != ".." && !(parts.Count == 1 && parts[0].EndsWith(':')))
+            if (s == ".." && parts.Count > 0 && parts[^1] != ".." && !(parts.Count == 1 && parts[0].EndsWith(':', StringComparison.Ordinal)))
                 parts.RemoveAt(parts.Count - 1);
             else
                 parts.Add(s);
@@ -241,10 +241,10 @@ public static partial class HarnessText
             {
                 var lead = text[Math.Max(0, m.Index - 48)..m.Index];
                 var next = m.Index + t.Length < text.Length ? text[m.Index + t.Length] : '\0';
-                var line = lead[(lead.LastIndexOf('\n') + 1)..];
+                var line = lead[(lead.LastIndexOf('\n', StringComparison.Ordinal) + 1)..];
                 var command = CommandInFront().IsMatch(lead);
                 var pathCall = PathCallInFront().IsMatch(line);
-                var marked = (lead.EndsWith('`') && next == '`') || lead.EndsWith("](", StringComparison.Ordinal);
+                var marked = (lead.EndsWith('`', StringComparison.Ordinal) && next == '`') || lead.EndsWith("](", StringComparison.Ordinal);
                 if (!command && !pathCall && !marked)
                     continue;
             }

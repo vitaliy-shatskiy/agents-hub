@@ -23,6 +23,7 @@ export const facts = {
   "facts.frame.tree": "Memory cards",
   "facts.frame.tabs": "Facts tabs",
   "facts.frame.inspector": "Inspector",
+  "facts.frame.closeInspector": "Close the Inspector",
   "facts.frame.tab.list": "Facts",
   "facts.frame.personal": "Personal memory",
   "facts.frame.everywhere": "Everywhere",

@@ -64,11 +64,7 @@ public static class AtlasVerbs
         { Description = "kind:key (skill:brew, hook:Stop:guard), the end of a key (Tea.Cli.csproj) or a label" };
         var limit = new Option<int>("--limit")
         { Description = $"Rows to show, 1 to {MaxLimit} (default 30)", DefaultValueFactory = _ => 30 };
-        limit.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > MaxLimit))
-                r.AddError($"--limit must be 1 to {MaxLimit}, not {n}");
-        });
+        limit.UpTo(MaxLimit);
         var command = new Command("atlas",
             "The map of repositories and the Claude Code setup: what a node depends on, what depends on it, what it runs, which decisions its files cite")
         {

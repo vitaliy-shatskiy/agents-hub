@@ -2,7 +2,7 @@ using AgentsHub.Memory.Domain;
 
 namespace AgentsHub.Memory;
 
-/// <summary>Where a fact of a scope comes from, in table order (D108).</summary>
+/// <summary>Where a fact of a scope comes from, in table order.</summary>
 /// <remarks>
 /// <see cref="Own"/>: the project's facts and project-less facts in its directories' cards. <see cref="Organisation"/>: the organisation's
 /// other project-less facts. <see cref="Personal"/>: the personal <c>user</c> and <c>feedback</c> facts a work project sees.

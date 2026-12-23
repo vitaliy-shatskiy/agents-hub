@@ -33,7 +33,7 @@ public sealed class PasskeyNode(PasskeyView view, bool thisSession, bool removab
     /// </summary>
     public bool ThisSession => thisSession;
 
-    /// <summary>Another live passkey has the same host name: the last one of a host name stays (D119).</summary>
+    /// <summary>Another live passkey has the same host name: the last one of a host name stays.</summary>
     public bool Removable => removable;
 
     [NodeResolver]

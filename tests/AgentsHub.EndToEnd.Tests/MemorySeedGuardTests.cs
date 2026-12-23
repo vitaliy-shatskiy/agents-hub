@@ -21,7 +21,7 @@ public sealed class MemorySeedGuardTests : IDisposable
     /// <summary><c>MemorySeed.exe</c> in its project's output for this test build's configuration.</summary>
     private static readonly string Exe = Path.Combine(RepoRoot.Find(), "tests", "MemorySeed", "bin",
         Path.GetFileName(Path.GetDirectoryName(Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)))!,
-        "net10.0", "MemorySeed.exe");
+        "net11.0", "MemorySeed.exe");
 
     private readonly string _root = Directory.CreateTempSubdirectory("aghub-seedguard-").FullName;
 

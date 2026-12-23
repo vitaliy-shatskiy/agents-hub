@@ -206,9 +206,9 @@ public static partial class DeployProbe
     internal static (string Path, bool Whole) Executable(string? imagePath)
     {
         var t = (imagePath ?? "").Trim();
-        if (t.StartsWith('"'))
+        if (t.StartsWith('"', StringComparison.Ordinal))
         {
-            var end = t.IndexOf('"', 1);
+            var end = t.IndexOf('"', 1, StringComparison.Ordinal);
             if (end > 0)
                 return (t[1..end], true);
             t = t[1..].TrimStart();

@@ -47,7 +47,7 @@ public static class MemoryVerbs
         var org = new Option<string>("--org")
         { Description = "This organisation's directories instead of a project's" };
         var command = new Command("roundtrip",
-            "Render every card and index from the hub and compare with the files byte for byte (D92); exit 0 only when every file is equal and readable")
+            "Render every card and index from the hub and compare with the files byte for byte; exit 0 only when every file is equal and readable")
         {
             dir, project, org
         };
@@ -88,10 +88,10 @@ public static class MemoryVerbs
         var dir = new Option<string>(DirOption) { Description = "The memory directory", Required = true };
         var command = unflip
             ? new Command("unflip",
-                    "Back to the shadow phase (D92): the files are the truth again; no file is touched (owner only; a dry run without --write)")
+                    "Back to the shadow phase: the files are the truth again; no file is touched (owner only; a dry run without --write)")
                 { dir }
             : new Command("flip",
-                    "The hub becomes the source of this directory's cards (D92); refused while its round trip differs (owner only; a dry run without --write)")
+                    "The hub becomes the source of this directory's cards; refused while its round trip differs (owner only; a dry run without --write)")
                 { dir };
         bind(command, false, async run =>
         {
@@ -125,7 +125,7 @@ public static class MemoryVerbs
         var dir = new Option<string>(DirOption)
         { Description = "One memory directory, by its path or its real path (default: every one the hub holds)" };
         var command = new Command("flipped",
-                "Which memory directories are flipped (D92); exit 3 when a listed directory is flipped, 0 when none is (read only; every directory: owner only)")
+                "Which memory directories are flipped; exit 3 when a listed directory is flipped, 0 when none is (read only; every directory: owner only)")
             { dir };
         bind(command, false, async run =>
         {
@@ -246,7 +246,7 @@ public static class MemoryVerbs
         var org = new Option<string>("--org")
         { Description = "Similar pairs of this organisation's facts instead of a project's" };
         var command = new Command("report",
-                "A dry-run import's lists and the similar-fact pairs the owner may merge (D96); owner only")
+                "A dry-run import's lists and the similar-fact pairs the owner may merge; owner only")
             { project, org };
         bind(command, false, async run =>
         {
@@ -283,7 +283,7 @@ public static class MemoryVerbs
             Arity = new ArgumentArity(2, 2)
         };
         var command = new Command("merge",
-                "Merge two similar facts the owner checked (owner only, D96); each card keeps its wording; a dry run without --write")
+                "Merge two similar facts the owner checked (owner only); each card keeps its wording; a dry run without --write")
             { facts };
         bind(command, false, async run =>
         {

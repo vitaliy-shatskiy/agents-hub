@@ -75,7 +75,7 @@ public sealed class BackFlowTriggerTests
         Assert.Equal("Descale the kettle every second month with citric acid.",
             (await h.FactsAsync("kettle.md"))[0].Text);
         Assert.Equal("0 0/15 * * * ?", MemoryRescanJob.Seed(15).Cron);
-        Assert.True(CronExpression.IsValidExpression(MemoryRescanJob.Seed(59).Cron));
+        Assert.True(CronExpression.TryParse(MemoryRescanJob.Seed(59).Cron, out _));
         Assert.Throws<ArgumentOutOfRangeException>(() => MemoryRescanJob.Seed(60));
     }
 

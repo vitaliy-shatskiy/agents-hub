@@ -26,7 +26,7 @@ public sealed class DirectoryQueries
             running is null ? null : new MemoryDirectoryNode(running));
     }
 
-    /// <summary>The directory's byte-for-byte comparison, cached until the next memory change (D151).</summary>
+    /// <summary>The directory's byte-for-byte comparison, cached until the next memory change.</summary>
     /// <exception cref="NotFoundException">No such directory, or it is not imported.</exception>
     public async Task<DirectoryComparison> GetDirectoryComparisonAsync([ID("MemoryDirectory")] string id,
         [Service] DirectoryComparisons cache,

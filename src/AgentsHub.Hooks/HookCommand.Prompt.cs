@@ -173,7 +173,7 @@ public static partial class HookCommand
     /// <summary>The dash of an id <c>KEY-n</c> (one to nine digits after it); -1 when <paramref name="core" /> is none.</summary>
     private static int IdDash(string core)
     {
-        var dash = core.LastIndexOf('-');
+        var dash = core.LastIndexOf('-', StringComparison.Ordinal);
         return dash > 0 && core.Length - dash is > 1 and <= 10 &&
                core.AsSpan(dash + 1).IndexOfAnyExceptInRange('0', '9') < 0
             ? dash

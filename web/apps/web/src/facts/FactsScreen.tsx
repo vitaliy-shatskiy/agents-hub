@@ -19,7 +19,7 @@ import { TabBar } from "../ui/TabBar";
 import { CodeBlock } from "../ui/CodeBlock";
 import { Inspector } from "../ui/Inspector";
 import { ToolWindow } from "../ui/ToolWindow";
-import { RightColumn } from "../shell/RightTools";
+import { RightColumn, SheetClose, type RightTool } from "../shell/RightTools";
 import { SideColumn } from "../ui/SideColumn";
 import { TreeOverInbox } from "../ui/SplitPane";
 import { FactCardPane } from "./card/FactCard";
@@ -301,6 +301,12 @@ function FactsFrame({ children }: ScreenProps) {
   const [inspectorOpen, setInspectorOpen] = useState(true);
   const leftCollapsed = leftOpen === null ? width < leftCollapseBelow : !leftOpen;
   const overlay = width <= rightOverlayAtMost;
+  // An open fact fills the main part: at narrow widths its Inspector is a sheet the stripe opens, closed at first.
+  const [factSheet, setFactSheet] = useState(false);
+  const factOverlay = overlay && factTab(active);
+  // Over a list the sheet shows the picked fact: closing it drops the pick.
+  const closeSheet = factOverlay ? () => setFactSheet(false) : () => setUrl({ ...url, selected: null }, true);
+  const inspectorTool: RightTool = { id: "inspector", icon: "info", label: t("facts.frame.inspector"), open: factOverlay ? factSheet : inspectorOpen, onOpen: factOverlay ? setFactSheet : setInspectorOpen };
 
   const pane: FactsPaneProps = { url, filter, workMode, setUrl, scopeName, active: isList, live };
   const { list: ListPane, fact: FactPane, card: CardPane, importReview: ImportPane, directories: DirectoriesPane } = factPanes;
@@ -371,8 +377,14 @@ function FactsFrame({ children }: ScreenProps) {
 
   const right =
     overlay && inspected === null ? undefined : (
-      <RightColumn tools={[{ id: "inspector", icon: "info", label: t("facts.frame.inspector"), open: inspectorOpen, onOpen: setInspectorOpen }]} overlay={overlay} screen="facts">
-        <ToolWindow title={t("facts.frame.inspector")} collapsible={!overlay} collapsed={false} onCollapse={(c) => setInspectorOpen(!c)}>
+      <RightColumn tools={overlay && !factOverlay ? [] : [inspectorTool]} overlay={overlay} screen="facts" onClose={closeSheet}>
+        <ToolWindow
+          title={t("facts.frame.inspector")}
+          collapsible={!overlay}
+          collapsed={false}
+          onCollapse={(c) => setInspectorOpen(!c)}
+          actions={overlay ? <SheetClose label={t("facts.frame.closeInspector")} onClose={closeSheet} /> : undefined}
+        >
           <FactInspector factId={inspected} refetchKey={treeRefetch} />
         </ToolWindow>
       </RightColumn>

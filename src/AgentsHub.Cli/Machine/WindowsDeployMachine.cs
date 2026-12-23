@@ -18,10 +18,12 @@ namespace AgentsHub.Cli.Machine;
 /// </summary>
 /// <param name="translate">Test seam: names a SID instead of this PC's account lookup.</param>
 /// <param name="startSc">Test seam: starts the process of an <c>sc.exe</c> query instead of <see cref="Process.Start(ProcessStartInfo)" />.</param>
+/// <param name="scLimit">Test seam: how long an <c>sc.exe</c> query may take instead of 3 s.</param>
 [SupportedOSPlatform("windows")]
 public sealed class WindowsDeployMachine(
     Func<SecurityIdentifier, string>? translate = null,
-    Func<ProcessStartInfo, Process?>? startSc = null) : IDeployMachine
+    Func<ProcessStartInfo, Process?>? startSc = null,
+    TimeSpan? scLimit = null) : IDeployMachine
 {
     private static readonly TimeSpan ScLimit = TimeSpan.FromSeconds(3);
 
@@ -224,7 +226,7 @@ public sealed class WindowsDeployMachine(
     {
         if (AccountScope.IsForeign(name, Environment.MachineName))
             return [];
-        var slash = name.LastIndexOf('\\');
+        var slash = name.LastIndexOf('\\', StringComparison.Ordinal);
         var (scope, rest) = slash < 0 ? (".", name) : (name[..slash], name[(slash + 1)..]);
         if (!string.Equals(scope, ".", StringComparison.Ordinal)
             && !string.Equals(scope, Environment.MachineName, StringComparison.OrdinalIgnoreCase))
@@ -255,7 +257,7 @@ public sealed class WindowsDeployMachine(
     /// </summary>
     private static (bool? Enabled, string? Description) LocalUser(string name)
     {
-        var slash = name.LastIndexOf('\\');
+        var slash = name.LastIndexOf('\\', StringComparison.Ordinal);
         var scope = slash < 0 ? "." : name[..slash];
         if (!string.Equals(scope, ".", StringComparison.Ordinal)
             && !string.Equals(scope, Environment.MachineName, StringComparison.OrdinalIgnoreCase))
@@ -276,7 +278,7 @@ public sealed class WindowsDeployMachine(
             if (p is null)
                 return null;
             using var limit = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            limit.CancelAfter(ScLimit);
+            limit.CancelAfter(scLimit ?? ScLimit);
             try
             {
                 var read = p.StandardOutput.ReadToEndAsync(limit.Token);

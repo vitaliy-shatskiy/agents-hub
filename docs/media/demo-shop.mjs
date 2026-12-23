@@ -1,7 +1,7 @@
 // The invented web shop of the README pictures: its source files, tasks, links and facts.
 
 const lib = (refs) => `<Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework></PropertyGroup>
   <ItemGroup>
 ${refs.map((r) => `    <ProjectReference Include="../DemoShop.${r}/DemoShop.${r}.csproj" />`).join("\n")}
   </ItemGroup>

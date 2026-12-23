@@ -53,20 +53,12 @@ public static class GraphVerbs
     {
         var node = new Argument<string>("node") { Description = "kind:key, e.g. fact:F-311" };
         var hops = new Option<int>("--hops") { Description = "1 to 3 (default 1)", DefaultValueFactory = _ => 1 };
-        hops.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > 3))
-                r.AddError($"--hops must be 1 to 3, not {n}");
-        });
+        hops.UpTo(3);
         var kinds = new Option<string[]>("--kind")
         { Description = "Only edges of this kind; repeat for more (default: every kind)" };
         var limit = new Option<int>("--limit")
         { Description = $"Rows to show, 1 to {MaxLimit} (default 30)", DefaultValueFactory = _ => 30 };
-        limit.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > MaxLimit))
-                r.AddError($"--limit must be 1 to {MaxLimit}, not {n}");
-        });
+        limit.UpTo(MaxLimit);
         var org = new Option<string>("--org")
         {
             Description =

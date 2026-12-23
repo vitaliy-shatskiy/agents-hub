@@ -4,6 +4,7 @@ using System.Text;
 using AgentsHub.Install.Grants;
 using AgentsHub.Install.Lock;
 using AgentsHub.Install.Machine;
+using AgentsHub.Install.Package;
 using AgentsHub.Install.Plan;
 using AgentsHub.Install.Publish;
 
@@ -29,6 +30,8 @@ public sealed record InstallContext(InstallMachine Machine, CliHost Host, GrantP
     /// <summary>The Visual Studio Installer directory, where the publish finds vswhere.exe.</summary>
     public string VsInstallerDir => PublishRequest.VsInstaller(Folder("ProgramFiles(x86)", Environment.SpecialFolder.ProgramFilesX86));
 
+    public string ProgramFiles => Folder("ProgramFiles", Environment.SpecialFolder.ProgramFiles);
+
     public string LocalAppData => Env("LOCALAPPDATA") ?? Path.Join(Env("USERPROFILE") ?? "", "AppData", "Local");
 
     /// <summary>The first install's defaults: <c>%ProgramData%\AgentsHub</c> and the installing user's local queue and hook journal.</summary>
@@ -42,6 +45,20 @@ public sealed record InstallContext(InstallMachine Machine, CliHost Host, GrantP
     ///     second apply never undoes a live run's journal.
     /// </summary>
     public string ApplyLock => Path.Join(ProgramData, Hub + "." + InstallLock.FileName);
+
+    /// <summary>
+    ///     How this run's lines name <c>aghub install</c>: started from a package that is not the installed version, by the
+    ///     path of that aghub, since the one on PATH installs another version or does not exist yet.
+    /// </summary>
+    public CommandNames OwnCommands()
+    {
+        var image = Machine.Processes.Current().ImagePath;
+        if (PackageReader.RootOf(Machine.Files, image) is not { } root ||
+            string.Equals(Path.GetDirectoryName(root), Path.Join(InstalledHub.Read(Machine, Defaults).DataDir, "bin"), StringComparison.OrdinalIgnoreCase))
+            return Commands;
+        // the call operator: PowerShell takes a quoted path alone for text
+        return Commands with { Install = (image.Contains(' ', StringComparison.Ordinal) ? $"& \"{image}\"" : image) + " install" };
+    }
 
     public static InstallContext Of(InstallMachine machine, CliHost host)
     {

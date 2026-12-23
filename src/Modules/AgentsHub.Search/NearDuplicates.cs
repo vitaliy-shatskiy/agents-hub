@@ -234,7 +234,7 @@ public sealed partial class NearDuplicates
 
     private static bool IsOptionLike(string t)
     {
-        var rest = t.StartsWith("--", StringComparison.Ordinal) ? t[2..] : t.StartsWith('-') ? t[1..] : "";
+        var rest = t.StartsWith("--", StringComparison.Ordinal) ? t[2..] : t.StartsWith('-', StringComparison.Ordinal) ? t[1..] : "";
         return rest.Length > 0 && char.IsAsciiLetterOrDigit(rest[0]);
     }
 }

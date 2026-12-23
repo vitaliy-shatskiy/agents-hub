@@ -64,20 +64,29 @@ internal sealed class WindowsAccounts : IAccounts
         return key is null ? ProfileRemoval.NotFound : Remove(sid);
     }
 
-    public ProfileRemoval DeleteProfileFolder(string accountName)
+    public IReadOnlyList<string> OrphanProfiles(string accountName)
     {
         using var list = Registry.LocalMachine.OpenSubKey(ProfileList, false);
-        var orphans = (list?.GetSubKeyNames() ?? [])
-            .Where(sid => FolderName(list!, sid) is { } folder &&
-                          string.Equals(folder, accountName, StringComparison.OrdinalIgnoreCase) && !Maps(sid))
-            .ToList();
-        var results = orphans.Select(Remove).ToList();
-        if (results.Count == 0)
-            return ProfileRemoval.NotFound;
-        return results.Contains(ProfileRemoval.HiveLoaded) ? ProfileRemoval.HiveLoaded : ProfileRemoval.Removed;
+        return
+        [
+            .. (list?.GetSubKeyNames() ?? [])
+            .Where(sid => FolderName(list!, sid) is { } folder && IsProfileFolder(folder, accountName, Environment.MachineName) && !Maps(sid)),
+        ];
     }
 
-    /// <summary>A profile whose hive is loaded stays until a reboot unloads it.</summary>
+    /// <summary>The folder names Windows gives an account's profiles: <c>name</c>, <c>name.PC</c>, <c>name.PC.000</c>.</summary>
+    internal static bool IsProfileFolder(string folder, string accountName, string machineName)
+    {
+        var second = $"{accountName}.{machineName}";
+        return string.Equals(folder, accountName, StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(folder, second, StringComparison.OrdinalIgnoreCase) ||
+               folder.StartsWith(second + ".", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
+    ///     Windows loads a service account's hive at the service's first start and keeps it until the PC restarts, however
+    ///     long the service is gone; <c>UnloadUserProfile</c> does not end it. Deleting the profile needs it unloaded.
+    /// </summary>
     private static ProfileRemoval Remove(string sid)
     {
         using (var hive = Registry.Users.OpenSubKey(sid, false))

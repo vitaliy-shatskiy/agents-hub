@@ -96,6 +96,10 @@ public sealed class SchemaTests : IDisposable
         Assert.Equal("BINARY", part.Columns["x"].Collate);
         Assert.Equal("", part.Columns["x"].Generated);
         Assert.Single(part.Constraints);
+
+        // EF Core 11 quotes the collation's name; an older table of the same shape does not
+        part = TableDefinition.Parse("CREATE TABLE t (x TEXT COLLATE \"NOCASE\" NOT NULL)");
+        Assert.Equal("NOCASE", part.Columns["x"].Collate);
         _ = world;
     }
 

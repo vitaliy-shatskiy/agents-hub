@@ -19,8 +19,8 @@ export default defineConfig({
     setupFiles: ["src/test-setup.ts"],
     css: { include: [/ui[\\/]pressed\.css$/] },
     projects: [
-      { extends: true, test: { name: "unit", include: ["src/**/*.test.{ts,tsx}", "build/**/*.test.ts", "e2e/live/*.unit.ts"], testTimeout: 60_000 } },
-      { extends: true, test: { name: "integration", include: ["e2e/live/*.integration.ts"], testTimeout: 60_000 } },
+      { extends: true, test: { name: "unit", include: ["src/**/*.test.{ts,tsx}", "build/**/*.test.ts", "e2e/live/*.unit.ts"], testTimeout: 60_000, hookTimeout: 60_000 } },
+      { extends: true, test: { name: "integration", include: ["e2e/live/*.integration.ts"], testTimeout: 60_000, hookTimeout: 60_000 } },
     ],
   },
 });

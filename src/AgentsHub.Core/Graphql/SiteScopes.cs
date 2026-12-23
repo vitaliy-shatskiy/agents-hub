@@ -237,7 +237,7 @@ public sealed partial class SiteScopes
     {
         return string.Join("; ", SourceEnd().Split(reason).Select(part =>
         {
-            var space = part.LastIndexOf(' ');
+            var space = part.LastIndexOf(' ', StringComparison.Ordinal);
             if (space <= 0 || part[(space + 1)..] is not ("changed" or "gone"))
                 return part;
             return Seen(Key(part[..space])) is false ? $"{Redacted}{part[space..]}" : part;
@@ -275,8 +275,8 @@ public sealed partial class SiteScopes
         if (SeesCardAt(key) is { } card)
             return card;
         // only an '@' after the last '/': a folder named "a@b" is part of the path
-        var at = key.LastIndexOf('@');
-        if (at > key.LastIndexOf('/'))
+        var at = key.LastIndexOf('@', StringComparison.Ordinal);
+        if (at > key.LastIndexOf('/', StringComparison.Ordinal))
             key = key[..at];
         bool? seen = null;
         foreach (var (place, owned) in _places)

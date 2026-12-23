@@ -1,6 +1,5 @@
 using System.Text.Json;
 using AgentsHub.Search.Embeddings;
-using Google.Protobuf;
 using Microsoft.ML.Tokenizers;
 
 namespace AgentsHub.Worker.Indexer;
@@ -30,7 +29,7 @@ internal static class TextTokenizers
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException
                                        or InvalidOperationException
-                                       or FormatException or NotSupportedException or InvalidProtocolBufferException
+                                       or FormatException or NotSupportedException or InvalidDataException
                                        or JsonException or KeyNotFoundException)
         {
             throw new EmbeddingUnavailableException(

@@ -28,13 +28,16 @@ public sealed record GrantPlaces(IReadOnlyList<string> Protected, IReadOnlyList<
     }
 
     /// <summary>The protected directories without the profile roots: what the eco flag check compares besides the profiles.</summary>
-    public IReadOnlyList<string> ProtectedOutsideProfiles =>
-    [
-        .. Protected.Where(p => !ProfileRoots.Any(r => GrantPaths.Same(r, p))),
-    ];
+    public IReadOnlyList<string> ProtectedOutsideProfiles()
+    {
+        return [.. Protected.Where(p => !ProfileRoots.Any(r => GrantPaths.Same(r, p)))];
+    }
 
     /// <summary>The protected directories and the profile roots: what the eco folder's guard compares.</summary>
-    public IReadOnlyList<string> ProtectedAndProfiles => [.. Protected, .. ProfileRoots];
+    public IReadOnlyList<string> ProtectedAndProfiles()
+    {
+        return [.. Protected, .. ProfileRoots];
+    }
 
     private static string ProfilesDirectory(IRegistry registry, MachineFolders folders)
     {

@@ -20,6 +20,28 @@ public static partial class StageChecks
     private const string CoreDll = "AgentsHub.Core.dll";
     private const string WorkerDll = "AgentsHub.Worker.Indexer.dll";
 
+    private const string ServiceController = "System.ServiceProcess.ServiceController.dll";
+
+    /// <summary>The checks every stage passes, built or copied; null when all hold.</summary>
+    public static string? Problem(IFiles files, string stage)
+    {
+        return MissingFile(files, stage) ?? WorkerProblem(files, stage) ?? ShippedTests(files, stage);
+    }
+
+    /// <summary>
+    ///     A package's own check: the managed implementation the service runs on lies in <c>runtimes\win\lib</c>, and the one
+    ///     beside the programs only throws. Null when it is there.
+    /// </summary>
+    public static string? NoServiceController(IFiles files, string stage)
+    {
+        ArgumentNullException.ThrowIfNull(files);
+        var lib = Path.Combine(stage, "runtimes", "win", "lib");
+        return files.Stat(lib) is { IsDirectory: true } && FileTree.Files(files, lib)
+            .Any(f => string.Equals(Path.GetFileName(f), ServiceController, StringComparison.OrdinalIgnoreCase))
+            ? null
+            : $"{ServiceController} is missing below {lib} (the service could not start)";
+    }
+
     public static string? MissingFile(IFiles files, string stage)
     {
         ArgumentNullException.ThrowIfNull(files);

@@ -4,7 +4,7 @@ using HotChocolate.Types;
 namespace AgentsHub.Core.Graphql;
 
 /// <summary>
-///     An edge of the Atlas: its stored line and attribute text (D165, D166). Its id carries its type ("AtlasEdge:&lt;id
+///     An edge of the Atlas: its stored line and attribute text. Its id carries its type ("AtlasEdge:&lt;id
 ///     &gt;", base64).
 ///     <c>work</c>: the edge or either end is of a work organisation.
 /// </summary>

@@ -8,7 +8,7 @@ using Microsoft.AspNetCore.Identity;
 
 namespace AgentsHub.Core.Graphql;
 
-/// <summary>The subscription root: <c>changes(afterSeq)</c> (D105).</summary>
+/// <summary>The subscription root: <c>changes(afterSeq)</c>.</summary>
 [GraphQLName("Subscription")]
 public sealed class ChangeSubscription
 {

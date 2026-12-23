@@ -3,7 +3,7 @@ using AgentsHub.Install.Machine;
 namespace AgentsHub.Install.Publish;
 
 /// <summary>
-///     Publishes the hub build into a new stage directory. The CLI goes into cli\, the copy the elevated verbs run, where
+///     Publishes the hub into a new stage directory, built from a checkout or copied from a package. The CLI goes into cli\, the copy the elevated verbs run, where
 ///     only administrators can replace it; each version carries its own site, so a rollback serves the previous pages.
 /// </summary>
 public sealed class HubPublisher(InstallMachine machine)
@@ -40,16 +40,25 @@ public sealed class HubPublisher(InstallMachine machine)
 
     private async Task<string?> StepsAsync(PublishRequest request, CancellationToken ct)
     {
+        if (request.Package is { } package)
+            return package.CopyTo(machine.Files, request.Stage, ct) ?? StageChecks.Problem(machine.Files, request.Stage) ??
+                   StageChecks.NoServiceController(machine.Files, request.Stage);
+        var tools = request.Tools ?? throw new ArgumentException("a build needs its tools", nameof(request));
+        return await BuildAsync(request, tools, ct).ConfigureAwait(false) ?? StageChecks.Problem(machine.Files, request.Stage);
+    }
+
+    private async Task<string?> BuildAsync(PublishRequest request, PublishTools tools, CancellationToken ct)
+    {
         // first, before the web build: aghub-hook.exe's NativeAOT link needs the MSVC toolchain, found through vswhere.exe
         if (machine.Files.Stat(Path.Combine(request.VsInstallerDir, VsWhere)) is not { IsDirectory: false })
             return $"{VsWhere} not found in {request.VsInstallerDir}: the {HookExe} NativeAOT publish needs Visual Studio or its Build Tools with the 'Desktop development with C++' workload";
         // then: a web build that fails costs no dotnet publish
-        if (await WebBuild.RunAsync(machine, request.Repo, request.Tools.Pnpm, ct).ConfigureAwait(false) is { } web)
+        if (await WebBuild.RunAsync(machine, request.Repo, tools.Pnpm, ct).ConfigureAwait(false) is { } web)
             return web;
         foreach (var publish in DotnetPublish.Order)
         {
-            var failed = await BuildRun.RunAsync(machine.Processes, request.Tools.Dotnet,
-                publish.CommandLine(request.Repo, request.Stage), request.Repo, Environment(publish, request), publish.Name,
+            var failed = await BuildRun.RunAsync(machine.Processes, tools.Dotnet,
+                publish.CommandLine(request.Repo, request.Stage, request.Version), request.Repo, Environment(publish, request), publish.Name,
                 ct).ConfigureAwait(false);
             if (failed is not null)
                 return failed;
@@ -58,9 +67,7 @@ public sealed class HubPublisher(InstallMachine machine)
         if (MoveHookExe(request.Stage) is { } hook)
             return hook;
         CopySite(request);
-        return StageChecks.MissingFile(machine.Files, request.Stage) ??
-               StageChecks.WorkerProblem(machine.Files, request.Stage) ??
-               StageChecks.ShippedTests(machine.Files, request.Stage);
+        return null;
     }
 
     /// <summary>Only the exe moves: the publish's pdbs and xml docs belong to libraries the CLI ships too.</summary>

@@ -31,6 +31,7 @@ All of these pass: `dotnet build AgentsHub.slnx`, `dotnet format whitespace Agen
 
 - Warnings are errors (`Directory.Build.props`). Fix a finding; never suppress it to go green.
 - Temporary exceptions: `AnalyzerFindingsNotAsErrorsUntilFixed` in `Directory.Build.props`. The list only shrinks: a rule leaves it once its findings are fixed; never add one.
+- A new EF Core migration: rename its class `_<timestamp>_<Name>` to `<Name>` in both files (S101: Sonar does not read `generated_code`); the `[Migration]` id and the file names stay.
 - Web lint runs with `--max-warnings` (`web/package.json`); the budget only goes down.
 
 ## Enforced hard rules

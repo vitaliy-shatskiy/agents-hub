@@ -5,6 +5,7 @@ import type { IconName } from "@agentshub/core/icons";
 import { Icon } from "../ui/ui";
 import type { GraphLayout, Id, SelectedLayout, ZoomLevel } from "@agentshub/core/layout/types";
 import { Diagram, type NodeFace } from "../ui/diagram/Diagram";
+import { fitScale } from "../ui/diagram/fitScale";
 import { Minimap } from "../ui/diagram/Minimap";
 import { ZoomControls } from "../ui/diagram/ZoomControls";
 import { onLayoutReset, readLayout, writeLayout } from "../ui/layoutStore";
@@ -29,13 +30,13 @@ const markerIcon: Record<Side, IconName> = { left: "arrow-left", right: "arrow-r
 
 /** Centres the focus once per new place or canvas size; a selection or an opened pile below does not scroll. When
  * only `offsetX` changes the view moves with the diagram, keeping the reader's scroll. */
-export function useCentredFocus(scroller: RefObject<HTMLElement | null>, layout: GraphLayout, offsetX = 0) {
+export function useCentredFocus(scroller: RefObject<HTMLElement | null>, layout: GraphLayout, offsetX = 0, scale = 1) {
   const done = useRef<{ key: string; offsetX: number } | null>(null);
   const focus = layout.nodes.find((n) => n.current);
   useLayoutEffect(() => {
     const el = scroller.current;
     if (!el || !focus || el.clientWidth === 0) return;
-    const key = `${focus.id}@${focus.box.x},${focus.box.y} in ${el.clientWidth}x${el.clientHeight}`;
+    const key = `${focus.id}@${focus.box.x},${focus.box.y} in ${el.clientWidth}x${el.clientHeight} at ${scale}`;
     if (done.current?.key === key) {
       if (done.current.offsetX !== offsetX) el.scrollLeft = Math.max(0, el.scrollLeft + offsetX - done.current.offsetX);
     } else {
@@ -44,6 +45,13 @@ export function useCentredFocus(scroller: RefObject<HTMLElement | null>, layout:
     }
     done.current = { key, offsetX };
   });
+}
+
+/** The scale of a picture the reader asked to see whole, above the corner controls. It has no least value: a zoom level
+ * draws full size again. */
+function wholeScale(layout: GraphLayout, canvas: { width: number; height: number }, cornerRoom: number): number {
+  if (layout.width <= canvas.width && layout.height <= canvas.height) return 1;
+  return fitScale(layout, { width: canvas.width, height: canvas.height - cornerRoom }, 0) ?? 1;
 }
 
 export interface GraphCanvasProps {
@@ -58,6 +66,8 @@ export interface GraphCanvasProps {
   level: ZoomLevel;
   onLevel: (level: ZoomLevel) => void;
   onFit: () => void;
+  /** The reader asked for the whole picture: it is scaled down until every node is in the canvas. */
+  fitted?: boolean;
   /** False hides the zoom controls (Path mode has one level). */
   zoom?: boolean;
   changed: number;
@@ -82,7 +92,10 @@ export function GraphCanvas(p: GraphCanvasProps) {
     if (corner.current) ro.observe(corner.current);
     return () => ro.disconnect();
   }, []);
-  const padLeft = Math.max(0, Math.floor((scroll.width - p.layout.width) / 2));
+  const cornerRoom = overlays.cornerHeight > 0 ? overlays.cornerHeight + legendGap : 0;
+  const scale = p.fitted ? wholeScale(p.layout, scroll, cornerRoom) : 1;
+  const picture = { width: Math.floor(p.layout.width * scale), height: Math.floor(p.layout.height * scale) };
+  const padLeft = Math.max(0, Math.floor((scroll.width - picture.width) / 2));
   const [minimapChoice, setMinimapChoice] = useState<boolean | null>(() => readLayout(minimapKey, parseOn));
   useEffect(() => onLayoutReset((keys) => keys.includes(minimapKey) && setMinimapChoice(null)), []);
   const minimapOn = minimapChoice ?? scroll.height + 2 * gutter >= minimapMinHeight;
@@ -90,9 +103,9 @@ export function GraphCanvas(p: GraphCanvasProps) {
     setMinimapChoice(!minimapOn);
     writeLayout(minimapKey, !minimapOn);
   };
-  const larger = scroll.width > 0 && (p.layout.width + padLeft > scroll.width || p.layout.height > scroll.height);
-  const padBottom = larger && overlays.cornerHeight > 0 ? overlays.cornerHeight + legendGap : 0;
-  useCentredFocus(scroller, p.layout, padLeft);
+  const larger = scroll.width > 0 && (picture.width + padLeft > scroll.width || picture.height > scroll.height);
+  const padBottom = larger ? cornerRoom : 0;
+  useCentredFocus(scroller, p.layout, padLeft, scale);
 
   const report = useRef(() => {});
   report.current = () => {
@@ -132,7 +145,7 @@ export function GraphCanvas(p: GraphCanvasProps) {
   }, []);
 
   // Recomputed on scroll, resize or a new picture only: a pointer move renders nothing.
-  const markers = offscreenEnds(p.layout.nodes, p.view.lines, scroll, padLeft);
+  const markers = scale < 1 ? [] : offscreenEnds(p.layout.nodes, p.view.lines, scroll, padLeft);
   const goTo = (id: Id) => {
     const el = scroller.current;
     const n = p.layout.nodes.find((x) => x.id === id);
@@ -155,7 +168,11 @@ export function GraphCanvas(p: GraphCanvasProps) {
         }}
       >
         <div style={{ width: "fit-content", padding: `0 0 ${padBottom}px ${padLeft}px` }}>
-          <Diagram label={p.label} layout={p.layout} view={p.view} faces={p.faces} focusId={p.focusId} selectedId={p.selectedId} onSelect={p.onSelect} onOpen={p.onOpen} openTip={t("graphFrame.openTip")} />
+          <div style={picture}>
+            <div style={scale < 1 ? { width: p.layout.width, transform: `scale(${scale})`, transformOrigin: "0 0" } : undefined}>
+              <Diagram label={p.label} layout={p.layout} view={p.view} faces={p.faces} focusId={p.focusId} selectedId={p.selectedId} onSelect={p.onSelect} onOpen={p.onOpen} openTip={t("graphFrame.openTip")} />
+            </div>
+          </div>
         </div>
       </div>
       {p.changed > 0 && (
@@ -185,10 +202,10 @@ export function GraphCanvas(p: GraphCanvasProps) {
       <div className="ah-graph__corner" ref={corner}>
         {scroll.width > 0 && minimapOn && (
           <Minimap
-            world={{ width: p.layout.width + padLeft, height: p.layout.height + padBottom }}
-            width={minimapWidth(p.layout.width + padLeft, p.layout.height + padBottom)}
+            world={{ width: picture.width + padLeft, height: picture.height + padBottom }}
+            width={minimapWidth(picture.width + padLeft, picture.height + padBottom)}
             viewport={scroll}
-            nodes={p.layout.nodes.map((n) => ({ id: n.id, x: n.box.x + padLeft, y: n.box.y, width: n.box.w, height: n.box.h, selected: n.id === p.selectedId }))}
+            nodes={p.layout.nodes.map((n) => ({ id: n.id, x: n.box.x * scale + padLeft, y: n.box.y * scale, width: n.box.w * scale, height: n.box.h * scale, selected: n.id === p.selectedId }))}
             onMove={(to) => scroller.current?.scrollTo?.({ left: to.x, top: to.y })}
           />
         )}

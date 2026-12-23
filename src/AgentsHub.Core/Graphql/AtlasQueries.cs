@@ -25,7 +25,7 @@ public sealed class AtlasQueries
 
     private const string EdgeCursor = "ae", GenerationCursor = "ag";
 
-    /// <summary>The eight cards (D180), the newest generation the scope sees and when they were read.</summary>
+    /// <summary>The eight cards, the newest generation the scope sees and when they were read.</summary>
     public async Task<SiteAtlasHome> GetAtlasHomeAsync(IResolverContext context, [Service] TimeProvider time,
         CancellationToken ct, GraphScopeInput? scope = null)
     {
@@ -74,7 +74,7 @@ public sealed class AtlasQueries
             set.Generation is { } g ? SiteAtlasGeneration.Of(g) : null, set.AsOf, time.GetUtcNow());
     }
 
-    /// <summary>A view's raw set (D167), now or as of <paramref name="asOf" /> (D170).</summary>
+    /// <summary>A view's raw set, now or as of <paramref name="asOf" />.</summary>
     public async Task<SiteAtlasSet> GetAtlasViewAsync(AtlasViewId view, IResolverContext context,
         [Service] TimeProvider time, CancellationToken ct,
         GraphScopeInput? scope = null, DateTimeOffset? asOf = null)
@@ -85,7 +85,7 @@ public sealed class AtlasQueries
         return await SetOfAsync(atlas, view, read.Scope, read.Work, asOf, time, ct).ConfigureAwait(false);
     }
 
-    /// <summary>Per view its first 6 matches and its total (D162); views without a match are left out.</summary>
+    /// <summary>Per view its first 6 matches and its total; views without a match are left out.</summary>
     public async Task<IReadOnlyList<SiteAtlasHitGroup>> GetAtlasSearchAsync(string text, IResolverContext context,
         CancellationToken ct, GraphScopeInput? scope = null)
     {
@@ -119,8 +119,7 @@ public sealed class AtlasQueries
     }
 
     /// <summary>
-    ///     The generations the scope sees, newest first, keyset by id, at most 50 a page, each with the scope's counts
-    ///     (D182).
+    ///     The generations the scope sees, newest first, keyset by id, at most 50 a page, each with the scope's counts.
     /// </summary>
     public async Task<AtlasGenerationConnection> GetAtlasGenerationsAsync(IResolverContext context,
         CancellationToken ct, GraphScopeInput? scope = null, int? first = null,
@@ -139,7 +138,7 @@ public sealed class AtlasQueries
     }
 
     /// <summary>
-    ///     The live Tasks overlay (D171): the project's tasks whose graph node cites, names or links to a file under a
+    ///     The live Tasks overlay: the project's tasks whose graph node cites, names or links to a file under a
     ///     container's folder, counted per status; at most 200 containers. A project the scope does not see answers no task.
     /// </summary>
     public async Task<AtlasTaskOverlay> GetAtlasTaskOverlayAsync(string project, IReadOnlyList<string> containers,

@@ -25,7 +25,7 @@ public sealed class MemoryQueries
     /// <summary>Changed-fact reads one answer makes at most before it stops short of <c>untilSeq</c>.</summary>
     private const int MaxChangedReads = 20;
 
-    /// <summary>False on a hub with Memory off: the Facts place shows its empty state (D148).</summary>
+    /// <summary>False on a hub with Memory off: the Facts place shows its empty state.</summary>
     public bool GetMemoryEnabled(IResolverContext context)
     {
         ArgumentNullException.ThrowIfNull(context);

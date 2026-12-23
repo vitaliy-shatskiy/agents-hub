@@ -10,7 +10,7 @@ public static class OwnerBinGrant
 {
     private static readonly string[] ClosedNames = ["data", "secrets", "preswap", "failed-swap", "preflight"];
 
-    private const string Why = "D183: aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)";
+    private const string Why = "aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)";
 
     public static IReadOnlyList<string> ClosedToOwner(string dataDir, string? backupDir, string? queueDir)
     {

@@ -55,7 +55,7 @@ public sealed class FileFingerprinter(ICommitProbe commits, FingerprintOptions? 
                 result[i] = await FileAsync(source.Key, sources[i].Fingerprint, ct).ConfigureAwait(false);
             else if (source.Kind != NodeKinds.Commit)
                 throw new ArgumentException($"{source} is not a file or a commit", nameof(sources));
-            else if (source.Key.LastIndexOf('@') is var at && (at <= 0 || at == source.Key.Length - 1))
+            else if (source.Key.LastIndexOf('@', StringComparison.Ordinal) is var at && (at <= 0 || at == source.Key.Length - 1))
                 result[i] = SourceProbe.Gone; // no repository or hash in the key
             else
                 wanted.Add((i, source.Key[..at], source.Key[(at + 1)..]));

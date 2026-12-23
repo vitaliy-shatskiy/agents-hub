@@ -6,7 +6,7 @@ import { location$, navigate } from "../routes";
 import { useStore } from "../state";
 import { scopeKey } from "../shell/WaitingCounter";
 import { loadProjects, projectList } from "../shell/ProjectSwitcher";
-import { RightColumn, type RightTool } from "../shell/RightTools";
+import { RightColumn, SheetClose, type RightTool } from "../shell/RightTools";
 import type { ScreenProps } from "../shell/screen";
 import { SegmentedControl } from "../ui/SegmentedControl";
 import { ActivitySplit, TreeOverInbox } from "../ui/SplitPane";
@@ -335,7 +335,14 @@ export function TasksScreen({ children }: ScreenProps) {
     { id: "inspector", icon: "info", label: t("tasksFrame.inspector"), open: cardOverlay ? cardSheet : inspectorOpen, onOpen: cardOverlay ? setCardSheet : setInspectorOpen },
     { id: "activity", icon: "activity", label: t("tasksFrame.activity"), open: cardOverlay ? cardSheet : activityOpen, onOpen: cardOverlay ? setCardSheet : setActivityOpen },
   ];
-  const closeSheet = useCallback(() => setCardSheet(false), []);
+  // Over the list or the board the sheet shows what is picked: closing it drops the pick.
+  const dropPick = () => {
+    waitingSelection.set(null);
+    const node = treeSel?.startsWith("p:") ? null : treeSel;
+    if (url.selected !== null || node !== treeSel) go({ ...url, selected: null }, node, true);
+  };
+  const closeSheet = isList ? dropPick : () => setCardSheet(false);
+  const openable = isList && selection?.kind === "task" ? selection.code : null;
   const inspectorWindow = (overlay || inspectorOpen) && (
     <ToolWindow
       title={t("tasksFrame.inspector")}
@@ -343,14 +350,15 @@ export function TasksScreen({ children }: ScreenProps) {
       collapsed={false}
       onCollapse={(c) => setInspectorOpen(!c)}
       actions={
-        selection?.kind === "task" && tabState.active === listTab ? (
-          <button type="button" className="ah-btn ah-btn--ghost ah-btn--icon" aria-label={t("tasksFrame.inspector.openTab")} title={t("tasksFrame.inspector.openTab")} onClick={() => openTask(selection.code)}>
-            <Icon name="new-window" />
-          </button>
-        ) : cardOverlay ? (
-          <button type="button" className="ah-btn ah-btn--ghost ah-btn--icon" aria-label={t("tasksFrame.sheet.close")} title={t("tasksFrame.sheet.closeTip")} onClick={closeSheet}>
-            <Icon name="close" />
-          </button>
+        openable !== null || overlay ? (
+          <>
+            {openable !== null && (
+              <button type="button" className="ah-btn ah-btn--ghost ah-btn--icon" aria-label={t("tasksFrame.inspector.openTab")} title={t("tasksFrame.inspector.openTab")} onClick={() => openTask(openable)}>
+                <Icon name="new-window" />
+              </button>
+            )}
+            {overlay && <SheetClose label={t("tasksFrame.sheet.close")} onClose={closeSheet} />}
+          </>
         ) : undefined
       }
     >
@@ -361,7 +369,7 @@ export function TasksScreen({ children }: ScreenProps) {
   // Closed, the sheet takes no click from the card.
   const right =
     overlay && selection === null && !showWaiting ? undefined : (
-      <RightColumn tools={tools} overlay={overlay} screen="tasks" onClose={cardOverlay ? closeSheet : undefined}>
+      <RightColumn tools={overlay && isList ? [] : tools} overlay={overlay} screen="tasks" onClose={closeSheet}>
         {inspectorWindow && activityWindow ? <ActivitySplit screen="tasks" first={inspectorWindow} second={activityWindow} /> : inspectorWindow || activityWindow}
       </RightColumn>
     );

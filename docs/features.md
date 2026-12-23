@@ -46,7 +46,7 @@ Landing page: `/` opens Tasks; a browser with no session goes to `/signin?next=<
 | Status and priority pickers | click the chip in a row or card | `pickers-one-click.spec.ts` | keyboard, press-and-release |
 | Bulk bar (Set status, Set priority, Add/Remove label, Close as duplicate, Drop, Defer) | select several rows | `src/tasks/BulkBar.test.tsx`, `src/tasks/BulkBarLocked.test.tsx` | limit, refused ids |
 | New task dialog | New task button or Alt+Insert | `src/tasks/dialogs/NewTaskDialog.test.tsx`; `site-search.spec.ts` "the Project view" | no title, no project |
-| Inspector (Properties) | select a row; right stripe Inspector | `src/tasks/TasksScreen.test.tsx`; `tasks-columns.spec.ts` | 1280 px overlay (`card-history-narrow.spec.ts`) |
+| Inspector (Properties) | select a row; right stripe Inspector | `src/tasks/TasksScreen.test.tsx`; `tasks-columns.spec.ts` | 1280 px overlay (`card-history-narrow.spec.ts`), closed by Esc or its button (`narrow-window.spec.ts`) |
 | Activity feed (Changes by: All, owner, Agents) | right stripe Activity | `src/tasks/ActivityFeed.test.tsx` | new pill, paged by 50 |
 | Waiting island and Answer dialog (Answer keep open, Answer and close, Drop) | Waiting island in the left column | `waiting.spec.ts` | 600 px dialog fit |
 | Task card (Details tab) | open a row (Enter or Open in a tab) -> `/tasks/<id>` | `card.spec.ts` | |
@@ -69,7 +69,7 @@ Landing page: `/` opens Tasks; a browser with no session goes to `/signin?next=<
 | Facts filter (Retired hidden/shown) | toolbar filter | `src/facts/FactFilterBar.test.tsx` | |
 | View: Facts / File | toolbar View | `memcard.spec.ts` "file view hash = disk hash" | no card picked |
 | Hand-edited card warning | edit a card file on disk | `memcard.spec.ts` "a hand edit says file differs" | Import the file again |
-| Fact inspector | select a fact | `tasks-columns.spec.ts` "the fact inspector"; `facts-verify-slow-read.spec.ts` | slow read |
+| Fact inspector | select a fact | `tasks-columns.spec.ts` "the fact inspector"; `facts-verify-slow-read.spec.ts` | slow read; 1280 px overlay, closed by Esc or its button (`narrow-window.spec.ts`) |
 | Mark verified | M, row menu or card | `facts.spec.ts` "mark verified"; `facts-verify-org.spec.ts` | fresh chip without reload |
 | Run check | row menu -> Run check | `src/facts/card/FactCard.test.tsx` | |
 | Fact card, history, as of | open a fact | `src/facts/card/FactCard.test.tsx`, `src/facts/card/FactAsOfHistory.test.tsx` | file-owned read-only (`facts.spec.ts`) |
@@ -154,10 +154,23 @@ Exit 0 ok, 1 refused, 2 could not run; `--json` for programs. Writes made while 
 | Graph link and show | `aghub graph link`, `aghub graph show` | `tests/AgentsHub.Cli.Tests/GraphVerbTests.cs` | |
 | Atlas refresh | `aghub atlas refresh` | `tests/AgentsHub.Cli.Tests/AtlasVerbTests.cs` | |
 | Atlas push | `aghub atlas push --config <file> [--write]` | `tests/AgentsHub.Cli.Tests/AtlasPushVerbTests.cs` | owner only |
-| Atlas views and view | `aghub atlas views`, `aghub atlas view <name>` | `tests/AgentsHub.Cli.Tests/AtlasViewVerbTests.cs` | |
+| Atlas views and view | `aghub atlas views`, `aghub atlas view <name>` | `tests/AgentsHub.Cli.Tests/AtlasViewVerbTests.cs` | `view` needs Node.js 24 or later |
 | Site enroll and signin-link | `aghub site enroll`, `aghub site signin-link` | `tests/AgentsHub.Cli.Tests/SiteVerbTests.cs`; `agent-link.spec.ts` | elevated owner only |
 | Hook speed | `aghub perf [--days N]` | `tests/AgentsHub.Cli.Tests/PerfVerbTests.cs` | |
 | Did-you-mean hints | a mistyped verb or option | `tests/AgentsHub.Cli.Tests/ArgsTests.cs` | |
+
+## Installer (`aghub install`, elevated)
+
+| Feature | How a user reaches it | What proves it works | Notes |
+|---|---|---|---|
+| First install from the zip | `.\cli\aghub.exe install [--apply]` in the extracted folder | `tests/AgentsHub.Install.Tests/PackageInstallTests.cs`; `tests/AgentsHub.Cli.Tests/InstallRunTests.Package.cs` | damaged package, missing .NET runtime: exit 2 |
+| First install from source | `dotnet run --project src/AgentsHub.Cli -- install [--apply]` in a checkout | `tests/AgentsHub.Install.Tests/FirstInstallTests.cs`, `PublishTests.cs` | a cut run is undone by the next one |
+| Upgrade | the same command of the new zip or the pulled checkout | `tests/AgentsHub.Install.Tests/UpgradeTests.cs`, `SwapRepairTests.cs`; `tests/AgentsHub.Cli.Tests/VerbUpgradeStepsTests.cs` | a failure before the commit restores the old version |
+| Settings and switches | `aghub install --config-file <file> --apply`, `--enable`, `--disable` | `tests/AgentsHub.Install.Tests/SettingsTests.cs`; `tests/AgentsHub.Cli.Tests/InstallRunTests.Package.cs` (Install_SettingsRunOfInstalledPackage_NeedsNoCheckout) | a hub built from source needs its checkout |
+| `aghub` on the machine `Path` | first install; `--no-path` leaves it | `tests/AgentsHub.Install.Tests/MachinePathTests.cs` | a failed write is a warning |
+| Restart | `aghub install restart` | `tests/AgentsHub.Install.Tests/RestartTests.cs` | acts at once |
+| Uninstall | `aghub install uninstall [--apply]` | `tests/AgentsHub.Install.Tests/UninstallTests.cs` | the data stays without `--remove-data` |
+| Package of a release | `aghub install package --version <v> --out <dir>` (not elevated) | `tests/AgentsHub.Install.Tests/PackageTests.cs` | a checkout with changes: exit 2 |
 
 ## Agent session (Claude Code hooks: `aghub-hook <event>`, wired by `deploy/hooks.settings.json`)
 

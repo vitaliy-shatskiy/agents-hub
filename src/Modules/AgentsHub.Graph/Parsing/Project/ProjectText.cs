@@ -136,7 +136,7 @@ public static partial class ProjectText
             var d = i + 1 < s.Length ? s[i + 1] : '\0';
             if (c == '/' && d == '/')
             {
-                var j = s.IndexOf('\n', i);
+                var j = s.IndexOf('\n', i, StringComparison.Ordinal);
                 j = j < 0 ? s.Length : j;
                 Pad(i, j);
                 i = j;

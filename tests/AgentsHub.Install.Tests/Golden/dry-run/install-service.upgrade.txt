@@ -17,7 +17,7 @@ kept from the existing service: -GitPath C:\Program Files\Git\cmd\git.exe
 [1 preflight] switches: on now: Graph, Memory, Search, Scheduling; on after this run: Graph, Memory, Search, Scheduling
 [1 preflight] memory root 0: <profile>\.claude\org-memory\<work-org> | work (<work-org>) | exists | readable by the hub account today: yes
 [1 preflight] memory root 1: <profile>\.claude\projects\<project-1>\memory | work (<work-org>) | exists | readable by the hub account today: yes
-[1 preflight]   link org in memory root 1: the import follows it (D100) -> <profile>\.claude\org-memory\<work-org> | readable today: yes | inside the configured root <profile>\.claude\org-memory\<work-org>, whose grant reaches it
+[1 preflight]   link org in memory root 1: the import follows it -> <profile>\.claude\org-memory\<work-org> | readable today: yes | inside the configured root <profile>\.claude\org-memory\<work-org>, whose grant reaches it
 [1 preflight] memory root 2: <profile>\.claude\projects\<project-2>\memory | work (<work-org>) | exists | readable by the hub account today: yes
 [1 preflight] memory root 3: <profile>\.claude\projects\<project-3>\memory | work (<work-org>) | exists | readable by the hub account today: yes
 [1 preflight] memory root 4: <profile>\.claude\projects\<project-4>\memory | work (<work-org>) | exists | readable by the hub account today: yes
@@ -44,7 +44,7 @@ kept from the existing service: -GitPath C:\Program Files\Git\cmd\git.exe
 [4 rights] agent usage: nothing to grant on <profile>\.claude\agent-usage: the hub account reads it already   # agent usage snapshot agent-usage.json (AgentUsage__Snapshot): the Agents page reads it; the files directly in the directory, not its subdirectories
 [4 rights] hook journal: grant read: icacls.exe "<profile>\AppData\Local\AgentsHub\hook-journal" /grant:r "*<account-sid>:(OI)(CI)RX" /Q   # the weekly hook-perf job reads the hooks' journal; read and execute only, never a write right, never through a link; made when the directory is new or missing
 [4 rights] eco flag C:\ProgramData\PowerMode\power-mode.json (Site__EcoFlagPath): folder C:\ProgramData\PowerMode as it should be: nothing to do; the read grant is logged like the others
-[4 rights] nothing to grant on C:\ProgramData\AgentsHub\bin: the owner's user has read and execute by his own entry already   # D183: aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)
+[4 rights] nothing to grant on C:\ProgramData\AgentsHub\bin: the owner's user has read and execute by his own entry already   # aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)
 [2 backup] would run: "C:\ProgramData\AgentsHub\bin\1a2b3c4d\cli\aghub.exe" backup --now --json on pipe agents-hub; the copy must be verified, in D:\AgentsHubBackup and written by that call - else stop, nothing replaced
 [2 backup] this copy is restored by hand only (docs\operations.md, Restore); a swap that fails before its commit puts back the stopped snapshot itself
 [3 binaries] preflight: the new build migrates a copy of that backup in C:\ProgramData\AgentsHub\preflight\<id>\ (removed after) and verifies it; a problem ends the run, nothing stopped
@@ -55,7 +55,7 @@ kept from the existing service: -GitPath C:\Program Files\Git\cmd\git.exe
 [3 binaries] would remove C:\ProgramData\AgentsHub\bin\0f1e2d3c
 [4 rights] nothing to grant on <profile>\.claude\org-memory\<work-org>: the hub account reads it already   # memory root 0 (work: <work-org>): the import reads it
 [4 rights] nothing to grant on <profile>\.claude\projects\<project-1>\memory: the hub account reads it already   # memory root 1 (work: <work-org>): the import reads it
-[4 rights] no grant of its own on <profile>\.claude\org-memory\<work-org>: inside the configured root <profile>\.claude\org-memory\<work-org>, whose grant reaches it   # link org in memory root 1: the import follows it (D100)
+[4 rights] no grant of its own on <profile>\.claude\org-memory\<work-org>: inside the configured root <profile>\.claude\org-memory\<work-org>, whose grant reaches it   # link org in memory root 1: the import follows it
 [4 rights] nothing to grant on <profile>\.claude\projects\<project-2>\memory: the hub account reads it already   # memory root 2 (work: <work-org>): the import reads it
 [4 rights] nothing to grant on <profile>\.claude\projects\<project-3>\memory: the hub account reads it already   # memory root 3 (work: <work-org>): the import reads it
 [4 rights] nothing to grant on <profile>\.claude\projects\<project-4>\memory: the hub account reads it already   # memory root 4 (work: <work-org>): the import reads it

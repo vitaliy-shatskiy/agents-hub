@@ -16,7 +16,7 @@ public sealed partial class MemoryIndexFormat : IMemoryIndexFormat
         ArgumentNullException.ThrowIfNull(source);
         var hasBom = source.HasBom;
         var text = source.Text;
-        if (!hasBom && text.StartsWith('﻿'))
+        if (!hasBom && text.StartsWith('﻿', StringComparison.Ordinal))
             (hasBom, text) = (true, text[1..]);
         var (lines, ending, endsWithNewline) = CardParser.SplitLines(text);
         var parsed = new List<IndexLineModel>();

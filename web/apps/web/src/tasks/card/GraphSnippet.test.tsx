@@ -168,7 +168,7 @@ describe("the task card's graph snippet", () => {
     expect(view.container.querySelectorAll(".ah-diagram [data-node]")).toHaveLength(4);
     more = true;
     act(() => changeBus.emit({ seq: 1, truncated: false, entity: "graph-edge", entityId: 4, op: "insert", at: "2026-10-10T10:00:00Z", agent: null, session: null }));
-    await waitFor(() => expect(view.container.querySelectorAll(".ah-diagram [data-node]")).toHaveLength(5), { timeout: 4000 });
+    await waitFor(() => expect(view.container.querySelectorAll(".ah-diagram [data-node]")).toHaveLength(5));
     expect(hub.named("useGraphWalkQuery")).toHaveLength(2);
   });
 

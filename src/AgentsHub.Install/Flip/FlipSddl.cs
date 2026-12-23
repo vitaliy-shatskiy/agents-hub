@@ -59,7 +59,7 @@ internal static class FlipSddl
         var at = open < 0 ? access.Length : open;
         while (at < access.Length)
         {
-            var close = access.IndexOf(')', at);
+            var close = access.IndexOf(')', at, StringComparison.Ordinal);
             if (access[at] != '(' || close < 0 || ParseAce(access[at..(close + 1)]) is not { } ace)
                 return null;
             aces.Add(ace);

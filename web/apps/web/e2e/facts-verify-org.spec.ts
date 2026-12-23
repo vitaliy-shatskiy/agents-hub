@@ -122,5 +122,5 @@ test("m while the Inspector's read of the organisation fact is still out: the la
   await expect(verifiedTerm()).toBeVisible();
   await expect(verifiedTerm()).not.toHaveText("never");
   await expect(stateCell(row)).toContainText("fresh");
-  await page.unroute("**/graphql");
+  await page.unrouteAll({ behavior: "ignoreErrors" });
 });

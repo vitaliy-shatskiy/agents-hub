@@ -27,6 +27,13 @@ public interface IFiles
     /// <summary>Deletes read-only entries too; links are deleted as themselves, never followed.</summary>
     void DeleteTree(string path);
 
+    /// <summary>
+    ///     Like <see cref="DeleteTree" />, also when this program runs from the tree. A file only this process holds moves to
+    ///     a new directory beside the tree, which Windows deletes at its next restart; no path inside the tree is ever
+    ///     scheduled. A file another process holds stays and is named with it.
+    /// </summary>
+    TreeRemoval RemoveTree(string path);
+
     /// <summary>The destination must not exist.</summary>
     void Move(string source, string destination);
 

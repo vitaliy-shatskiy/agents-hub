@@ -48,7 +48,7 @@ public static class LocalUsers
     {
         ArgumentNullException.ThrowIfNull(sid);
         var group = new SecurityIdentifier(AdministratorsSid).Translate(typeof(NTAccount)).Value;
-        var slash = group.LastIndexOf('\\');
+        var slash = group.LastIndexOf('\\', StringComparison.Ordinal);
         Check(NativeMethods.NetLocalGroupGetMembers(null, group[(slash + 1)..], 0, out var buffer, -1, out var read,
             out _, IntPtr.Zero), $"NetLocalGroupGetMembers {group}");
         try

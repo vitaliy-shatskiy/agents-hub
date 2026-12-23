@@ -997,7 +997,7 @@ public sealed partial class MemoryImporter(
         }
         else
         {
-            var plan = card.BodyPlan.StartsWith('{') ? StoredCards.Deserialize(card.BodyPlan) : null;
+            var plan = card.BodyPlan.StartsWith('{', StringComparison.Ordinal) ? StoredCards.Deserialize(card.BodyPlan) : null;
             var order = plan?.Segments.Where(s => s.Kind == SegmentKind.FactText && s.Fact is not null)
                 .Select((s, i) => (Ordinal: s.Fact!.Value, i))
                 .GroupBy(x => x.Ordinal).ToDictionary(g => g.Key, g => g.First().i) ?? [];
@@ -1588,7 +1588,7 @@ public sealed partial class MemoryImporter(
         string indexPath, IndexDocument index, long floor, Scan scan,
         Run run, CancellationToken ct)
     {
-        var folder = indexName[..(indexName.LastIndexOf('/') + 1)];
+        var folder = indexName[..(indexName.LastIndexOf('/', StringComparison.Ordinal) + 1)];
         var lines = await db.IndexLines
             .Where(l => l.DirectoryId == directory.Id && l.IndexName == indexName && !l.IsRemoved)
             .OrderBy(l => l.Ordinal)
@@ -1891,8 +1891,8 @@ public sealed partial class MemoryImporter(
         {
             if (Unresolved.Contains(file))
                 return false;
-            for (var dir = file[..(file.LastIndexOf('/') + 1)]; ;
-                 dir = dir[..(dir.LastIndexOf('/', dir.Length - 2) + 1)])
+            for (var dir = file[..(file.LastIndexOf('/', StringComparison.Ordinal) + 1)]; ;
+                 dir = dir[..(dir.LastIndexOf('/', dir.Length - 2, StringComparison.Ordinal) + 1)])
             {
                 if (Failed.Contains(dir))
                     return false;
@@ -1947,7 +1947,7 @@ public sealed partial class MemoryImporter(
 
     private sealed record NestedRead(string Name, string Path, string RealPath, IndexRead Read)
     {
-        public string Folder => Name[..(Name.LastIndexOf('/') + 1)];
+        public string Folder => Name[..(Name.LastIndexOf('/', StringComparison.Ordinal) + 1)];
     }
 
     /// <summary>Thrown in the dry run's transaction so the writer rolls everything back.</summary>

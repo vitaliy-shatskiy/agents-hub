@@ -68,7 +68,7 @@ public sealed partial class RulesParser(HarnessSetup setup) : IGraphParser
             : HarnessText.Script(HarnessText.Stated(token, setup.Options),
                 true); // where the registry means it is not guessed
         // the hook the header names takes the effect and enforced rows; a gate among them makes it a gate
-        var hookName = token[..token.LastIndexOf('.')];
+        var hookName = token[..token.LastIndexOf('.', StringComparison.Ordinal)];
         var effect = new JsonObject
         {
             ["effect"] = enforced.Any(r => r.State == "gate") ? "gate" : "note",

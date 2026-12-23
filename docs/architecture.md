@@ -229,7 +229,7 @@ The Atlas derives maps from the graph; it keeps no second copy of the links. Eig
 
 ### 6.1 CLI
 
-Every command prints TOON by default and JSON with `--json`. A list is bounded, says how much it left out, and names the command that shows the rest. Exit codes are `0` done, `1` refused, `2` could not run.
+Every command prints TOON by default and JSON with `--json`. `aghub site enroll` and `aghub site signin-link` print the bare link on a line of its own instead of TOON, because a person clicks or copies it. A list is bounded, says how much it left out, and names the command that shows the rest. Exit codes are `0` done, `1` refused, `2` could not run.
 
 `aghub` runs on the normal .NET runtime. The hooks need a faster start, so `aghub-hook.exe` compiles the same hook code to a native program. The installer puts both into one directory, `bin\current\cli`. `aghub hook <event>` runs the same code on the .NET runtime.
 
@@ -309,7 +309,7 @@ The site always reads in a scope: one project, one organisation or all. What a s
 
 ## 9. Operations
 
-- **Install and upgrade** are `aghub install`. A new version is built beside the running one and migrates a copy of the database first. It then starts on a private pipe, is checked there, and only after that serves the agents. Until that commit, a failure puts back both the old version and its database.
+- **Install and upgrade** are `aghub install`. A new version is copied from a downloaded package, or built from a checkout, beside the running one and migrates a copy of the database first. It then starts on a private pipe, is checked there, and only after that serves the agents. Until that commit, a failure puts back both the old version and its database.
 - **Backup.** The core copies its database with SQLite's backup API once a day, verifies each copy and keeps 14.
 - **Logs.** `ILogger` with warnings and errors in the Windows Application event log.
 - **Configuration.** The environment values of the service. No path, name or project of the owner is in the code (D55).

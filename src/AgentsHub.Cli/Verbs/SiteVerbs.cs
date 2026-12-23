@@ -1,7 +1,6 @@
 using System.CommandLine;
 using System.Globalization;
 using AgentsHub.Contracts;
-using AgentsHub.Formats;
 using Grpc.Core;
 
 namespace AgentsHub.Cli.Verbs;
@@ -32,10 +31,7 @@ public static class SiteVerbs
             }
 
             var url = $"http://localhost:{reply.SitePort.ToString(CultureInfo.InvariantCulture)}/enroll#{reply.Token}";
-            var expires = DateTimeOffset.FromUnixTimeMilliseconds(reply.ExpiresUnixMs).ToLocalTime()
-                .ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture);
-            return await run.PrintAsync(reply,
-                () => $"enroll{{url,expires}}: {Toon.Scalar(url)},{Toon.Scalar(expires)}\n");
+            return await run.PrintAsync(reply, () => OneTimeLink(url, reply.ExpiresUnixMs));
         });
         site.Subcommands.Add(enroll);
         site.Subcommands.Add(SigninLink(bind));
@@ -55,11 +51,7 @@ public static class SiteVerbs
             Description = "Minutes from now until the link and the session it opens end, 1-480",
             DefaultValueFactory = _ => 120
         };
-        minutes.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > 480))
-                r.AddError($"--minutes must be 1 to 480, not {n.ToString(CultureInfo.InvariantCulture)}");
-        });
+        minutes.UpTo(480);
         command.Options.Add(minutes);
         bind(command, false, async run =>
         {
@@ -81,11 +73,20 @@ public static class SiteVerbs
 
             var url =
                 $"http://localhost:{reply.SitePort.ToString(CultureInfo.InvariantCulture)}/signin-link?token={reply.Token}";
-            var expires = DateTimeOffset.FromUnixTimeMilliseconds(reply.ExpiresUnixMs).ToLocalTime()
-                .ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture);
-            return await run.PrintAsync(reply, () =>
-                $"signinLink{{url,access,minutes,expires}}: {Toon.Scalar(url)},read-only,{reply.Minutes.ToString(CultureInfo.InvariantCulture)},{Toon.Scalar(expires)}\n");
+            return await run.PrintAsync(reply, () => OneTimeLink(url, reply.ExpiresUnixMs,
+                " The session it opens is read-only and ends at the same time."));
         });
         return command;
+    }
+
+    /// <summary>
+    ///     The link alone on its line, not a TOON row: a person clicks or copies it in a terminal, which takes every
+    ///     character that touches it.
+    /// </summary>
+    private static string OneTimeLink(string url, long expiresUnixMs, string more = "")
+    {
+        var until = DateTimeOffset.FromUnixTimeMilliseconds(expiresUnixMs).ToLocalTime()
+            .ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture);
+        return $"{url}\nWorks once, until {until}.{more}\n";
     }
 }

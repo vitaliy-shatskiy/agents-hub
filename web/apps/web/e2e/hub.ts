@@ -6,11 +6,11 @@ import { join, resolve } from "node:path";
 import { promisify } from "node:util";
 
 export const repo = resolve(import.meta.dirname, "../../../..");
-export const coreExe = resolve(repo, "src/AgentsHub.Core/bin/Debug/net10.0/AgentsHub.Core.exe");
-export const seedExe = resolve(repo, "tests/SiteTokenSeed/bin/Debug/net10.0/SiteTokenSeed.exe");
-export const memorySeedExe = resolve(repo, "tests/MemorySeed/bin/Debug/net10.0/MemorySeed.exe");
-export const graphSeedExe = resolve(repo, "tests/GraphSeed/bin/Debug/net10.0/GraphSeed.exe");
-export const atlasSeedExe = resolve(repo, "tests/AtlasSeed/bin/Debug/net10.0/AtlasSeed.exe");
+export const coreExe = resolve(repo, "src/AgentsHub.Core/bin/Debug/net11.0/AgentsHub.Core.exe");
+export const seedExe = resolve(repo, "tests/SiteTokenSeed/bin/Debug/net11.0/SiteTokenSeed.exe");
+export const memorySeedExe = resolve(repo, "tests/MemorySeed/bin/Debug/net11.0/MemorySeed.exe");
+export const graphSeedExe = resolve(repo, "tests/GraphSeed/bin/Debug/net11.0/GraphSeed.exe");
+export const atlasSeedExe = resolve(repo, "tests/AtlasSeed/bin/Debug/net11.0/AtlasSeed.exe");
 /** AGHUB_E2E_WEBROOT points the smoke at another build. */
 export const webRoot = process.env.AGHUB_E2E_WEBROOT ?? resolve(repo, "web/apps/web/dist");
 

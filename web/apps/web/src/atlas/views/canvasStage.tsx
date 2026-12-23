@@ -17,6 +17,7 @@ import type { GraphLayout, Id, Line, SelectedLayout } from "@agentshub/core/layo
 import { showMoment } from "../../ui/AsOfControl";
 import { EmptyState } from "../../ui/EmptyState";
 import { Diagram, type EntityFace, type NodeFace } from "../../ui/diagram/Diagram";
+import { fitScale } from "../../ui/diagram/fitScale";
 import { Legend, type LegendItem } from "../../ui/diagram/Legend";
 import { Minimap } from "../../ui/diagram/Minimap";
 import { ZoomControls, type ZoomLevelItem } from "../../ui/diagram/ZoomControls";
@@ -239,15 +240,6 @@ export function nearest(at: number, view: number, from: number, size: number): n
   if (from < at || size > view) return Math.max(0, from);
   if (from + size > at + view) return Math.max(0, from + size - view);
   return at;
-}
-
-/** At this scale the 11 px text token still draws at about 9 px, the least that reads. */
-export const fitScaleMin = 0.8;
-/** 1 when the world fits or the canvas is not laid out yet; null below `fitScaleMin`. */
-export function fitScale(world: { width: number; height: number }, view: { width: number; height: number }): number | null {
-  if (view.width <= 0 || view.height <= 0 || world.width <= 0 || world.height <= 0) return 1;
-  const s = Math.min(1, view.width / world.width, view.height / world.height);
-  return s >= fitScaleMin ? s : null;
 }
 
 export const legendTop = 8;

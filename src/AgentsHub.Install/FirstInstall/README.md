@@ -4,7 +4,7 @@
 
 ## Order (`FirstInstallSteps.Order`, one row per step)
 
-account, account rights, data directory, backup directory (outside only), queue, hook journal, publish (`Publish/HubPublisher`), event source, service (create, delayed start read back, failure actions 5 s, 5 s, 60 s reset 86400 s, then Environment: the image path is registered before it), start, pipe served (30 s on `InstallMachine.Time`), pipe owner = the account, `bin\current` (`CurrentLink`) and the CLI path check, grants (`Grants/GrantPlanner` planned again for the real SID, then applied), site probe. Then the journal is deleted and retention runs (`Retention/BinRetention.AfterFirstInstall`, best effort, never a failure).
+account, account rights, data directory, backup directory (outside only), queue, hook journal, publish (`Publish/HubPublisher`), event source, service (create, delayed start read back, failure actions 5 s, 5 s, 60 s reset 86400 s, then Environment: the image path is registered before it), start, pipe served (30 s on `InstallMachine.Time`), pipe owner = the account, `bin\current` (`CurrentLink`) and the CLI path check, grants (`Grants/GrantPlanner` planned again for the real SID, then applied), site probe. Then the journal is deleted and retention runs (`Retention/BinRetention.AfterFirstInstall`, best effort, never a failure), and `bin\current\cli` goes at the end of the machine Path ([PathEntry](../PathEntry/README.md)): never undone, never a failure, left out with `--no-path`.
 
 ## Journal invariants
 

@@ -66,7 +66,7 @@ public sealed partial class EfModelParser
             var close = ProjectText.Closing(b, open);
             if (close < 0)
                 continue;
-            var end = b.IndexOf(';', close);
+            var end = b.IndexOf(';', close, StringComparison.Ordinal);
             if (end < 0 || end > to)
                 end = to;
             o.Add(new Call(m.Index, m.Groups[1].Success ? m.Groups[1].Value.Trim() : null, src[(open + 1)..close],
@@ -82,8 +82,8 @@ public sealed partial class EfModelParser
         // a record's positional parameters are its public init properties
         var o = type.Kind == "record" ? type.Params.Select(p => new Prop(p.Name, p.Full, type.Line, "")).ToList() : [];
         var b = ProjectText.Blank(src);
-        var semi = b.IndexOf(';', type.Index);
-        var open = b.IndexOf('{', type.Index);
+        var semi = b.IndexOf(';', type.Index, StringComparison.Ordinal);
+        var open = b.IndexOf('{', type.Index, StringComparison.Ordinal);
         if (open < 0 || (semi >= 0 && semi < open))
             return o;
         var close = ProjectText.Closing(b, open);
@@ -196,7 +196,7 @@ public sealed partial class EfModelParser
                 var close = ProjectText.Closing(b, m.Index + m.Length - 1);
                 if (close < 0)
                     continue;
-                var end = b.IndexOf(';', close);
+                var end = b.IndexOf(';', close, StringComparison.Ordinal);
                 spans.Add((m.Index, end < 0 ? b.Length : end));
             }
 
@@ -314,7 +314,7 @@ public sealed partial class EfModelParser
                     notDerived.Add(string.Join(" ", "property", pr.Name,
                         "carries [ForeignKey]: that relationship is not read"));
                 bool? nullable;
-                if (pr.Full.EndsWith('?'))
+                if (pr.Full.EndsWith('?', StringComparison.Ordinal))
                     nullable = true;
                 else if (said.Contains(".IsRequired()", StringComparison.Ordinal) || HasAttr(pr.Attrs, "Required") ||
                          isValue || nullableSetting == true)

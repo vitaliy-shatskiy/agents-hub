@@ -140,10 +140,10 @@ public static class SqlText
         var next = i + 1 < sql.Length ? sql[i + 1] : '\0';
         return c switch
         {
-            '\'' => (SqlSegmentKind.Literal, sql.IndexOf('\'', i + 1)),
-            '"' or '`' => (SqlSegmentKind.Name, sql.IndexOf(c, i + 1)),
-            '[' => (SqlSegmentKind.Name, sql.IndexOf(']', i + 1)),
-            '-' when next == '-' => (SqlSegmentKind.Comment, sql.IndexOf('\n', i + 2)),
+            '\'' => (SqlSegmentKind.Literal, sql.IndexOf('\'', i + 1, StringComparison.Ordinal)),
+            '"' or '`' => (SqlSegmentKind.Name, sql.IndexOf(c, i + 1, StringComparison.Ordinal)),
+            '[' => (SqlSegmentKind.Name, sql.IndexOf(']', i + 1, StringComparison.Ordinal)),
+            '-' when next == '-' => (SqlSegmentKind.Comment, sql.IndexOf('\n', i + 2, StringComparison.Ordinal)),
             '/' when next == '*' => (SqlSegmentKind.Comment, BlockEnd(sql, i)),
             _ => null,
         };

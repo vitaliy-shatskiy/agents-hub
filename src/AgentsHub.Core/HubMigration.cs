@@ -13,7 +13,7 @@ internal sealed class HubMigration(HubDbOptions db, HubFeatures features) : IHos
 {
     public Task StartingAsync(CancellationToken cancellationToken)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(db.Path)!);
+        CreateDataDirectory(db);
         return MigrateAsync(db, features, cancellationToken);
     }
 
@@ -40,6 +40,16 @@ internal sealed class HubMigration(HubDbOptions db, HubFeatures features) : IHos
     public Task StoppedAsync(CancellationToken cancellationToken)
     {
         return Task.CompletedTask;
+    }
+
+    /// <summary>
+    ///     The directory of the database file. The migration needs it, and so does the writer, which may open the file first.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The path names no file.</exception>
+    internal static void CreateDataDirectory(HubDbOptions db)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(db.Path) ??
+                                  throw new InvalidOperationException($"Hub:DataPath names no file: '{db.Path}'"));
     }
 
     /// <summary>

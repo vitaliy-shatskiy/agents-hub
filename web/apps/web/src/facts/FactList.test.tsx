@@ -103,7 +103,7 @@ function stubWidth(w: number) {
     class {
       constructor(private cb: ResizeObserverCallback) {}
       observe() {
-        setTimeout(() => this.cb([{ contentRect: { width: w } } as ResizeObserverEntry], this as unknown as ResizeObserver), 0);
+        setTimeout(() => this.cb([{ contentRect: { width: w } } as ResizeObserverEntry], this), 0);
       }
       disconnect() {}
       unobserve() {}
@@ -137,12 +137,12 @@ afterEach(() => {
 describe("FactList footer", () => {
   it("footer = rows = total: 100 rows of 412, then the end", async () => {
     const first = renderScreen("/facts?project=DEMO", {}, () => listAnswer(many(100), 412, true));
-    await screen.findByText("100 of 412 facts · DemoSandbox · more rows load on scroll", {}, { timeout: 3000 });
+    await screen.findByText("100 of 412 facts · DemoSandbox · more rows load on scroll");
     expect(rowIds()).toHaveLength(100);
     first.unmount();
     // 101 rows: past one page of 100 is the point, and jsdom draws hundreds slowly.
     renderScreen("/facts?project=DEMO", {}, () => listAnswer(many(101), 101));
-    await screen.findByText("101 of 101 facts · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("101 of 101 facts · DemoSandbox");
     expect(rowIds()).toHaveLength(101);
   });
 
@@ -162,7 +162,7 @@ describe("FactList footer", () => {
     // 105 rows rather than hundreds, to keep the test fast.
     const all = many(105);
     renderScreen("/facts?project=DEMO", { FactListPaginationQuery: (v) => (v.after === "end" ? listAnswer(all.slice(100), 105) : listAnswer([], 105)) }, () => listAnswer(all.slice(0, 100), 105, true));
-    await screen.findByText("105 of 105 facts · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("105 of 105 facts · DemoSandbox");
     const pages = hub.named("FactListPaginationQuery");
     expect(pages).toHaveLength(1);
     expect(pages[0]!.variables).toMatchObject({ after: "end", first: 100 });
@@ -413,7 +413,7 @@ describe("FactList Org = Work", () => {
     await screen.findByText("3 of 3 facts · DemoSandbox");
     for (const op of ["FactListQuery", "FactTreeQuery"]) expect(hub.named(op)[0]!.variables.filter).toMatchObject({ personal: false });
     act(() => changeBus.emit(factEvent(1)));
-    await screen.findByText("2 of 2 facts · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("2 of 2 facts · DemoSandbox");
     expect(hub.named("LiveFactsQuery").at(-1)!.variables.filter).toMatchObject({ personal: false });
     expect(container.querySelector('[data-node="p:DEMO"] .ah-badge')?.textContent).toBe("2");
     expect(location$.get()).not.toContain("personal=0");
@@ -429,7 +429,7 @@ describe("FactList Org = Work", () => {
     );
     await screen.findByText("3 of 3 facts · DemoSandbox");
     act(() => changeBus.emit(factEvent(1)));
-    await screen.findByText("2 of 2 facts · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("2 of 2 facts · DemoSandbox");
     await waitFor(() => expect(rowEl("F3")!.className).toContain("ah-row--out"));
     expect(rowIds()).toEqual(["F1", "F2", "F3"]);
     expect(screen.queryByText("Personal, shown here")).toBeNull();
@@ -440,7 +440,7 @@ describe("FactList Org = Work", () => {
     await screen.findByText("3 of 3 facts · DemoSandbox");
     await userEvent.hover(screen.getByRole("grid"));
     act(() => changeBus.emit(factEvent(1)));
-    expect((await screen.findByRole("button", { name: "1 new fact: show it" }, { timeout: 3000 })).textContent).toBe("1 new");
+    expect((await screen.findByRole("button", { name: "1 new fact: show it" })).textContent).toBe("1 new");
   });
 
   it("without it the personal chip is there and the request asks for personal facts", async () => {
@@ -608,7 +608,7 @@ describe("FactList organisation rows under the stale filter", () => {
     await waitFor(() => expect(chip(row)!.className).toContain("ah-chip--fresh-fresh"));
     await waitFor(() => expect(within(props()).queryByText("never")).toBeNull());
     act(() => changeBus.emit(factEvent(1)));
-    await waitFor(() => expect(rowEl("F1")!.className).toContain("ah-row--out"), { timeout: 3000 });
+    await waitFor(() => expect(rowEl("F1")!.className).toContain("ah-row--out"));
     expect(chip(rowEl("F1")!)!.className).toContain("ah-chip--fresh-fresh");
     expect(within(props()).queryByText("never")).toBeNull();
   });
@@ -650,7 +650,7 @@ describe("FactList live", () => {
     await screen.findByText("3 of 3 facts · DemoSandbox");
     expect(rowIds()).toEqual(["F1", "F2", "F3"]);
     act(() => changeBus.emit(factEvent(1)));
-    await waitFor(() => expect(rowIds()).toEqual(["F1", "F9", "F3"]), { timeout: 3000 });
+    await waitFor(() => expect(rowIds()).toEqual(["F1", "F9", "F3"]));
     expect(rowEl("F9")!.textContent).toContain("Fact 9 text");
     expect(rowEl("F9")!.className).not.toContain("ah-row--out");
     await screen.findByText("3 of 3 facts · DemoSandbox");
@@ -671,14 +671,14 @@ describe("FactList live", () => {
       },
       (v) => (cardOn(v) ? listAnswer([edge(1), edge(2)], 2) : listAnswer([edge(1), edge(2), edge(3)], 3)),
     );
-    await screen.findByText("2 of 2 facts · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("2 of 2 facts · DemoSandbox");
     expect(hub.named("FactListQuery").at(-1)!.variables.filter).toMatchObject({ card: "C1" });
     // The list tab stays mounted behind the card tab: the card's grid is the last one.
     const cardGrid = () => screen.getAllByRole("grid").at(-1)!;
     const cardRows = () => [...cardGrid().querySelectorAll<HTMLElement>("tbody tr[data-row]")].map((r) => r.dataset.row);
     expect(cardRows()).toEqual(["F1", "F2"]);
     act(() => changeBus.emit(factEvent(1)));
-    await screen.findByText("1 of 1 fact · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("1 of 1 fact · DemoSandbox");
     await settle();
     expect(cardRows()).toEqual(["F1", "F2"]);
     expect(cardGrid().querySelector<HTMLElement>('[data-row="F2"]')!.className).toContain("ah-row--out");
@@ -696,7 +696,7 @@ describe("FactList live", () => {
     await screen.findByText("3 of 3 facts · DemoSandbox");
     expect(within(rowEl("F2")!).queryByText("conflict")).toBeNull();
     act(() => changeBus.emit(factEvent(1)));
-    await within(rowEl("F2")!).findByText("conflict", {}, { timeout: 3000 });
+    await within(rowEl("F2")!).findByText("conflict");
   });
 
   it("a change never moves a loaded row: a group the change reports does not take it to another head", async () => {
@@ -734,7 +734,7 @@ describe("FactList live", () => {
     const before = layout();
     expect(before).toEqual(["# Orbit API", "F1", "F2", "# Organisation: Orbit", "F3", "# Personal, shown here", "F4"]);
     act(() => changeBus.emit(factEvent(1)));
-    await waitFor(() => expect(rowEl("F1")!.textContent).toContain("Fact 1 text, edited"), { timeout: 3000 });
+    await waitFor(() => expect(rowEl("F1")!.textContent).toContain("Fact 1 text, edited"));
     expect(layout()).toEqual(before);
   });
 
@@ -742,7 +742,7 @@ describe("FactList live", () => {
     renderScreen("/facts?project=DEMO", { LiveFactsQuery: () => liveAnswer([liveFact(3, { matches: false, fact: { freshness: "RETIRED", retireReason: "gone" } })], 2) });
     await screen.findByText("3 of 3 facts · DemoSandbox");
     act(() => changeBus.emit(factEvent(1)));
-    await screen.findByText("2 of 2 facts · DemoSandbox", {}, { timeout: 3000 });
+    await screen.findByText("2 of 2 facts · DemoSandbox");
     expect(rowIds()).toEqual(["F1", "F2", "F3"]);
     expect(rowEl("F3")!.className).toContain("ah-row--out");
     expect(rowEl("F3")!.textContent).toContain("retired");
@@ -759,7 +759,7 @@ describe("FactList live", () => {
     await userEvent.hover(screen.getByRole("grid"));
     changed = true;
     act(() => changeBus.emit(factEvent(1)));
-    const pill = await screen.findByRole("button", { name: "1 new fact: show it" }, { timeout: 3000 });
+    const pill = await screen.findByRole("button", { name: "1 new fact: show it" });
     expect(pill.textContent).toBe("1 new");
     expect(rowIds()).toEqual(["F1", "F2", "F3"]);
     await userEvent.click(pill);
@@ -771,7 +771,7 @@ describe("FactList live", () => {
     renderScreen("/facts?project=DEMO", { LiveFactsQuery: () => liveAnswer([], 3, true), FactListPaginationQuery: () => listAnswer([edge(7), edge(3)], 2) });
     await screen.findByText("3 of 3 facts · DemoSandbox");
     act(() => changeBus.emit(factEvent(1)));
-    await waitFor(() => expect(rowIds()).toEqual(["F7", "F3"]), { timeout: 3000 });
+    await waitFor(() => expect(rowIds()).toEqual(["F7", "F3"]));
     expect(hub.named("FactListPaginationQuery")).toHaveLength(1);
   });
 });

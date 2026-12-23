@@ -64,7 +64,7 @@ public sealed class WindowsDeployMachineScTests
     {
         if (!OperatingSystem.IsWindows())
             return;
-        var machine = new WindowsDeployMachine();
+        var machine = new WindowsDeployMachine(scLimit: TestTimeouts.Hang);
         var service = await machine.ServiceAsync("EventLog", TestContext.Current.CancellationToken);
         Assert.Equal("RUNNING", service?.State);
         Assert.Contains("SERVICE_NAME: EventLog",

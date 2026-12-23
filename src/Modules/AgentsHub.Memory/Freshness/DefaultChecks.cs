@@ -104,7 +104,7 @@ public sealed partial class DefaultChecks
             [
                 .. _commits.Parse(new ParseInput("fact.md", Url().Replace(all, m => new string(' ', m.Length)), 0,
                         RepoPath: repo ?? NoRepo))
-                    .Nodes.Select(n => n.Ref.Key[(n.Ref.Key.LastIndexOf('@') + 1)..]).Distinct(StringComparer.Ordinal)
+                    .Nodes.Select(n => n.Ref.Key[(n.Ref.Key.LastIndexOf('@', StringComparison.Ordinal) + 1)..]).Distinct(StringComparer.Ordinal)
             ];
         }
         catch (RegexMatchTimeoutException)

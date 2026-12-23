@@ -47,7 +47,7 @@ public static class MemoryRootGrants
             }
 
             var name = link.Link[path.Length..].TrimStart('\\');
-            var why = $"link {name} in memory root {root.Index}: the import follows it (D100)";
+            var why = $"link {name} in memory root {root.Index}: the import follows it";
             if (link.Target is null)
             {
                 yield return Note(request, link.Link, why, "its target cannot be resolved (the import counts the root as not fully read)", false);

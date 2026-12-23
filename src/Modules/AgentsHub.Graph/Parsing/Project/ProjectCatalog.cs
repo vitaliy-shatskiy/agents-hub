@@ -353,7 +353,7 @@ public sealed partial class ProjectCatalog
                 {
                     foreach (var e in EfModelParser.SnapshotTables(t, f))
                     {
-                        var entity = e.Entity[(e.Entity.LastIndexOf('.') + 1)..];
+                        var entity = e.Entity[(e.Entity.LastIndexOf('.', StringComparison.Ordinal) + 1)..];
                         if (e.Table is null)
                         {
                             b.Unmapped.TryAdd(entity,

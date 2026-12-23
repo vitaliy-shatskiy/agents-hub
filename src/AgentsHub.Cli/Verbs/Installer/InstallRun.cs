@@ -23,7 +23,7 @@ public static class InstallRun
         var machine = context.Machine;
         if (!options.Apply)
         {
-            var commands = InstallContext.Commands;
+            var commands = context.OwnCommands();
             return FirstInstallJournal.Read(machine.Files, machine.AccessControl, context.FirstInstallJournal) is NoJournal
                 ? await PlanAsync(context, options, ct).ConfigureAwait(false)
                 : VerbRun.Block(VerbRun.Blocked,
@@ -49,11 +49,10 @@ public static class InstallRun
     private static async Task<VerbRun> PlanAsync(InstallContext context, InstallOptions options, CancellationToken ct)
     {
         var machine = context.Machine;
-        var commands = InstallContext.Commands;
-        if ((options.Repo ?? CheckoutReader.Above(AppContext.BaseDirectory) ?? CheckoutReader.Above(context.Host.CurrentDirectory)) is not { } repo)
-            return VerbRun.Block(VerbRun.Blocked, "no Agents Hub checkout above this aghub or the current directory: run it at the checkout or pass --repo <checkout>");
-        var checkout = await CheckoutReader.ReadAsync(machine, repo, context.Env("PATH"), context.Env("PATHEXT"), ct).ConfigureAwait(false);
-        var inputs = new PlanInputs(options with { Repo = repo }, context.Defaults, checkout, machine.Processes.Current().UserSid, commands);
+        var read = await SourceReader.ReadAsync(context, options, ct).ConfigureAwait(false);
+        if (read.Source is not { } source)
+            return VerbRun.Block(VerbRun.Blocked, $"{read.Blocked}");
+        var inputs = new PlanInputs(options, context.Defaults, source, machine.Processes.Current().UserSid, context.OwnCommands());
         var reads = new SwapJournalReads();
         var seams = new PlanSeams(new GrantPlannerAdapter(machine, context.Places, context.GitContainerSid, InstallContext.AccountGroups),
             new RetentionPreview(new BinRetention(machine)), reads);
@@ -70,10 +69,10 @@ public static class InstallRun
     private static async Task<VerbRun> FirstAsync(InstallContext context, InstallPlan plan, CancellationToken ct)
     {
         var machine = context.Machine;
-        var tools = PublishTools.Find(context.Env("PATH"), context.Env("PATHEXT"));
-        if (tools.Tools is not { } found)
+        var tools = Tools(context, plan);
+        if (tools.Tools is null && plan.Options.Package is null)
             return new VerbRun(VerbRun.Remains, [$"FAILED step 'publish': {tools.Missing}"]);
-        var request = new FirstInstallRequest(plan, context.FirstInstallJournal, found, context.VsInstallerDir, context.Env("PATH"), context.Places,
+        var request = new FirstInstallRequest(plan, context.FirstInstallJournal, tools.Tools, context.VsInstallerDir, context.Env("PATH"), context.Places,
             context.GitContainerSid, InstallContext.AccountGroups, new HttpSiteProbe(machine.Time), new CliPathCheck(machine), InstallContext.Commands);
         var outcome = await new FirstInstaller(machine).RunAsync(request, ct).ConfigureAwait(false);
         return new VerbRun(outcome.Exit, outcome.Lines);
@@ -88,9 +87,8 @@ public static class InstallRun
             return VerbRun.Block(VerbRun.Blocked, held.Reason);
         try
         {
-            var steps = new VerbUpgradeSteps(context, plan, PublishTools.Find(context.Env("PATH"), context.Env("PATHEXT")),
-                new HttpSiteProbe(machine.Time), new CliPathCheck(machine));
-            var upgrade = new UpgradeSeams(steps, new SqliteUpgradeDatabase(machine.Files), reads, InstallContext.Commands);
+            var steps = new VerbUpgradeSteps(context, plan, Tools(context, plan), new HttpSiteProbe(machine.Time), new CliPathCheck(machine));
+            var upgrade = new UpgradeSeams(steps, new SqliteUpgradeDatabase(machine.Files), reads, context.OwnCommands());
             var result = await UpgradeApply.RunAsync(plan, machine, UpgradeFinishSeams.Of(upgrade, context.Places, machine, plan.Options), ct)
                 .ConfigureAwait(false);
             return result.Exit switch
@@ -106,6 +104,11 @@ public static class InstallRun
         }
     }
 
+    private static PublishToolsLookup Tools(InstallContext context, InstallPlan plan)
+    {
+        return plan.Options.Package is null ? PublishTools.Find(context.Env("PATH"), context.Env("PATHEXT")) : PublishToolsLookup.NotNeeded;
+    }
+
     private static FirstInstallScope Scope(InstallContext context, InstallOptions o)
     {
         var defaults = context.Defaults;
@@ -113,5 +116,4 @@ public static class InstallRun
         string?[] dirs = [o.DataDir ?? defaults.DataDir, o.BackupDir, o.QueueDir ?? defaults.QueueDir, o.HookJournalDir ?? defaults.HookJournalDir, eco];
         return new FirstInstallScope(o.Account, [.. dirs.OfType<string>().Where(d => d.Length > 0)]);
     }
-
 }

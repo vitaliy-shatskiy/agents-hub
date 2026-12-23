@@ -1,4 +1,4 @@
-// Draws the README pictures from a throwaway demo hub: node docs/media/capture.mjs [checkout with the built hub].
+// Takes the README screenshots from a throwaway demo hub: node docs/media/capture.mjs [checkout with the built hub].
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,16 +20,6 @@ async function toolWindow(page, name, open) {
 }
 
 const screens = [
-  {
-    name: "tasks",
-    size: { width: 1440, height: 574 },
-    async open(page, origin) {
-      await page.goto(`${origin}/tasks?project=DEMO`);
-      await toolWindow(page, "Activity", false);
-      await page.getByText("Refund fails for orders paid in two parts", { exact: true }).first().click();
-      await page.getByRole("region", { name: "Inspector", exact: true }).getByText("Provenance", { exact: true }).waitFor();
-    },
-  },
   {
     name: "graph",
     size: { width: 1440, height: 560 },

@@ -860,7 +860,7 @@ describe("a read that failed says so", () => {
     let reads = 0;
     hub = fakeHub({ TaskInspectorTaskQuery: () => (++reads === 1 ? first.promise : { data: { task: inspected } }) });
     render(<TaskInspector selection={{ kind: "task", code: "DEMO-142" }} />, { wrapper: hub.wrapper });
-    await vi.waitFor(() => expect(reads).toBe(1));
+    await vi.waitFor(() => expect(reads).toBe(1), { timeout: 30_000 });
     act(() => session.set("signedIn"));
     await actAsync(() => first.resolve(down()));
     await screen.findByText("Fix the build");
@@ -878,7 +878,7 @@ describe("a read that failed says so", () => {
       useGraphWalkQuery: () => graphAnswer(),
     });
     render(<TaskInspector selection={{ kind: "task", code: "DEMO-142" }} />, { wrapper: hub.wrapper });
-    await vi.waitFor(() => expect(reads).toBe(1));
+    await vi.waitFor(() => expect(reads).toBe(1), { timeout: 30_000 });
     act(() => session.set("signedIn"));
     await actAsync(() => first.resolve(down()));
     await screen.findByRole("region", { name: "Provenance" });
@@ -901,7 +901,7 @@ describe("a read that failed says so", () => {
     let reads = 0;
     hub = r.hubOf(() => (++reads === 1 ? first.promise : then()));
     const view = render(<TaskInspector selection={{ kind: "task", code: "DEMO-142" }} />, { wrapper: hub.wrapper });
-    await vi.waitFor(() => expect(reads).toBe(1));
+    await vi.waitFor(() => expect(reads).toBe(1), { timeout: 30_000 });
     return { first, view, reads: () => reads };
   };
 
@@ -910,7 +910,7 @@ describe("a read that failed says so", () => {
       const held = await heldRead(r, down);
       act(() => session.set("signedIn"));
       await actAsync(() => held.first.resolve(down()));
-      await vi.waitFor(() => expect(held.reads()).toBe(2));
+      await vi.waitFor(() => expect(held.reads()).toBe(2), { timeout: 30_000 });
       await wait(100);
       expect(held.reads()).toBe(2);
     });
@@ -933,7 +933,7 @@ describe("a read that failed says so", () => {
       act(() => session.set("expired"));
       act(() => session.set("signedIn"));
       await actAsync(() => held.first.resolve(down()));
-      await vi.waitFor(() => expect(held.reads()).toBe(2));
+      await vi.waitFor(() => expect(held.reads()).toBe(2), { timeout: 30_000 });
       await wait(100);
       expect(held.reads()).toBe(2);
     });

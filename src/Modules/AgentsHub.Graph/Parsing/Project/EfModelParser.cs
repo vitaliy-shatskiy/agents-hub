@@ -279,7 +279,7 @@ public sealed partial class EfModelParser(ProjectSetup setup) : IGraphParser
             foreach (Match p in SnapshotProperty().Matches(block))
             {
                 var (clr, chain) = (p.Groups["clr"].Value.Trim(), p.Groups["chain"].Value);
-                var nullable = clr.EndsWith('?') || (clr is "string" or "byte[]" &&
+                var nullable = clr.EndsWith('?', StringComparison.Ordinal) || (clr is "string" or "byte[]" &&
                                                      !chain.Contains(".IsRequired()", StringComparison.Ordinal));
                 var (type, max, def, col) = (ColumnType().Match(chain), MaxLength().Match(chain),
                     DefaultValue().Match(chain), ColumnName().Match(chain));
@@ -402,7 +402,7 @@ public sealed partial class EfModelParser(ProjectSetup setup) : IGraphParser
         var collected = Hits.Collect(SnapshotTables(text, path).Select(e => e.Table is { } t
             ? new Hit(file, Table(repo, t, facts.TableLabels.GetValueOrDefault(t, t)), EdgeKinds.Implements, e.Line)
             : new Hit(file,
-                Unmapped(repo, e.Entity[(e.Entity.LastIndexOf('.') + 1)..], "no ToTable in the model snapshot", facts),
+                Unmapped(repo, e.Entity[(e.Entity.LastIndexOf('.', StringComparison.Ordinal) + 1)..], "no ToTable in the model snapshot", facts),
                 EdgeKinds.Implements, e.Line)));
         var entities = ParseSnapshot(text, path).Where(e => e.Table is not null).ToList();
         var nodes = collected.Nodes.ToList();
@@ -448,7 +448,7 @@ public sealed partial class EfModelParser(ProjectSetup setup) : IGraphParser
                 var principal = entities.Find(x => x.Entity == fk.Principal);
                 var target = principal is not null
                     ? principal.Key.Count > 0 ? principal.Table : null
-                    : OneTable(fk.Principal[(fk.Principal.LastIndexOf('.') + 1)..]);
+                    : OneTable(fk.Principal[(fk.Principal.LastIndexOf('.', StringComparison.Ordinal) + 1)..]);
                 if (target is null)
                     continue;
                 foreach (var c in fk.Columns)
@@ -675,7 +675,7 @@ public sealed partial class EfModelParser(ProjectSetup setup) : IGraphParser
     internal sealed class ErEntity(string entity, int line)
     {
         public string Entity { get; } = entity;
-        public string Cls { get; } = entity[(entity.LastIndexOf('.') + 1)..];
+        public string Cls { get; } = entity[(entity.LastIndexOf('.', StringComparison.Ordinal) + 1)..];
         public string? Table { get; set; }
         public int Line { get; } = line;
         public int? TableLine { get; set; }

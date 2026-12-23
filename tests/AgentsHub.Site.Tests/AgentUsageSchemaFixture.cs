@@ -21,6 +21,8 @@ public sealed class AgentUsageSchemaFixture : IAsyncLifetime
             _exporter.Value ??
             throw new InvalidOperationException("a request without its exporter: run it through ExecuteAsync"));
         services.AddHubGraphql(false, "");
+        // the request's own 30 s would judge the machine, not the exporter
+        services.AddGraphQLServer().ModifyRequestOptions(o => o.ExecutionTimeout = TestTimeouts.Hang);
         _provider = services.BuildServiceProvider();
         _executor = await _provider.GetRequiredService<IRequestExecutorProvider>()
             .GetExecutorAsync(cancellationToken: TestContext.Current.CancellationToken);

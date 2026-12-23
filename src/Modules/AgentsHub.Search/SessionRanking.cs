@@ -68,7 +68,7 @@ public static partial class SessionRanking
             {
                 "ied" or "ies" => stem + "Y",
                 // "es" only after s, x, z, ch, sh (switches, boxes); "drives" is "drive" + s
-                "es" => stem.EndsWith('S') || stem.EndsWith('X') || stem.EndsWith('Z') ||
+                "es" => stem.EndsWith('S', StringComparison.Ordinal) || stem.EndsWith('X', StringComparison.Ordinal) || stem.EndsWith('Z', StringComparison.Ordinal) ||
                         stem.EndsWith("CH", StringComparison.Ordinal)
                         || stem.EndsWith("SH", StringComparison.Ordinal)
                     ? stem

@@ -277,7 +277,7 @@ public sealed partial class HubJobs : IHubJobs, IAsyncDisposable
         if (!_runners.ContainsKey(kind ?? ""))
             throw new RefusedException(
                 $"no runner of kind '{kind}' is compiled in; known: {string.Join(", ", _runners.Keys.Order(StringComparer.Ordinal))}");
-        if (string.IsNullOrWhiteSpace(cron) || !CronExpression.IsValidExpression(cron))
+        if (string.IsNullOrWhiteSpace(cron) || !CronExpression.TryParse(cron, out _))
             throw new RefusedException(
                 $"'{cron}' is not a Quartz cron expression (seconds minutes hours day-of-month month day-of-week [year])");
         if (Next(cron, _time.GetUtcNow()) is null)
@@ -287,7 +287,7 @@ public sealed partial class HubJobs : IHubJobs, IAsyncDisposable
     /// <summary>In the machine's time zone; null for a cron that never fires again.</summary>
     internal static DateTimeOffset? Next(string cron, DateTimeOffset after)
     {
-        return new CronExpression(cron) { TimeZone = TimeZoneInfo.Local }.GetNextValidTimeAfter(after);
+        return new CronExpression(cron, TimeZoneInfo.Local).GetNextValidTimeAfter(after);
     }
 
     private static JobView View(Job j)

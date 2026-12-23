@@ -391,7 +391,7 @@ public static partial class DeployScript
         else
         {
             var p = M(body, @"\bparam\s*\(", RegexOptions.IgnoreCase);
-            open = p.Success ? body.IndexOf('(', p.Index) : -1;
+            open = p.Success ? body.IndexOf('(', p.Index, StringComparison.Ordinal) : -1;
         }
 
         if (open < 0)
@@ -406,7 +406,7 @@ public static partial class DeployScript
         foreach (var seg in SplitTop(list))
         {
             var t = seg.Trim();
-            while (t.StartsWith('['))
+            while (t.StartsWith('[', StringComparison.Ordinal))
             {
                 var c = Closing(t, 0);
                 if (c < 0)

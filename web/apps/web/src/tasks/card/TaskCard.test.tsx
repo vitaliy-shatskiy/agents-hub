@@ -178,6 +178,7 @@ describe("task card: the outcome of a closed task", () => {
   const show = async () => {
     render(<TaskCard code="DEMO-142" asOf={null} />, { wrapper: hub.wrapper });
     await screen.findByRole("heading", { name: "Fix the build" });
+    await act(async () => Promise.resolve()); // the card listens for changes from its first effects on
   };
 
   it("is shown under its own label, without an editor, and goes away when the close is undone", async () => {

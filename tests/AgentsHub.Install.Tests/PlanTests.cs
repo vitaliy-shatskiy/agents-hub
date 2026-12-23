@@ -33,7 +33,7 @@ public sealed class PlanTests
         stopped.Fake.Services.Set(facts with { State = ServiceState.Stopped, ProcessId = null });
         var inputs = GoldenMachine.Inputs() with
         {
-            Checkout = new CheckoutFacts(GoldenMachine.Repo, "5e6f7a8b", 0, false, true),
+            Source = new CheckoutFacts(GoldenMachine.Repo, "5e6f7a8b", 0, false, true),
         };
 
         var blocked = InstallPlanner.Plan(inputs, stopped.Fake.Machine, stopped.Seams);
@@ -59,7 +59,7 @@ public sealed class PlanTests
         ["a swap-private registration with no swap journal"] = (g => WithEnvironment(g, [.. g.Environment, "Hub__Swap=abc"]),
             @"the service is registered for a swap-private start (Hub__Swap) with no swap journal: agents cannot reach it - remove that line from the Environment value of HKLM\SYSTEM\CurrentControlSet\Services\AgentsHub, run restart-service.ps1, then run this again"),
         ["an unknown account"] = (_ => GoldenMachine.Inputs(new InstallOptions { Account = "nobody" }), "the account nobody does not exist"),
-        ["pnpm missing"] = (_ => GoldenMachine.Inputs() with { Checkout = new CheckoutFacts(GoldenMachine.Repo, "5e6f7a8b", 0, true, false) },
+        ["pnpm missing"] = (_ => GoldenMachine.Inputs() with { Source = new CheckoutFacts(GoldenMachine.Repo, "5e6f7a8b", 0, true, false) },
             "pnpm is not on PATH: the site cannot be built (corepack enable, or install pnpm)"),
         ["the service disabled"] = (g => WithService(g, s => s with { StartMode = ServiceStartMode.Disabled }),
             "service AgentsHub is disabled: somebody turned it off; enable it first (sc.exe config AgentsHub start= delayed-auto)"),
@@ -144,6 +144,7 @@ public sealed class PlanTests
             "[plan] publish into C:\\ProgramData\\AgentsHub\\bin\\5e6f7a8b; event source AgentsHub.Core; service AgentsHub (delayed automatic start); start; link bin\\current",
         ];
         Assert.Equal(steps, planned.Lines.Take(4), StringComparer.Ordinal);
+        Assert.Contains(@"[plan] C:\ProgramData\AgentsHub\bin\current\cli at the end of the machine Path (-NoPath leaves Path as it is)", planned.Lines, StringComparer.Ordinal);
         Assert.Contains("[4 rights] " + GrantLines.HookJournal(@"C:\Users\owner\AppData\Local\AgentsHub\hook-journal", GrantPlanRequest.PlaceholderSid), planned.Lines, StringComparer.Ordinal);
         Assert.Equal(
             "[5 config] settings: Hub__DataPath=C:\\ProgramData\\AgentsHub\\data\\hub.db | Hub__QueueDir=C:\\Users\\owner\\AppData\\Local\\AgentsHub\\queue | HookPerf__Journal=C:\\Users\\owner\\AppData\\Local\\AgentsHub\\hook-journal\\hook-runs.jsonl | Hub__BackupDir=C:\\ProgramData\\AgentsHub\\backup | Hub__PipeName=agents-hub | Hub__OwnerSid=S-1-5-21-1000-2000-3000-1001 | Hub__SitePort=18960 | Site__PersistedOnly=true | Graph__Enabled=false | Memory__Enabled=false | Search__Enabled=false | Scheduling__Enabled=false",
@@ -151,6 +152,32 @@ public sealed class PlanTests
         Assert.Equal("dry run: nothing was changed. Apply: pwsh -File \"C:\\repo\\deploy\\install-service.ps1\" -Apply",
             planned.Lines[^1]);
         Assert.Empty(fake.Log.Writes);
+    }
+
+    [Fact]
+    public void Plan_FirstInstallDataDirectoryWithASemicolon_Exit2NamesTheReason()
+    {
+        var outcome = PlanFirstInstall(new InstallOptions { EcoFlagPath = "", GitPath = "", DataDir = @"D:\a;b" });
+
+        Assert.IsType<Blocked>(outcome);
+        Assert.Equal(2, outcome.Exit);
+        Assert.Equal(
+            @"blocked: the semicolon in D:\a;b\bin\current\cli would make two entries of it on the machine Path; choose another -DataDir or pass -NoPath; nothing was changed",
+            outcome.Lines[^1]);
+    }
+
+    [Fact]
+    public void Plan_FirstInstallDataDirectoryWithASemicolonAndNoPath_Planned()
+    {
+        var outcome = PlanFirstInstall(new InstallOptions { EcoFlagPath = "", GitPath = "", DataDir = @"D:\a;b", NoPath = true });
+
+        Assert.IsType<Planned>(outcome);
+    }
+
+    private static PlanOutcome PlanFirstInstall(InstallOptions options)
+    {
+        return InstallPlanner.Plan(GoldenMachine.Inputs(options), new FakeMachine().Machine,
+            new PlanSeams(new FakeGrantPlanner(), new FakeRetentionPreview(), new FakePlanReads()));
     }
 
     [Fact]
@@ -193,7 +220,7 @@ public sealed class PlanTests
         golden.Reads.Journal = SwapJournalState.Cut;
         var inputs = GoldenMachine.Inputs() with
         {
-            Checkout = new CheckoutFacts(GoldenMachine.Repo, "5e6f7a8b", 0, false, true),
+            Source = new CheckoutFacts(GoldenMachine.Repo, "5e6f7a8b", 0, false, true),
         };
 
         var repair = InstallPlanner.Plan(inputs, golden.Fake.Machine, golden.Seams);

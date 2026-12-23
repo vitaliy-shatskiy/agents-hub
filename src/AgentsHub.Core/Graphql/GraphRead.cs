@@ -200,7 +200,7 @@ internal sealed class GraphRead
         var projects =
             (await Ubt.ProjectsAsync(ct).ConfigureAwait(false)).ToDictionary(p => p.Key, StringComparer.Ordinal);
         // a task of an organisation the scope does not see keeps its key as the label and no state
-        var seen = tasks.Where(v => v.Ref.Key.LastIndexOf('-') is > 0 and var dash &&
+        var seen = tasks.Where(v => v.Ref.Key.LastIndexOf('-', StringComparison.Ordinal) is > 0 and var dash &&
                                     projects.TryGetValue(v.Ref.Key[..dash], out var project)
                                     && Orgs.Contains(project.OrgId)).ToList();
         if (seen.Count == 0)

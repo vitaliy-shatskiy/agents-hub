@@ -7,7 +7,7 @@ using HotChocolate.Types;
 namespace AgentsHub.Core.Graphql;
 
 /// <summary>
-///     A generation (D169, D182) with the counts of the scope's organisations only. Its id carries its type
+///     A generation with the counts of the scope's organisations only. Its id carries its type
 ///     ("AtlasGeneration:&lt;id&gt;",
 ///     base64), so Relay's store never merges it with another type's record. <c>counted</c> false: the run touched the
 ///     scope's
@@ -51,6 +51,6 @@ public sealed record SiteAtlasGeneration(
     internal static long IdOf(string typedId)
     {
         var text = Encoding.UTF8.GetString(Convert.FromBase64String(typedId));
-        return long.Parse(text.AsSpan(text.LastIndexOf(':') + 1), CultureInfo.InvariantCulture);
+        return long.Parse(text.AsSpan(text.LastIndexOf(':', StringComparison.Ordinal) + 1), CultureInfo.InvariantCulture);
     }
 }

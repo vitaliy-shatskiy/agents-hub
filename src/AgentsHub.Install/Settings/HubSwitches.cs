@@ -5,14 +5,15 @@ public static class HubSwitches
 {
     public const string Graph = "Graph";
     public const string Memory = "Memory";
+    public const string Search = "Search";
 
-    public static readonly IReadOnlyList<string> Names = [Graph, Memory, "Search", "Scheduling"];
+    public static readonly IReadOnlyList<string> Names = [Graph, Memory, Search, "Scheduling"];
 
     /// <summary>The hub refuses to start when a switch's prerequisite is off.</summary>
     private static readonly (string Switch, string Needs)[] Dependencies =
     [
         (Memory, Graph),
-        ("Search", Memory),
+        (Search, Memory),
         ("Scheduling", Memory),
     ];
 

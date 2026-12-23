@@ -107,6 +107,11 @@ internal sealed class WindowsFiles : IFiles
         Directory.Delete(path, true);
     }
 
+    public TreeRemoval RemoveTree(string path)
+    {
+        return new WindowsTreeRemoval(this, WindowsTreeRemoval.DeleteAtRestart).Remove(path);
+    }
+
     public void Move(string source, string destination)
     {
         if (File.GetAttributes(source).HasFlag(FileAttributes.Directory))

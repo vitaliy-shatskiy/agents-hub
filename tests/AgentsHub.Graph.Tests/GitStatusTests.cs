@@ -43,7 +43,7 @@ public abstract class GitStatusTests : IDisposable
     {
         if (GitPath is null)
             Assert.Skip("git is not installed here");
-        return new SourceHistory(new GitProcess(new GitOptions(GitPath, Scratch), GitTestContainer.Name,
+        return new SourceHistory(new GitProcess(new GitOptions(GitPath, Scratch), GitTestContainer.Name, TestTimeouts.Hang,
             grantScratch: grantScratch));
     }
 

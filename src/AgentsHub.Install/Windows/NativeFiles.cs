@@ -16,6 +16,7 @@ internal static class NativeFiles
     public const int FileDispositionInfoEx = 21;
     public const int DispositionDelete = 0x1, DispositionPosixSemantics = 0x2, DispositionIgnoreReadOnly = 0x10;
     public const uint FsctlSetReparsePoint = 0x000900A4, FsctlGetReparsePoint = 0x000900A8;
+    public const uint MoveDelayUntilReboot = 0x4;
     public const uint ProcessQueryLimitedInformation = 0x1000;
     public const int ErrorFileNotFound = 2, ErrorPathNotFound = 3, ErrorInvalidParameter = 87;
 
@@ -24,6 +25,12 @@ internal static class NativeFiles
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     public static extern SafeFileHandle CreateFile(string name, uint access, uint share, IntPtr security,
         uint disposition, uint flags, IntPtr template);
+
+    [DllImport("kernel32.dll", EntryPoint = "CreateDirectoryW", CharSet = CharSet.Unicode, SetLastError = true,
+        ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool CreateDirectory(string path, ref SecurityAttributes security);
 
     [DllImport("kernel32.dll", SetLastError = true, ExactSpelling = true)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -40,6 +47,12 @@ internal static class NativeFiles
         ExactSpelling = true)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     public static extern int GetFinalPathNameByHandle(SafeFileHandle file, [Out] char[] path, int length, uint flags);
+
+    [DllImport("kernel32.dll", EntryPoint = "MoveFileExW", CharSet = CharSet.Unicode, SetLastError = true,
+        ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    public static extern bool MoveFileEx(string existing, string? target, uint flags);
 
     [DllImport("kernel32.dll", EntryPoint = "GetDiskFreeSpaceExW", CharSet = CharSet.Unicode, SetLastError = true,
         ExactSpelling = true)]

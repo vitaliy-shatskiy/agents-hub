@@ -170,7 +170,7 @@ public static partial class BacklogMapper
         if (s.Length <= MaxTitle)
             return s;
         var head = s[..(MaxTitle - 1)];
-        var space = head.LastIndexOf(' ');
+        var space = head.LastIndexOf(' ', StringComparison.Ordinal);
         if (space > 0)
             return head[..space].TrimEnd() + "…";
         // one long word: cut at the limit, never through a surrogate pair

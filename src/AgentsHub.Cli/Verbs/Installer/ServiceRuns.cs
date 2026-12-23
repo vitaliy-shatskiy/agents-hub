@@ -21,7 +21,7 @@ public static class ServiceRuns
             return Task.FromResult(VerbRun.Block(VerbRun.Blocked, $"{refusal}: pass --data-dir"));
         var env = hub.Service.Environment;
         var journal = SettingLines.ValueOf(env, "HookPerf__Journal") is { Length: > 0 } file ? Path.GetDirectoryName(file) : null;
-        var options = new UninstallOptions(o.Account, o.DataDir ?? hub.DataDir,
+        var options = new UninstallOptions(o.Account, o.DataDir ?? hub.DataDir, context.Defaults.DataDir,
             o.QueueDir ?? SettingLines.ValueOf(env, "Hub__QueueDir") ?? context.Defaults.QueueDir,
             o.HookJournalDir ?? journal ?? context.Defaults.HookJournalDir, o.RemoveAccount, o.RemoveData, o.KeepFlipGrants, o.Apply);
         return HubUninstall.RunAsync(new GrantGuard(machine, context.Places), InstallContext.Commands, hub.Ask(machine), options, ct);

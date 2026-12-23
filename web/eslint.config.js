@@ -92,6 +92,17 @@ export default defineConfig(
     },
   },
   {
+    // A wait for what must happen never fails because the machine is busy: the library's own limit is 30 s (src/test-setup.ts).
+    files: ["**/*.test.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        { selector: "Property[key.name='timeout'][value.type='Literal'][value.value<30000]", message: "a wait below 30 s fails on a busy machine: leave the timeout out, or test a deadline on fake timers" },
+        { selector: "CallExpression[callee.object.name='vi'][callee.property.name=/^wait(For|Until)$/][arguments.length=1]", message: "vi.waitFor gives up after 1 s: pass { timeout: 30_000 }, or use waitFor of @testing-library/react" },
+      ],
+    },
+  },
+  {
     // Playwright reads a test's fixtures from its first parameter's destructuring, so a test without fixtures writes `{}`
     files: ["apps/web/e2e/**/*.ts"],
     rules: { "no-empty-pattern": ["error", { allowObjectPatternsAsParameters: true }] },

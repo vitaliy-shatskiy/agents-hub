@@ -149,7 +149,7 @@ internal static partial class CsText
         if (s.EndsWith("[]", StringComparison.Ordinal))
             s = s[..^2];
         s = s.Trim();
-        return s[(s.LastIndexOf('.') + 1)..];
+        return s[(s.LastIndexOf('.', StringComparison.Ordinal) + 1)..];
     }
 
     public static IReadOnlyList<CsParam> Params(string list)
@@ -206,8 +206,8 @@ internal static partial class CsText
     public static CsMembers Members(string text, CsType type, string? blanked = null)
     {
         var b = blanked ?? ProjectText.Blank(text);
-        var semi = b.IndexOf(';', type.Index);
-        var open = b.IndexOf('{', type.Index);
+        var semi = b.IndexOf(';', type.Index, StringComparison.Ordinal);
+        var open = b.IndexOf('{', type.Index, StringComparison.Ordinal);
         if (semi >= 0 && (open < 0 || semi < open))
             open = -1;
         if (open < 0)
@@ -338,7 +338,7 @@ internal static partial class CsText
                         : generic.Count > 0
                             ? generic[0]
                             : stat.Success && stat.Groups[1].Value.Contains('.', StringComparison.Ordinal)
-                                ? BareType(stat.Groups[1].Value[..stat.Groups[1].Value.LastIndexOf('.')])
+                                ? BareType(stat.Groups[1].Value[..stat.Groups[1].Value.LastIndexOf('.', StringComparison.Ordinal)])
                                 : null;
             if (impl is null)
                 continue;
@@ -646,7 +646,7 @@ internal sealed partial class CSharpIndex
                     continue;
                 }
 
-            if (recv is "File" or "Directory" && !body[Math.Max(0, m.Index - 40)..m.Index].TrimEnd().EndsWith('.'))
+            if (recv is "File" or "Directory" && !body[Math.Max(0, m.Index - 40)..m.Index].TrimEnd().EndsWith('.', StringComparison.Ordinal))
             {
                 o.Add(new CsCall(offset, -1, "fs", Label: $"{recv}.{name}"));
                 continue;

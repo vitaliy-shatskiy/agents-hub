@@ -238,8 +238,11 @@ export function GraphExplorer(p: GraphExplorerProps) {
     refocus(b.focus);
     return true;
   };
+  // Kept for the focus it was asked for; a picked level draws full size again.
+  const [fitFor, setFitFor] = useState<string | null>(null);
   const fit = () => {
     if (!ok || pathMode) return;
+    setFitFor(url.focus);
     const { zoom: _zoom, ...rest } = ok.input;
     const level = fitLevel(rest);
     if (level !== url.level) set({ level });
@@ -339,9 +342,14 @@ export function GraphExplorer(p: GraphExplorerProps) {
         onSelect={(id) => set({ selected: id })}
         onOpen={onOpen}
         level={url.level}
-        onLevel={(level) => !pathMode && set({ level })}
+        onLevel={(level) => {
+          if (pathMode) return;
+          setFitFor(null);
+          set({ level });
+        }}
         zoom={!pathMode}
         onFit={fit}
+        fitted={!pathMode && fitFor === url.focus}
         changed={p.changed}
         onRefresh={p.onRefresh}
         onViewport={p.onViewport}

@@ -16,8 +16,8 @@ public sealed class PasskeyMutations
     public const string RemoveAction = StepUpGrants.RemovePasskeyAction;
 
     /// <summary>
-    ///     Removes a passkey after a fresh step-up for it in this session (D118, else STEP_UP_REQUIRED); never the last
-    ///     of a host name (D119).
+    ///     Removes a passkey after a fresh step-up for it in this session (else STEP_UP_REQUIRED); never the last
+    ///     of a host name.
     /// </summary>
     public async Task<RemovedPasskey> RemovePasskeyAsync([ID("Passkey")] string id, string grant, ClaimsPrincipal user,
         [Service] IStepUpGrants grants,

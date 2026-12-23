@@ -1,6 +1,6 @@
 # Plan
 
-`InstallPlanner.Plan` plans one `aghub install` run without changing anything: the dry run prints it whole, the apply steps take the `InstallPlan` of a `Planned` outcome. The verb hands in `PlanInputs` (options, machine defaults, checkout facts, the installing user, `CommandNames`), the machine port and `PlanSeams`.
+`InstallPlanner.Plan` plans one `aghub install` run without changing anything: the dry run prints it whole, the apply steps take the `InstallPlan` of a `Planned` outcome. The verb hands in `PlanInputs` (options, machine defaults, the source of the build, the installing user, `CommandNames`), the machine port and `PlanSeams`.
 
 ## Order (each step may end the run; nothing after it is read)
 
@@ -19,6 +19,10 @@
 | `IGrantPlanner` | `GrantPlannerAdapter` over `Grants/GrantPlanner` (drops the per-root blocked lines the preflight adds itself) | an option refusal; per root readable and refused, link lines; repository lines; agent usage readable; the rights lines; step 4's lines; blocked lines |
 | `IRetentionPreview` | `RetentionPreview` over `Retention/BinRetention.DryRun` | the lines of its dry run, `current` read as the next version |
 | `IPlanReads` | the verb (Windows) | `SwapJournal.Read` of the bin directory |
+
+## Source
+
+`SourceFacts` is what the build comes from, found by the verb: `CheckoutFacts` (built; needs dotnet and pnpm) or `PackageFacts` (a checked package, copied). Each holds its own lines of the plan; `ResolvedOptions.Package` carries the package to the publish step.
 
 ## Invariants
 

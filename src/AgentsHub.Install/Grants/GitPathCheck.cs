@@ -34,7 +34,7 @@ public static class GitPathCheck
             return @"not a local drive path (\\?\, \\.\, \??\, a share): write C:\...";
         if (!Path.IsPathFullyQualified(gitPath))
             return "not a full path: the hub never looks git up on PATH";
-        if (gitPath.IndexOf(':', 2) >= 0)
+        if (gitPath.IndexOf(':', 2, StringComparison.Ordinal) >= 0)
             return "names a stream (a colon after the drive)";
         var full = Path.GetFullPath(gitPath);
         if (BinaryRefusal(guard, full) is { } refusal)

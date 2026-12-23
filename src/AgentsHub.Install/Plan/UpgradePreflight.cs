@@ -114,18 +114,12 @@ internal sealed class UpgradePreflight(PlanRun run, RegisteredService service)
             return;
         }
 
-        var dirty = run.Inputs.Checkout.DirtyCount;
+        var source = run.Inputs.Source;
         Text.Say(Step, $"installed: {liveVersion} ({product}), image {liveExe}");
-        Text.Say(Step, $"to install: {O.Version} from {O.Repo}" + (dirty > 0
-            ? string.Create(CultureInfo.InvariantCulture,
-                $" - NOTE: {dirty} uncommitted change(s) in the checkout are built under that name")
-            : ""));
-        if (!run.Inputs.Checkout.DotnetOnPath)
-            _blocked.Add("dotnet is not on PATH: the build cannot be published");
-        if (!run.Inputs.Checkout.PnpmOnPath)
-            _blocked.Add("pnpm is not on PATH: the site cannot be built (corepack enable, or install pnpm)");
+        Text.Say(Step, $"to install: {O.Version} from {source.Name}{source.Note(liveVersion)}");
+        _blocked.AddRange(source.Blocked());
         Text.Say(Step, string.Create(CultureInfo.InvariantCulture,
-            $"site: built from {O.Repo}\\web into <version>\\wwwroot (a failed web build ends the run, nothing stopped); served on 127.0.0.1:{HubLines.SitePort} after the open, probed there (GET /healthz)"));
+            $"site: {source.UpgradeSite}; served on 127.0.0.1:{HubLines.SitePort} after the open, probed there (GET /healthz)"));
     }
 
     private void ServiceLines(string? accountSid, InstallMode mode, string journal)

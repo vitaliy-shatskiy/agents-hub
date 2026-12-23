@@ -57,7 +57,7 @@ public sealed partial class ClaudeMdParser(HarnessSetup setup) : IGraphParser
 
     private static bool HasExtension(string name)
     {
-        var dot = name.LastIndexOf('.');
+        var dot = name.LastIndexOf('.', StringComparison.Ordinal);
         return dot > 0 && dot < name.Length - 1 && name[(dot + 1)..].All(char.IsAsciiLetterOrDigit);
     }
 }

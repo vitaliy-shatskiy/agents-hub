@@ -1,5 +1,6 @@
 using AgentsHub.Install.Grants;
 using AgentsHub.Install.Machine;
+using AgentsHub.Install.PathEntry;
 using AgentsHub.Install.Retention;
 using AgentsHub.Install.Upgrade;
 
@@ -123,6 +124,17 @@ public sealed class FirstInstaller(InstallMachine machine)
         }
     }
 
+    /// <summary>After the last step and never undone: without the entry the install stands, and the line says what to add by hand.</summary>
+    private string CliOnPath(FirstInstallRun run)
+    {
+        var cli = CurrentLink.CliIn(run.Options.BinRoot);
+        if (run.Options.Given.NoPath)
+            return $@"CLI: {cli}\aghub.exe; the machine Path stays as it was ({run.Request.Commands.Flag("NoPath")}): add {cli} to it by hand to run aghub by name";
+        return new MachinePath(machine.Registry).Add(cli) is { } problem
+            ? $"warning: the machine Path is not changed ({problem}): add {cli} to it by hand"
+            : $@"CLI: {cli}\aghub.exe, on the machine Path: open a new terminal to run aghub";
+    }
+
     private FirstInstallOutcome Installed(FirstInstallRun run)
     {
         var o = run.Options;
@@ -130,8 +142,7 @@ public sealed class FirstInstaller(InstallMachine machine)
             run.Lines.Add($"warning: the journal {run.Journal.Path} could not be deleted ({failure}); the install stands - the next run removes it");
         // best effort: a version in use stays for a later run
         run.Lines.AddRange(new BinRetention(machine).AfterFirstInstall(o.BinRoot, o.Version, run.Stage));
-        var cli = Path.Join(o.BinRoot, CurrentLink.Name, "cli");
-        run.Lines.Add($@"CLI: {cli}\aghub.exe - add {cli} to the machine PATH (this verb does not edit PATH)");
+        run.Lines.Add(CliOnPath(run));
         run.Lines.Add(
             $"installed: service {Plan.RegisteredService.Name} {o.Version}, pipe {Settings.HubLines.PipeName}, data {o.DataDir}, queue {o.QueueDir}, backups {o.BackupDir}; every feature switch off");
         run.Lines.Add($@"account: .\{o.Account}");

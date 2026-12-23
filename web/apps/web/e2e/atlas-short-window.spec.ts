@@ -133,7 +133,7 @@ test("a project with containers and no repository or system says why its Context
     await expect.poll(where).toBe("/atlas/project/DM/container");
     await expect(page.locator("[data-atlas-canvas] [data-node]").first()).toBeVisible();
   } finally {
-    await page.unroute("**/graphql**");
+    await page.unrouteAll({ behavior: "ignoreErrors" });
   }
 });
 
@@ -199,7 +199,7 @@ test("shots at 1920x830, dark (AGHUB_E2E_SHOTS_DIR)", async ({}, info) => {
     await open("/atlas/project/DM");
     await afterTwoFrames(page);
     await page.screenshot({ path: join(dir as string, "project-no-context-830-dark.png"), animations: "disabled" });
-    await page.unroute("**/graphql**");
+    await page.unrouteAll({ behavior: "ignoreErrors" });
   } finally {
     await open("/atlas");
     await theme("Light");

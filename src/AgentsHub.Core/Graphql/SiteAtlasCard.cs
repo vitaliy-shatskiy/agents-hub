@@ -4,9 +4,9 @@ using HotChocolate;
 namespace AgentsHub.Core.Graphql;
 
 /// <summary>
-///     A home card: the view's units (D180) over its cut set, <c>capped</c> = "2,000+"; <c>stale</c>:
+///     A home card: the view's units over its cut set, <c>capped</c> = "2,000+"; <c>stale</c>:
 ///     <c>source-changed</c>,
-///     <c>age</c> or null (D169).
+///     <c>age</c> or null.
 /// </summary>
 [GraphQLName("AtlasViewCard")]
 public sealed record SiteAtlasCard(

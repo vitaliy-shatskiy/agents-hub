@@ -105,7 +105,7 @@ public sealed partial class DecisionCitationsParser(ProjectSetup setup) : IGraph
     private static bool IsNotCiting(string path, string repo)
     {
         var p = HarnessText.Norm(path);
-        return NotCiting.Any(x => x.EndsWith('/')
+        return NotCiting.Any(x => x.EndsWith('/', StringComparison.Ordinal)
             ? p.StartsWith(HarnessText.Combine(repo, x.TrimEnd('/')) + "/", HarnessText.PathComparison)
             : string.Equals(p, HarnessText.Combine(repo, x), HarnessText.PathComparison));
     }

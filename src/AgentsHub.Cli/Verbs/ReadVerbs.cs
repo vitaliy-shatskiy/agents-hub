@@ -304,11 +304,7 @@ public static class ReadVerbs
     {
         var limit = new Option<int>("--limit")
         { Description = $"Rows to show, 1 to {max} (default {fallback})", DefaultValueFactory = _ => fallback };
-        limit.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > max))
-                r.AddError($"--limit must be 1 to {max}, not {n}");
-        });
+        limit.UpTo(max);
         return limit;
     }
 

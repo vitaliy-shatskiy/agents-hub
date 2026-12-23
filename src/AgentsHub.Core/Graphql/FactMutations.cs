@@ -36,7 +36,7 @@ public sealed class FactMutations
             .ConfigureAwait(false);
     }
 
-    /// <summary>The dialog form of an edit (D150): a new wording; refused when text, why and how are the current ones.</summary>
+    /// <summary>The dialog form of an edit: a new wording; refused when text, why and how are the current ones.</summary>
     public async Task<FactWrite> SupersedeFactAsync([ID("Fact")] string id, long revision, string text, string? why,
         string? howToApply,
         FactScopeInput scope, [Service] ISiteChangeContext site, FactRowLoader rows, IResolverContext context,
@@ -99,7 +99,7 @@ public sealed class FactMutations
             await AnswerAsync(rows, r.Id, null, context, ct).ConfigureAwait(false), outcome.Ran);
     }
 
-    /// <summary>Owner only, no fresh passkey: closes a back-flow conflict (D149).</summary>
+    /// <summary>Owner only, no fresh passkey: closes a back-flow conflict.</summary>
     public async Task<ConflictResolution> ResolveConflictAsync([ID("FactConflict")] long id, ConflictKeep keep,
         long revision, ClaimsPrincipal user,
         [Service] ISiteChangeContext site, FactRowLoader rows, IResolverContext context, CancellationToken ct)

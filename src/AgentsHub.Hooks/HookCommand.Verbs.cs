@@ -316,7 +316,7 @@ public static partial class HookCommand
     {
         if (text.Length <= room)
             return text;
-        var end = room < 1 ? -1 : text.LastIndexOf('\n', room - 1);
+        var end = room < 1 ? -1 : text.LastIndexOf('\n', room - 1, StringComparison.Ordinal);
         return end < 0 ? "" : text[..(end + 1)];
     }
 }

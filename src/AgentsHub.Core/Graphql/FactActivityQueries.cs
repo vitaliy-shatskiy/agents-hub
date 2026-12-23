@@ -14,7 +14,7 @@ public sealed class FactActivityQueries
 
     /// <summary>
     ///     Fact changes of the scope (new, a new wording, superseded, retired, stale, verified, edited), newest first. A fact
-    ///     outside the scope is never a row; refused on a hub with Memory off (D148).
+    ///     outside the scope is never a row; refused on a hub with Memory off.
     /// </summary>
     public async Task<FactActivityConnection> GetFactActivityAsync(FactScopeInput scope, IResolverContext context,
         CancellationToken ct, int? first = MaxFactActivity, string? after = null)

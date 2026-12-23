@@ -31,7 +31,10 @@ public sealed record GrantOptions(
     public string LogPath => Path.Combine(DataDir, InstallLog.FileName);
 
     /// <summary>The hub's own directories no optional section may lie in or above.</summary>
-    public IReadOnlyList<string> HubDirs => [.. new[] { DataDir, BackupDir, QueueDir, HookJournalDir }.OfType<string>()];
+    public IReadOnlyList<string> HubDirs()
+    {
+        return [.. new[] { DataDir, BackupDir, QueueDir, HookJournalDir }.OfType<string>()];
+    }
 
     public IReadOnlyList<string> AccountSids => AccessReading.HubAccountSids(AccountSid, AccountGroups);
 }

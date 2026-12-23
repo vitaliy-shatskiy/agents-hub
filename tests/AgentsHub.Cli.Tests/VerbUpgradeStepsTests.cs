@@ -1,9 +1,11 @@
 using AgentsHub.Cli.Verbs.Installer;
 using AgentsHub.Install.Grants;
 using AgentsHub.Install.Machine;
+using AgentsHub.Install.Package;
 using AgentsHub.Install.Plan;
 using AgentsHub.Install.Publish;
 using AgentsHub.Install.Tests.Fakes;
+using AgentsHub.Install.Tests.Fakes.Package;
 using AgentsHub.Install.Upgrade;
 
 namespace AgentsHub.Cli.Tests;
@@ -93,7 +95,26 @@ public sealed class VerbUpgradeStepsTests
         Assert.Empty(_fake.Processes.Requests);
     }
 
-    private VerbUpgradeSteps Steps(string gitPath)
+    /// <summary>From a newer package, and from the installed version itself (a settings run): registered as a build is.</summary>
+    [Theory]
+    [InlineData(FakePackage.Root, Dir)]
+    [InlineData(Dir, Dir + ".20261221120000")]
+    public async Task Publish_FromPackage_StageRegisteredAsFromCheckout(string root, string stage)
+    {
+        _fake.Files.DeleteTree(Dir);
+        FakePackage.Extract(_fake, root);
+
+        var step = await Steps("", FakePackage.Read(_fake, root)).PublishAsync(TestContext.Current.CancellationToken);
+
+        Assert.Null(step.Failure);
+        Assert.Equal([$"published {stage}"], step.Lines);
+        Assert.Equal((stage + @"\AgentsHub.Core.exe", stage), (step.Next!.BinPath, step.Next.Dir));
+        Assert.Equal(Next, step.Next.Environment);
+        Assert.NotNull(_fake.Files.Stat(stage + @"\package.json"));
+        Assert.Empty(_fake.Processes.Requests);
+    }
+
+    private VerbUpgradeSteps Steps(string gitPath, PackageSource? package = null)
     {
         var host = new CliHost(TextWriter.Null, TextWriter.Null, _ => null, DataDir,
             () => throw new InvalidOperationException("the git check never calls the hub itself"));
@@ -102,7 +123,7 @@ public sealed class VerbUpgradeStepsTests
         {
             Given = new InstallOptions(), Account = @".\aghub", DataDir = DataDir, QueueDir = @"C:\Users\owner\AppData\Local\AgentsHub\queue",
             HookJournalDir = "", BackupDir = DataDir + @"\backup", Version = "v2", Repo = @"C:\src\AgentsHub", EcoFlagPath = "",
-            AgentUsageSnapshot = "", AgentUsageTask = "", GitPath = gitPath, Enable = [], Disable = [], OwnerSid = "S-1-5-21-1-2-3-1001",
+            AgentUsageSnapshot = "", AgentUsageTask = "", GitPath = gitPath, Enable = [], Disable = [], OwnerSid = "S-1-5-21-1-2-3-1001", Package = package,
         };
         var plan = new InstallPlan(options, InstallMode.Upgrade, [], Next, Install.Plan.GrantPlan.None, 0);
         return new VerbUpgradeSteps(context, plan, new PublishToolsLookup(null, "not needed"), new HttpSiteProbe(_fake.Time),

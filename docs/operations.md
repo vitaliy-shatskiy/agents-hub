@@ -25,50 +25,75 @@ The hub runs as the Windows service `AgentsHub` under a local account of its own
 
 ## The installer
 
-The installer is the command `aghub install`. Every verb needs an elevated terminal. Without `--apply` a verb is a dry run: it prints what it would do and changes nothing. `restart` is the exception: it acts at once.
+The installer is the command `aghub install`. Every verb but `package` needs an elevated terminal. Without `--apply` a verb is a dry run: it prints what it would do and changes nothing. `restart` and `package` are the exceptions: they act at once.
 
 | Verb | What it does |
 |---|---|
 | `aghub install` | first install, or upgrade of the installed service |
-| `aghub install uninstall` | removes the service and the access rights the installer logged |
+| `aghub install uninstall` | removes the service, the entry in the machine `Path` and the access rights the installer logged |
 | `aghub install restart` | restarts the service and checks that it answers |
 | `aghub install flip-grant <dir>` | lets the hub write in one memory directory |
 | `aghub install flip-revoke <dir>` | takes that right away again |
 | `aghub install restore-access <entry>` | writes back the access list a file or directory had before `flip-grant` |
 | `aghub install flip-accept <entry>` | keeps an access change you made while the hub owned the directory |
+| `aghub install package --version <v> --out <dir>` | builds a clean checkout into the zip of a release; see [CONTRIBUTING.md](../CONTRIBUTING.md#a-release) |
 
 | Exit code | Meaning |
 |---|---|
 | `0` | done, or a clean dry run |
 | `1` | a step failed or something remains; `FAILED` and `REMAINS` lines name it |
-| `2` | not elevated, blocked, or another install run holds the lock; nothing was changed |
+| `2` | not elevated, blocked, a damaged package, a missing .NET runtime, or another install run holds the lock; nothing was changed |
 
 A verb takes only its own options. An option of another verb ends the run with exit `2`.
 
-A first install runs from a checkout, because no `aghub` exists yet:
+### What it installs
 
-```powershell
-dotnet run --project src/AgentsHub.Cli -- install
-```
+`aghub install` takes the programs from the first of these that exists. The dry run names it.
 
-Later runs of `aghub install` use the installed `aghub` in the directory of the checkout, or anywhere with `--repo <checkout>`. Every such run builds and installs what the checkout holds, also when it only changes a setting. The exception is a run with `--enable` or `--disable`, which builds nothing.
+1. the checkout given with `--repo <checkout>`
+2. the package the running `aghub` lies in: an extracted zip, or an installed version that came from one
+3. the checkout above the running `aghub`
+4. the checkout above the current directory
+
+So a hub installed from a zip needs neither the zip nor a checkout for a change of settings: the installed `aghub` installs its own version again, with the new settings. For the same reason it never upgrades itself; [Upgrade](#upgrade) starts from the new zip.
+
+A hub built from a checkout needs that checkout for every later run. The run builds and installs what the checkout holds, also when it only changes a setting. The exception is a run with `--enable` or `--disable`, which builds nothing.
+
+A package carries the hash of each of its files, and the installer checks them before it changes anything. That finds a damaged or half extracted package. It does not prove where the package came from: compare the zip with the `.sha256` file of the release for that. The programs are not signed.
 
 ## Install
 
-Needed on the machine:
+An install from the zip needs a Windows PC with an x64 processor, and the .NET Runtime 11 and the ASP.NET Core Runtime 11 for x64:
+
+```powershell
+winget install Microsoft.DotNet.Runtime.11 Microsoft.DotNet.AspNetCore.11
+```
+
+Optional: the Visual C++ Redistributable, x64, for [search by meaning](#the-embedding-model) (`winget install Microsoft.VCRedist.2015+.x64`), and Node.js 24 or later for `aghub atlas view`.
+
+A build from a checkout needs these instead of the runtimes:
 
 - Windows, x64
-- the .NET 10 SDK, with the ASP.NET Core 10 runtime
-- pnpm and Node.js 24 or later, for the web build
+- the .NET 11 SDK, with the ASP.NET Core 11 runtime
+- pnpm and Node.js 24.15 or later, for the web build
 - Visual Studio or its Build Tools with the "Desktop development with C++" workload; the native program `aghub-hook.exe` needs its linker, found through `vswhere.exe`
 - Git, to read the version of the checkout
 
-Run it as the owner. That user becomes the only caller the hub accepts.
+Run it as the owner. That user becomes the only caller the hub accepts. The [README](../README.md#install) shows how to download and check the zip. In the extracted folder:
 
 ```powershell
-aghub install            # dry run
-aghub install --apply
+.\cli\aghub.exe install            # dry run
+.\cli\aghub.exe install --apply
 ```
+
+In a checkout:
+
+```powershell
+dotnet run --project src/AgentsHub.Cli -- install            # dry run
+dotnet run --project src/AgentsHub.Cli -- install --apply
+```
+
+Without the runtimes `aghub.exe` does not start, and .NET prints `You must install .NET to run this application`, or `You must install or update .NET to run this application`. When only the ASP.NET Core runtime is missing, the installer itself stops with exit `2` and names it.
 
 `--apply` makes these steps in order:
 
@@ -78,27 +103,32 @@ aghub install --apply
 4. **Backup directory**, closed the same way when it lies outside `<DataDir>`.
 5. **Queue directory.** The account gets write access to the offline queue of the owner.
 6. **Hook journal directory.** The account gets read access.
-7. **Publish.** The web site, the service, the embedding worker, the CLI and the hook program are built into `<DataDir>\bin\<version>`.
+7. **Publish.** The web site, the service, the embedding worker, the CLI and the hook program are copied from the package, or built from the checkout, into `<DataDir>\bin\<version>`.
 8. **Event log source** `AgentsHub.Core`.
 9. **Service** `AgentsHub`: delayed automatic start, restarted after a failure (5 s, 5 s, then 60 s).
 10. **Start.** The run waits up to 30 s for the pipe `agents-hub` and checks that the account owns it.
 11. **Link** `<DataDir>\bin\current` to the installed version.
 12. **Rights** on the configured directories; see [Access rights](#access-rights).
 13. **Site check.** The site must answer on `http://127.0.0.1:18960/healthz`.
+14. **Path.** `<DataDir>\bin\current\cli` goes to the end of the machine `Path`. `--no-path` leaves `Path` as it is, and a first install refuses a data directory with a semicolon in its name without that option.
 
 A failed run undoes what it made, newest first. A run that was killed is undone by the next `aghub install --apply`; its journal is `%ProgramData%\AgentsHub\install\first-install.json`.
 
-Then add `<DataDir>\bin\current\cli` to the machine `PATH`; the installer does not. The [README](../README.md#install) has the command. The directory holds `aghub` and `aghub-hook`, the program the Claude Code hooks run. The first visit to the site needs `aghub site enroll`; see [Site](#site).
+Open a new terminal afterwards: a running one keeps the old `Path`. The directory holds `aghub` and `aghub-hook`, the program the Claude Code hooks run. When `Path` cannot be written, the install still stands, and a warning names the directory to add by hand. The first visit to the site needs `aghub site enroll`; see [Site](#site).
 
 ## Upgrade
 
-The same command upgrades an installed hub. Pull the new version, then, in the directory of the checkout:
+The same command upgrades an installed hub. Download, check and extract the new zip as for an install. Then start the `aghub` of the **new** folder, in an administrator terminal there:
 
 ```powershell
-aghub install            # dry run: the plan, step by step
-aghub install --apply
-aghub list               # tasks still work
+.\cli\aghub.exe install            # dry run: the plan, step by step
+.\cli\aghub.exe install --apply
+aghub list                         # tasks still work
 ```
+
+Plain `aghub` is the installed program: it would install its own version again. An upgrade never touches `Path`.
+
+A hub built from source is upgraded in the directory of its checkout: pull, then run `aghub install` and `aghub install --apply`. To move a hub from the zip to a checkout, add `--repo <checkout>`.
 
 Options that are not given keep the values the service is registered with. The data and backup directories cannot be moved by an upgrade.
 
@@ -106,7 +136,7 @@ What happens:
 
 1. **Preflight.** Versions, service state, free space, memory directories and settings are read. Every problem is listed in a `blocked:` line, and any of them ends the run with exit `2`. The space needed is four times the database on the data drive, twice the installed build for the binaries, and two copies for the backups.
 2. **Backup.** The running hub makes a verified copy. Without one, nothing goes on.
-3. **Build.** The new version is published beside the old one while the old one runs. It then migrates a copy of the backup and verifies it. A problem ends the run with nothing stopped.
+3. **Publish.** The new version is copied from the package, or built from the checkout, beside the old one while the old one runs. It then migrates a copy of the backup and verifies it. A problem ends the run with nothing stopped.
 4. **Rights** on newly configured directories.
 5. **Swap.** The service stops and its database files are copied to `<DataDir>\preswap\<id>\`. The new version starts on a private pipe, where no agent can reach it.
 6. **Checks** on the private pipe: the version, the pipe owner, two read commands, and a second verified copy. The number of tasks may not fall, and the schema may only grow. `--allow-schema-change` accepts other schema changes.
@@ -135,8 +165,9 @@ The settings are environment values of the service, in the registry key `HKLM\SY
 | `--backup-dir` | `<DataDir>\backup` | verified copies of the database; choose another disk |
 | `--queue-dir` | `%LOCALAPPDATA%\AgentsHub\queue` | the offline queue |
 | `--hook-journal-dir` | `%LOCALAPPDATA%\AgentsHub\hook-journal` | timings of the hook runs, read by `aghub perf` and a weekly job |
-| `--version` | the short commit id | the name of the version directory |
-| `--repo` | the checkout above `aghub` or the current directory | what to build |
+| `--version` | the version of the package, or the short commit id of the checkout | the name of the version directory; a package takes only its own version |
+| `--repo` | see [What it installs](#what-it-installs) | the checkout to build |
+| `--no-path` | | a first install leaves the machine `Path` as it is |
 | `--config-file` | keeps the settings in place | a JSON file with the settings below |
 | `--enable`, `--disable` | | turns features on or off, see below |
 | `--git-path` | off | the full path of `git.exe`: lets the hub read commits of the configured repositories |
@@ -208,7 +239,7 @@ The hub refuses to start on a path that is not a full path or a number it cannot
 
 ### The embedding model
 
-Search by meaning needs a local text embedding model in ONNX format. The repository ships none, and the hub downloads none.
+Search by meaning needs the Visual C++ Redistributable, x64 (`winget install Microsoft.VCRedist.2015+.x64`), and a local text embedding model in ONNX format. The repository ships none, and the hub downloads none.
 
 A model works when:
 
@@ -410,7 +441,7 @@ If the queue directory is deleted, the hub loses its access to it. Run `aghub in
 
 **Owner only.** Some commands need an elevated terminal of the owner: `memory import`, `memory report`, `memory merge`, `memory flip` and `unflip`, `atlas push`, `site enroll`, `site signin-link`, standing facts, rule triggers, and removing the label `needs-owner`.
 
-**A development copy** comes from `pwsh -File deploy/publish-cli.ps1`. It goes to `%LOCALAPPDATA%\AgentsHub\cli\<version>`, where any program of the user can change it. Never put that copy on the machine `PATH`.
+**A development copy** comes from `pwsh -File deploy/publish-cli.ps1`. It goes to `%LOCALAPPDATA%\AgentsHub\cli\<version>`, where any program of the user can change it. Never put that copy on the machine `Path`.
 
 ## Memory directories
 
@@ -463,7 +494,7 @@ aghub atlas push --config <landscape.json> --write
 - A repository that is missing at the moment keeps what the hub already has.
 - `aghub atlas refresh` asks the hub to update what it can read itself.
 
-`aghub atlas views` lists the eight views, and `aghub atlas view <name>` prints one as tables and a Mermaid diagram.
+`aghub atlas views` lists the eight views, and `aghub atlas view <name>` prints one as tables and a Mermaid diagram. The second needs Node.js 24 or later.
 
 ### The landscape file
 
@@ -637,10 +668,15 @@ aghub install uninstall --remove-account --apply                 # and the accou
 aghub install uninstall --remove-account --remove-data --apply   # and <DataDir>
 ```
 
-- Without `--remove-data` the database, the backups and the binaries stay.
+- Without `--remove-account` the account stays. Without `--remove-data` the database, the backups and the binaries stay. The dry run and the run both name what stays and the flags.
+- `%LOCALAPPDATA%\AgentsHub` always stays: your own queue, hook journal, caches and project list.
 - `--remove-data` also deletes a backup directory inside `<DataDir>`. One outside is never deleted; the run names it.
+- The installed `aghub` can run the full uninstall itself. Its own files are in use then, so they move to `<DataDir>.removed-<id>`, and Windows deletes that directory at its next restart. You can install again before the restart.
+- A file that another program uses stays, and the run names that program and exits `1`. Close the program, then delete `<DataDir>` yourself.
+- `--remove-data` deletes only a directory of the hub: the one the service is registered with, or one that holds `bin\` and `data\` with `install-log.json` or `data\hub.db`. It never deletes a drive root, a link, a user profile or a system folder. Otherwise the run changes nothing and exits `2`. If an earlier uninstall left only part of `<DataDir>`, delete it yourself.
+- Ctrl+C while the run waits for a file ends the wait. The run still prints what it removed and what is left, and exits `1`.
 - A directory the hub still owns (see [Memory directories](#memory-directories)) blocks the run. Unflip it first, or pass `--keep-flip-grants`.
 - While a logged right cannot be removed, the account and `<DataDir>` stay too, and the run exits `1`.
-- Windows can keep the profile of the account loaded until a reboot. The run then names the profile as remaining. Run it again with `--remove-account` after the reboot.
+- Windows keeps the profile of an account that ran a service until the next restart. The run then prints the Windows command that removes the profile after the restart, and exits `0`. A profile that Windows refuses to delete is named with the same command; the rest is removed and the run exits `1`.
 
-Take `<DataDir>\bin\current\cli` off `PATH` yourself.
+Every run with `--apply` also takes `<DataDir>\bin\current\cli` off the machine `Path`, after the service stopped and before its registration goes. While that entry cannot be removed, the run exits `1` and `<DataDir>` stays. The .NET runtimes stay too: other programs may use them.

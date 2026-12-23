@@ -68,7 +68,7 @@ internal static class ServiceSteps
     {
         var r = run.Request;
         var outcome = await new HubPublisher(run.Machine)
-            .PublishAsync(new PublishRequest(run.Options.Repo, run.Stage, r.Tools, r.VsInstallerDir, r.SearchPath), ct)
+            .PublishAsync(new PublishRequest(run.Options.Repo, run.Stage, r.Tools, r.VsInstallerDir, r.SearchPath, run.Options.Package), ct)
             .ConfigureAwait(false);
         return outcome is PublishRefused refused ? refused.Reason : null;
     }

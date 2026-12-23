@@ -1,6 +1,7 @@
 using AgentsHub.Install.Grants;
 using AgentsHub.Install.Machine;
 using AgentsHub.Install.Plan;
+using AgentsHub.Install.Settings;
 using AgentsHub.Install.Tests.Fakes.Plan;
 using AgentsHub.Install.Tests.Fakes.Upgrade;
 using AgentsHub.Install.Upgrade;
@@ -24,9 +25,13 @@ internal sealed class UpgradeFinishWorld : IDisposable
 
     private const AceInheritance Both = AceInheritance.ObjectInherit | AceInheritance.ContainerInherit;
 
-    public UpgradeFinishWorld(InstallOptions options)
+    /// <param name="switchOff">A switch the installed registration holds off.</param>
+    public UpgradeFinishWorld(InstallOptions options, string? switchOff = null)
     {
         Upgrade = new UpgradeWorld();
+        if (switchOff is not null)
+            Fake.Registry.Set(RegisteredService.Key, "Environment", Upgrade.Environment()
+                .Select(l => l.StartsWith(HubSwitches.Key(switchOff) + "=", StringComparison.Ordinal) ? HubSwitches.Key(switchOff) + "=false" : l).ToArray());
         var planned = InstallPlanner.Plan(GoldenMachine.Inputs(options with { Apply = true }), Machine, Upgrade.Golden.Seams) as Planned
                       ?? throw new InvalidOperationException("the frozen machine's plan for these options does not hold");
         Plan = planned.Plan;

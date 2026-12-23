@@ -1,7 +1,9 @@
 using System.Globalization;
 using AgentsHub.Install.Grants;
 using AgentsHub.Install.Machine;
+using AgentsHub.Install.PathEntry;
 using AgentsHub.Install.Settings;
+using AgentsHub.Install.Upgrade;
 
 namespace AgentsHub.Install.Plan;
 
@@ -21,10 +23,12 @@ internal sealed class FirstInstallDryRun(PlanRun run)
         if (O.SwitchesOnly)
             return text.BlockedAtOnce(
                 $"service {RegisteredService.Name} is not installed: {C.Flag("Enable")} and {C.Flag("Disable")} change an installed hub");
-        text.Say(PlanSteps.Preflight, $"service {RegisteredService.Name} is not installed: a first install of {O.Version} from {O.Repo}");
+        text.Say(PlanSteps.Preflight, $"service {RegisteredService.Name} is not installed: a first install of {O.Version} from {run.Inputs.Source.Name}");
         var existing = run.Machine.Accounts.Find(O.Account);
         if (existing is not null && AccountRefusal(existing) is { } refusal)
             return text.Failed("first install", refusal);
+        if (!O.Given.NoPath && MachinePath.Refusal(CurrentLink.CliIn(O.BinRoot)) is { } unfit)
+            return text.BlockedAtOnce($"{unfit}; choose another {C.Flag("DataDir")} or pass {C.Flag("NoPath")}");
         var usageDir = Path.GetDirectoryName(O.AgentUsageSnapshot) ?? "";
         if (O.AgentUsageSnapshot.Length > 0 && run.Machine.Files.Stat(usageDir) is not { IsDirectory: true })
             return text.BlockedAtOnce(
@@ -43,7 +47,10 @@ internal sealed class FirstInstallDryRun(PlanRun run)
         text.SayAll(PlanSteps.Rights, grants.RightsLines);
         text.SayAll(PlanSteps.Rights, grants.MemoryGrantLines);
         text.Say(PlanSteps.FirstInstall, string.Create(CultureInfo.InvariantCulture,
-            $@"web build (pnpm --dir web install --frozen-lockfile, pnpm --dir web build) into <version>\wwwroot; site on 127.0.0.1:{HubLines.SitePort}, probed after the start"));
+            $"{run.Inputs.Source.FirstSite}; site on 127.0.0.1:{HubLines.SitePort}, probed after the start"));
+        text.Say(PlanSteps.FirstInstall, O.Given.NoPath
+            ? $"the machine Path stays as it is ({C.Flag("NoPath")})"
+            : $"{CurrentLink.CliIn(O.BinRoot)} at the end of the machine Path ({C.Flag("NoPath")} leaves Path as it is)");
         text.Say(PlanSteps.Config, $"settings: {string.Join(" | ", run.NewSettings)}");
         text.Plain($"dry run: nothing was changed. Apply: {C.Install} {C.Apply}");
         return new Planned([.. text.Lines],

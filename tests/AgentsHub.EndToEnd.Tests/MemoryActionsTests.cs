@@ -476,7 +476,7 @@ public sealed partial class MemoryActionsTests : IAsyncDisposable
         var grants = hub.Services.GetRequiredService<IStepUpGrants>();
         var g = grants.Issue(OwnerActions.MergeFacts, "F-1+F-2", "s1");
 
-        rule.Require(new OwnerProof.StepUp(g, "s1"), OwnerActions.MergeFacts, "F-1+F-2", "merges facts (D96)",
+        rule.Require(new OwnerProof.StepUp(g, "s1"), OwnerActions.MergeFacts, "F-1+F-2", "merges facts",
             "aghub memory merge <F> <F> --write", "merge facts");
         Assert.Same(grants, hub.Services.GetRequiredService<IStepUpGrants>());
         Assert.NotNull(hub.Services.GetRequiredService<MemoryActions>());

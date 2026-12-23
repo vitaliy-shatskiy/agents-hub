@@ -33,7 +33,7 @@ public static class EcoFolderGrant
             return given;
         if (moved && PlaceRefusal(guard, finalDir, $"{dir} (final path {finalDir})", hubDirs, true) is { } final)
             return final;
-        return guard.Refusal(dir, [], true, guard.Places.ProtectedAndProfiles) is { } guarded ? $"its folder {dir}: {guarded}" : null;
+        return guard.Refusal(dir, [], true, guard.Places.ProtectedAndProfiles()) is { } guarded ? $"its folder {dir}: {guarded}" : null;
     }
 
     /// <summary>Must run first: the later checks compare paths, so no link may lead to the folder.</summary>
@@ -101,7 +101,7 @@ public static class EcoFolderGrant
         }
 
         var grant = GrantEntries.Plan(guard, new GrantRequest(plan.Path, PlannedGrant.DirectoryKind, GrantSpec.Tree, accountSid, accountSids,
-            $"eco flag {Path.GetFileName(plan.Flag)} (D127): the site's status bar reads it"), null);
+            $"eco flag {Path.GetFileName(plan.Flag)}: the site's status bar reads it"), null);
         var run = GrantApplier.Apply(guard, log, [grant], accountSids);
         return new GrantRun([.. lines, .. run.Lines], run.Failure);
     }
@@ -198,7 +198,7 @@ public static class EcoFolderGrant
             return $"its folder {name} is in or above the hub's own {hub}";
         if (Forms(guard.Places.ProfileRoots).FirstOrDefault(p => GrantPaths.Overlap(p, place)) is { } profile)
             return $"its folder {name} is in or above the user profiles ({profile}): the hub account would read the owner's files - use a folder of its own, outside every profile";
-        return Forms(guard.Places.ProtectedOutsideProfiles).FirstOrDefault(p => GrantPaths.IsOrContains(place, p)) is { } protectedDir
+        return Forms(guard.Places.ProtectedOutsideProfiles()).FirstOrDefault(p => GrantPaths.IsOrContains(place, p)) is { } protectedDir
             ? $"its folder {name} is or contains {protectedDir}"
             : null;
     }

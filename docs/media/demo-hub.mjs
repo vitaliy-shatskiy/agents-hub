@@ -1,10 +1,11 @@
 // A throwaway hub filled with the demo shop: startDemoHub() returns its address, a CLI runner, a signed-in page and stop().
-import { execFileSync, spawn } from "node:child_process";
+import { execFile, execFileSync, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmdirSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { promisify } from "node:util";
 import { claims, closed, facts, files, landscape, links, notes, tasks } from "./demo-shop.mjs";
 
 const SHOP = "C:\\src\\demo-shop";
@@ -80,11 +81,11 @@ async function signedIn(browser, aghub, options) {
   return page;
 }
 
-/** `build`: a checkout with the .NET solution and the web site built. Needs an elevated terminal. */
-export async function startDemoHub(build) {
+/** `build`: a checkout with the .NET solution and the web site built; `launch`: Playwright options of the browser. Needs an elevated terminal. */
+export async function startDemoHub(build, launch) {
   if (existsSync(SHOP)) throw new Error(`${SHOP} exists: this script creates and deletes it, move yours away first`);
   if (await healthy()) throw new Error(`port ${PORT} is taken`);
-  const exe = (project, name) => join(build, "src", project, "bin", "Debug", "net10.0", name);
+  const exe = (project, name) => join(build, "src", project, "bin", "Debug", "net11.0", name);
   const { chromium } = createRequire(join(build, "web", "apps", "web", "package.json"))("@playwright/test");
   const temp = mkdtempSync(join(tmpdir(), "agents-hub-pictures-"));
   for (const dir of ["data", "backup", "queue"]) mkdirSync(join(temp, dir));
@@ -93,14 +94,17 @@ export async function startDemoHub(build) {
   mkdirSync(SHOP, { recursive: true });
   const exited = () => !hub || spawnError || hub.exitCode !== null || hub.signalCode !== null;
 
+  const cli = exe("AgentsHub.Cli", "aghub.exe");
+  const optionsOf = (by) => ({ cwd: SHOP, env: callerEnv(join(temp, "queue"), by), encoding: "utf8", windowsHide: true, timeout: CALL_MS });
   const aghub = (args, by) => {
     try {
-      const options = { cwd: SHOP, env: callerEnv(join(temp, "queue"), by), encoding: "utf8", windowsHide: true, timeout: CALL_MS };
-      return execFileSync(exe("AgentsHub.Cli", "aghub.exe"), args, options).trim();
+      return execFileSync(cli, args, optionsOf(by)).trim();
     } catch (e) {
       throw new Error(`aghub ${args.slice(0, 3).join(" ")}: exit ${e.status}: ${e.stdout}${e.stderr}`, { cause: e });
     }
   };
+  /** The same call while the script goes on, for a recording. */
+  const aghubAsync = (args, by) => promisify(execFile)(cli, args, optionsOf(by));
   const stop = async () => {
     await browser?.close();
     if (!exited()) {
@@ -133,8 +137,8 @@ export async function startDemoHub(build) {
       return healthy();
     });
     seed(aghub);
-    browser = await chromium.launch();
-    return { origin: ORIGIN, aghub, browser, signedIn: (options) => signedIn(browser, aghub, options), stop };
+    browser = await chromium.launch(launch);
+    return { origin: ORIGIN, aghub, aghubAsync, browser, signedIn: (options) => signedIn(browser, aghub, options), stop };
   } catch (e) {
     await stop();
     throw e;

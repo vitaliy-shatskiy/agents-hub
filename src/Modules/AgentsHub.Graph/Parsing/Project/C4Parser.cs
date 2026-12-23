@@ -150,7 +150,7 @@ public sealed partial class C4Parser(ProjectSetup setup) : IGraphParser
 
     private static bool Implements(CsClass service, RpcRef rpc)
     {
-        return service.Bases.Contains(rpc.Label[..rpc.Label.LastIndexOf('.')] + "Base");
+        return service.Bases.Contains(rpc.Label[..rpc.Label.LastIndexOf('.', StringComparison.Ordinal)] + "Base");
     }
 
     /// <summary>The mapped gRPC classes serving rpc; where a base names the rpc's service, only those.</summary>

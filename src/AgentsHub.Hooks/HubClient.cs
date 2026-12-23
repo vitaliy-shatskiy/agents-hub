@@ -71,7 +71,8 @@ public sealed class HubClient(string pipeName, ITransportSecurity security, Text
                         }
 
                         if (Interlocked.Exchange(ref _mismatchReported, 1) == 0)
-                            await error.WriteLineAsync(IdentityMismatch).ConfigureAwait(false);
+                            // reported once per client, so a cancelled call still writes it
+                            await error.WriteLineAsync(IdentityMismatch, CancellationToken.None).ConfigureAwait(false);
                         // nothing was sent to the impostor; an IOException reaches the caller as Unavailable
                         throw new IOException($"pipe {pipeName} is not served by the hub");
                     }

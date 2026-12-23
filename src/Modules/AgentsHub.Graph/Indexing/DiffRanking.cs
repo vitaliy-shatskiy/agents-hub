@@ -50,7 +50,7 @@ public static class DiffRanking
         List<string>? current = null;
         foreach (var raw in diff.Split('\n'))
         {
-            var line = raw.EndsWith('\r') ? raw[..^1] : raw;
+            var line = raw.EndsWith('\r', StringComparison.Ordinal) ? raw[..^1] : raw;
             if (line.StartsWith("@@", StringComparison.Ordinal))
             {
                 current = [];
@@ -67,7 +67,7 @@ public static class DiffRanking
         }
 
         // the empty piece after a final newline is no line of the hunk
-        if (hunks.Count > 0 && hunks[^1].Lines is { Count: > 0 } last && last[^1].Length == 0 && diff.EndsWith('\n'))
+        if (hunks.Count > 0 && hunks[^1].Lines is { Count: > 0 } last && last[^1].Length == 0 && diff.EndsWith('\n', StringComparison.Ordinal))
             last.RemoveAt(last.Count - 1);
         return hunks;
     }

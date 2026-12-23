@@ -59,7 +59,7 @@ public sealed partial class CommitParser : IFileOnlyParser
             return cached;
         if (RepoContexts.Count >= 256)
             RepoContexts.Clear();
-        var name = Regex.Escape(repo[(repo.LastIndexOf('/') + 1)..]);
+        var name = Regex.Escape(repo[(repo.LastIndexOf('/', StringComparison.Ordinal) + 1)..]);
         var path = string.Join(@"[\\/]+", repo.Split('/').Select(Regex.Escape));
         var regex = new Regex(@"(?<![\w./\\:-])(?:" + path + "|" + name + @")(?:@|\s*:\s*|\s+)" + HashList,
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, ParseLimits.MatchTimeout);

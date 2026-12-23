@@ -164,9 +164,9 @@ describe("project", () => {
       const v = mountView(ProjectView, path, projectSet());
       const rows = checked(v.seen.filters?.nodes);
       expect(rows, path).toBeGreaterThan(0);
-      expect(footerCount(v.seen.footer as never, "atlas.footer.nodes"), path).toBe(rows);
+      expect(footerCount(v.seen.footer, "atlas.footer.nodes"), path).toBe(rows);
       expect(drawnAndStacked(v.container), path).toBe(rows);
-      expect(footerCount(v.seen.footer as never, "atlas.footer.edges"), path).toBe(checked(v.seen.filters?.edges));
+      expect(footerCount(v.seen.footer, "atlas.footer.edges"), path).toBe(checked(v.seen.filters?.edges));
       v.unmount();
     }
     const v = mountView(ProjectView, "/atlas/project/agents-hub/container", projectSet());
@@ -223,7 +223,7 @@ describe("data model", () => {
       const v = mountView(DataModelView, path, dataModelSet());
       const rows = checked(v.seen.filters?.nodes);
       expect(rows, path).toBeGreaterThan(0);
-      expect(footerCount(v.seen.footer as never, "atlas.footer.nodes"), path).toBe(rows);
+      expect(footerCount(v.seen.footer, "atlas.footer.nodes"), path).toBe(rows);
       expect(drawnAndStacked(v.container), path).toBe(rows);
       v.unmount();
     }

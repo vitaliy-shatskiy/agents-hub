@@ -127,7 +127,7 @@ public sealed partial class SourceHistory : ICommitHistory
         var unreadable = 0;
         foreach (var line in lines)
         {
-            if (line.StartsWith('\x1e'))
+            if (line.StartsWith('\x1e', StringComparison.Ordinal))
             {
                 at = CommitAt(line, since);
                 continue;

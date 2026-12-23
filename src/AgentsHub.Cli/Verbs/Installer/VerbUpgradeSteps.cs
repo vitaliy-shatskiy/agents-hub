@@ -17,12 +17,12 @@ public sealed class VerbUpgradeSteps(InstallContext context, InstallPlan plan, P
 
     public async Task<PublishStep> PublishAsync(CancellationToken ct)
     {
-        if (tools.Tools is not { } found)
+        if (tools.Tools is null && O.Package is null)
             return new PublishStep(null, [], tools.Missing);
         var machine = context.Machine;
         var stage = PublishStage.For(machine, Path.Join(O.BinRoot, O.Version));
-        var request = new PublishRequest(O.Repo, stage, found, context.VsInstallerDir,
-            context.Env("PATH"));
+        var request = new PublishRequest(O.Repo, stage, tools.Tools, context.VsInstallerDir,
+            context.Env("PATH"), O.Package);
         return await new HubPublisher(machine).PublishAsync(request, ct).ConfigureAwait(false) switch
         {
             Published published => new PublishStep(new HubRegistration(Path.Join(published.Stage, "AgentsHub.Core.exe"), plan.NewSettings, published.Stage),

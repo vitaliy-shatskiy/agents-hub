@@ -1,9 +1,6 @@
-using System.Collections.Specialized;
 using AgentsHub.Storage;
 using Quartz;
-using Quartz.Impl;
-using Quartz.Impl.Matchers;
-using Quartz.Spi;
+using Quartz.Extensibility;
 
 namespace AgentsHub.Scheduling;
 
@@ -25,7 +22,7 @@ internal sealed class QuartzHost : IAsyncDisposable
         _time = time;
     }
 
-    public bool IsRunning => _scheduler.IsStarted && !_scheduler.InStandbyMode && !_scheduler.IsShutdown;
+    public bool IsRunning => _scheduler.Status is SchedulerStatus.Running;
 
     public async ValueTask DisposeAsync()
     {
@@ -34,17 +31,17 @@ internal sealed class QuartzHost : IAsyncDisposable
 
     public static async Task<QuartzHost> StartAsync(HubJobs jobs, TimeProvider time, CancellationToken ct)
     {
-        var properties = new NameValueCollection
-        {
-            ["quartz.scheduler.instanceName"] = "agents-hub-" + Guid.NewGuid().ToString("N"),
-            ["quartz.jobStore.type"] = "Quartz.Simpl.RAMJobStore, Quartz",
-            ["quartz.scheduler.instanceId"] = "hub",
-            ["quartz.threadPool.maxConcurrency"] = "2",
-            // a stop cancels a running job's token, so a long run cannot hold the service stop
-            ["quartz.scheduler.interruptJobsOnShutdownWithWait"] = "true"
-        };
-        var scheduler = await new StdSchedulerFactory(properties).GetScheduler(ct).ConfigureAwait(false);
-        scheduler.JobFactory = new Factory(jobs);
+        var scheduler = await QuartzSchedulerBuilder.Create(q => q
+            .ConfigureScheduler(o =>
+            {
+                o.InstanceName = "agents-hub-" + Guid.NewGuid().ToString("N");
+                o.InstanceId = "hub";
+                // a stop cancels a running job's token, so a long run cannot hold the service stop
+                o.ShutdownJobInterruption = ShutdownJobInterruption.WhenWaitingForJobs;
+            })
+            .UseInMemoryStore()
+            .UseDefaultThreadPool(2)
+            .UseJobFactory(new Factory(jobs))).BuildScheduler(ct).ConfigureAwait(false);
         await scheduler.Start(ct).ConfigureAwait(false);
         return new QuartzHost(scheduler, time);
     }
@@ -55,14 +52,14 @@ internal sealed class QuartzHost : IAsyncDisposable
             .StoreDurably().Build();
         var cron = TriggerBuilder.Create().WithIdentity(job.Name).ForJob(detail)
             .WithCronSchedule(job.Cron,
-                x => x.InTimeZone(TimeZoneInfo.Local).WithMisfireHandlingInstructionFireAndProceed()).Build();
-        await _scheduler.ScheduleJob(detail, new HashSet<ITrigger> { cron }, true, ct).ConfigureAwait(false);
+                x => x.InTimeZone(TimeZoneInfo.Local).WithMisfireInstruction(CronTriggerMisfireInstruction.FireAndProceed)).Build();
+        await _scheduler.ScheduleJob(detail, [cron], new ScheduleJobOptions { Replace = true }, ct).ConfigureAwait(false);
         if (catchUpAfter is { } delay)
         {
             var once = TriggerBuilder.Create().WithIdentity(job.Name, CatchUp).ForJob(detail)
                 .StartAt(_time.GetUtcNow() + delay)
-                .WithSimpleSchedule(x => x.WithRepeatCount(0).WithMisfireHandlingInstructionFireNow()).Build();
-            await _scheduler.ScheduleJob(once, ct).ConfigureAwait(false);
+                .WithSimpleSchedule(x => x.WithRepeatCount(0).WithMisfireInstruction(SimpleTriggerMisfireInstruction.FireNow)).Build();
+            await _scheduler.ScheduleJob(once, cancellationToken: ct).ConfigureAwait(false);
         }
     }
 
@@ -73,7 +70,7 @@ internal sealed class QuartzHost : IAsyncDisposable
         foreach (var key in await _scheduler.GetTriggerKeys(GroupMatcher<TriggerKey>.AnyGroup(), ct)
                      .ConfigureAwait(false))
             if (await _scheduler.GetTrigger(key, ct).ConfigureAwait(false) is { } trigger)
-                times.Add(trigger.GetNextFireTimeUtc());
+                times.Add(trigger.NextFireTimeUtc);
         return times;
     }
 
@@ -86,32 +83,34 @@ internal sealed class QuartzHost : IAsyncDisposable
 
     private sealed class Factory(HubJobs jobs) : IJobFactory
     {
-        public IJob NewJob(TriggerFiredBundle bundle, IScheduler scheduler)
+        public ValueTask<JobScope> CreateJob(TriggerFiredBundle bundle, IScheduler scheduler,
+            CancellationToken cancellationToken = default)
         {
-            return new HubQuartzJob(jobs);
+            return ValueTask.FromResult(new JobScope(new HubQuartzJob(jobs)));
         }
 
-        public void ReturnJob(IJob job)
+        public ValueTask ReturnJob(JobScope scope, CancellationToken cancellationToken = default)
         {
+            return ValueTask.CompletedTask;
         }
     }
 
     [DisallowConcurrentExecution]
     private sealed class HubQuartzJob(HubJobs jobs) : IJob
     {
-        public async Task Execute(IJobExecutionContext context)
+        public async ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default)
         {
             var name = context.MergedJobDataMap.GetString("name")!;
             try
             {
-                await jobs.RunAndRecordAsync(name, ChangeContext.Hub, true, context.CancellationToken)
+                await jobs.RunAndRecordAsync(name, ChangeContext.Hub, true, cancellationToken)
                     .ConfigureAwait(false);
             }
 #pragma warning disable CA1031 // a job's record that cannot be written must not kill the scheduler thread
             catch (Exception ex) when (ex is not OperationCanceledException)
 #pragma warning restore CA1031
             {
-                throw new JobExecutionException(ex, false);
+                throw new JobExecutionException(ex);
             }
         }
     }

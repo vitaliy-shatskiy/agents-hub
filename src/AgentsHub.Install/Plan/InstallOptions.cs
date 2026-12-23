@@ -18,10 +18,13 @@ public sealed record InstallOptions
 
     public string? Version { get; init; }
 
-    /// <summary>The checkout to build; null: the git root above the running aghub image.</summary>
+    /// <summary>The checkout to build; null: the package around the running aghub, else the checkout above it or the current directory.</summary>
     public string? Repo { get; init; }
 
     public string? ConfigFile { get; init; }
+
+    /// <summary>A first install leaves the machine Path as it is.</summary>
+    public bool NoPath { get; init; }
 
     /// <summary>A comma list in one item is split.</summary>
     public IReadOnlyList<string> Enable { get; init; } = [];

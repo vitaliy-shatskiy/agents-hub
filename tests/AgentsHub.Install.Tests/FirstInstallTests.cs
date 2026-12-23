@@ -1,4 +1,6 @@
 using AgentsHub.Install.FirstInstall;
+using AgentsHub.Install.Machine;
+using AgentsHub.Install.Plan;
 using AgentsHub.Install.Tests.Fakes;
 using W = AgentsHub.Install.Tests.Fakes.FirstInstall.FirstInstallWorld;
 
@@ -272,6 +274,71 @@ public sealed class FirstInstallTests
         Assert.NotNull(world.Machine.Files.Stat(Documents));
         Assert.NotNull(world.Machine.Files.Stat(W.Journal));
     }
+
+    /// <summary>The write stands after the last step, the journal already gone.</summary>
+    [Fact]
+    public async Task FirstInstall_PathHeldOthers_CliAddedAfterTheLastStep()
+    {
+        var world = new W();
+        world.Fake.Registry.Set(MachineEnvironment.Key, "Path", new RegistryText(RegistryTextKind.Expandable, @"%SystemRoot%;C:\a"));
+
+        var outcome = await world.RunAsync(world.Plan(), TestContext.Current.CancellationToken);
+
+        Assert.Equal(0, outcome.Exit);
+        Assert.Equal(new RegistryText(RegistryTextKind.Expandable, $@"%SystemRoot%;C:\a;{Cli}"), world.Fake.Registry.ReadText(MachineEnvironment.Key, "Path"));
+        AssertInOrder(world.Fake.Log.Calls, ["site probe", $"file delete {W.Journal}", $"registry write {MachineEnvironment.Key} Path"]);
+        AssertLine(outcome.Lines, $@"CLI: {Cli}\aghub.exe, on the machine Path: open a new terminal to run aghub");
+    }
+
+    [Theory]
+    [InlineData("write")]
+    [InlineData("kind")]
+    public async Task FirstInstall_PathWriteFails_InstallStandsAndNamesDirectory(string failure)
+    {
+        var world = new W();
+        if (string.Equals(failure, "kind", StringComparison.Ordinal))
+            world.Fake.Registry.Set(MachineEnvironment.Key, "Path", 7);
+        else
+            world.Fake.Log.Fail($"registry write {MachineEnvironment.Key} Path Expandable {Cli}", _ => new System.Security.SecurityException("denied"));
+
+        var outcome = await world.RunAsync(world.Plan(), TestContext.Current.CancellationToken);
+
+        Assert.True(outcome.Exit == 0, string.Join('\n', outcome.Lines));
+        Assert.Contains(outcome.Lines, l => l.StartsWith("warning: the machine Path is not changed (", StringComparison.Ordinal) && l.EndsWith($"add {Cli} to it by hand", StringComparison.Ordinal));
+        Assert.Contains(outcome.Lines, l => l.StartsWith("installed: service AgentsHub", StringComparison.Ordinal));
+        Assert.NotNull(world.Machine.Services.Query(RegisteredService.Name));
+        Assert.DoesNotContain("registry announce-environment", world.Fake.Log.Writes, StringComparer.Ordinal);
+    }
+
+    [Fact]
+    public async Task FirstInstall_NoPath_PathNeitherReadNorWritten()
+    {
+        var world = new W();
+        var plan = world.Plan();
+        plan = plan with { Options = plan.Options with { Given = plan.Options.Given with { NoPath = true } } };
+
+        var outcome = await world.RunAsync(plan, TestContext.Current.CancellationToken);
+
+        Assert.Equal(0, outcome.Exit);
+        Assert.DoesNotContain(world.Fake.Log.Calls, c => c.Contains(MachineEnvironment.Key, StringComparison.Ordinal));
+        AssertLine(outcome.Lines, $@"CLI: {Cli}\aghub.exe; the machine Path stays as it was (-NoPath): add {Cli} to it by hand to run aghub by name");
+    }
+
+    /// <summary>What must not go on PATH fails the install before Path is touched.</summary>
+    [Fact]
+    public async Task FirstInstall_CliPathRefused_FailsBeforePathIsTouched()
+    {
+        var world = new W();
+        var plan = world.Plan();
+        FailOnce(world.Fake.Log, $@"cli-path check {W.DataDir}\bin\{W.Version}");
+
+        var outcome = await world.RunAsync(plan, TestContext.Current.CancellationToken);
+
+        Assert.Equal(1, outcome.Exit);
+        Assert.DoesNotContain(world.Fake.Log.Calls, c => c.Contains(MachineEnvironment.Key, StringComparison.Ordinal));
+    }
+
+    private const string Cli = W.DataDir + @"\bin\current\cli";
 
     private const string Documents = W.Profile + @"\Documents";
 

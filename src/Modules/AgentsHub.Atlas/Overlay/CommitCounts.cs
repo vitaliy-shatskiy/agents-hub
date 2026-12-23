@@ -110,7 +110,7 @@ public sealed class CommitCounts(
                          .OrderBy(p => p.Kind, StringComparer.Ordinal)
                          .ThenBy(p => p.Key, StringComparer.Ordinal))
                 {
-                    var cut = project.Key.LastIndexOf('/');
+                    var cut = project.Key.LastIndexOf('/', StringComparison.Ordinal);
                     if (cut <= 0 || !project.Key.StartsWith(repo.Key + "/", PathKeys.Comparison))
                         continue;
                     var folder = project.Key[..(cut + 1)];

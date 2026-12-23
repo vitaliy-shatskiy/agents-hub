@@ -61,7 +61,7 @@ type Query {
   ): ActivityConnection! @cost(weight: "10")
   "The bulk bar's cap (MaxBulk)."
   taskLimits: TaskLimits!
-  "False on a hub with Memory off: the Facts place shows its empty state (D148)."
+  "False on a hub with Memory off: the Facts place shows its empty state."
   memoryEnabled: Boolean! @cost(weight: "10")
   "The facts the filter keeps, stale first (or in the card's order), keyset-paged: 100 per page at most."
   facts(
@@ -110,7 +110,7 @@ type Query {
   importReview(scope: FactScopeInput!): ImportReview! @cost(weight: "10")
   """
   Fact changes of the scope (new, a new wording, superseded, retired, stale, verified, edited), newest first. A fact
-  outside the scope is never a row; refused on a hub with Memory off (D148).
+  outside the scope is never a row; refused on a hub with Memory off.
   """
   factActivity(scope: FactScopeInput!, first: Int = 50, after: String): FactActivityConnection!
     @cost(weight: "10")
@@ -119,11 +119,11 @@ type Query {
   200.
   """
   memoryDirectories: DirectoryList! @cost(weight: "10")
-  "The directory's byte-for-byte comparison, cached until the next memory change (D151)."
+  "The directory's byte-for-byte comparison, cached until the next memory change."
   directoryComparison(id: ID!): DirectoryComparison! @cost(weight: "10")
   """
   The walk from focus; at most 1,000 nodes and 4,000 edges. With asOf, rows
-  are read as of that instant (D154; visibility as now) and compared with the current walk.
+  are read as of that instant (visibility as now) and compared with the current walk.
   """
   graphWalk(
     focus: String!
@@ -133,14 +133,14 @@ type Query {
     asOf: DateTime
   ): GraphWalk! @cost(weight: "10")
   """
-  At most 3 independent paths of at most 6 steps between two nodes (D158), and the other edges among their
+  At most 3 independent paths of at most 6 steps between two nodes, and the other edges among their
   nodes.
   """
   graphPaths(from: String!, to: String!, scope: GraphScopeInput): GraphPaths!
     @cost(weight: "10")
   "One node in the scope, as it is now; null when it is not a live node the scope sees."
   graphNode(ref: String!, scope: GraphScopeInput): GraphNode @cost(weight: "10")
-  "Nodes whose key ends with the text or whose label equals it, key matches first; at most 50 (D162)."
+  "Nodes whose key ends with the text or whose label equals it, key matches first; at most 50."
   graphSearch(text: String!, scope: GraphScopeInput): GraphSearch!
     @cost(weight: "10")
   """
@@ -150,12 +150,12 @@ type Query {
   graphStart(scope: GraphScopeInput): [GraphNode!] @cost(weight: "10")
   graphActivity(scope: GraphScopeInput, first: Int = 50, after: String): GraphActivityConnection!
     @cost(weight: "10")
-  "The eight cards (D180), the newest generation the scope sees and when they were read."
+  "The eight cards, the newest generation the scope sees and when they were read."
   atlasHome(scope: GraphScopeInput): AtlasHome! @cost(weight: "10")
-  "A view's raw set (D167), now or as of asOf (D170)."
+  "A view's raw set, now or as of asOf."
   atlasView(view: AtlasViewId!, scope: GraphScopeInput, asOf: DateTime): AtlasSet!
     @cost(weight: "10")
-  "Per view its first 6 matches and its total (D162); views without a match are left out."
+  "Per view its first 6 matches and its total; views without a match are left out."
   atlasSearch(text: String!, scope: GraphScopeInput): [AtlasHitGroup!]!
     @cost(weight: "10")
   "A node of a view with its edges of the view; null when it is not in the view or not visible to the scope."
@@ -165,14 +165,11 @@ type Query {
     scope: GraphScopeInput
     asOf: DateTime
   ): AtlasNodeDetail @cost(weight: "10")
-  """
-  The generations the scope sees, newest first, keyset by id, at most 50 a page, each with the scope's counts
-  (D182).
-  """
+  "The generations the scope sees, newest first, keyset by id, at most 50 a page, each with the scope's counts."
   atlasGenerations(scope: GraphScopeInput, first: Int, after: String): AtlasGenerationConnection!
     @cost(weight: "10")
   """
-  The live Tasks overlay (D171): the project's tasks whose graph node cites, names or links to a file under a
+  The live Tasks overlay: the project's tasks whose graph node cites, names or links to a file under a
   container's folder, counted per status; at most 200 containers. A project the scope does not see answers no task.
   """
   atlasTaskOverlay(
@@ -206,8 +203,8 @@ type Mutation {
   refreshAgentUsage(from: DateTime, to: DateTime): AgentUsageRefresh!
     @cost(weight: "10")
   """
-  Removes a passkey after a fresh step-up for it in this session (D118, else STEP_UP_REQUIRED); never the last
-  of a host name (D119).
+  Removes a passkey after a fresh step-up for it in this session (else STEP_UP_REQUIRED); never the last
+  of a host name.
   """
   removePasskey(id: ID!, grant: String!): RemovedPasskey! @cost(weight: "10")
   "Creates a task; a resent key of this session returns the first one and creates nothing."
@@ -271,7 +268,7 @@ type Mutation {
     patch: FactPatchInput!
     scope: FactScopeInput!
   ): FactWrite! @cost(weight: "10")
-  "The dialog form of an edit (D150): a new wording; refused when text, why and how are the current ones."
+  "The dialog form of an edit: a new wording; refused when text, why and how are the current ones."
   supersedeFact(
     id: ID!
     revision: Long!
@@ -289,7 +286,7 @@ type Mutation {
   markFactVerified(id: ID!): Fact! @cost(weight: "10")
   "Runs the fact's registered check now; allowed on a file-owned fact."
   runFactCheck(id: ID!): CheckRun! @cost(weight: "10")
-  "Owner only, no fresh passkey: closes a back-flow conflict (D149)."
+  "Owner only, no fresh passkey: closes a back-flow conflict."
   resolveConflict(id: ID!, keep: ConflictKeep!, revision: Long!): ConflictResolution!
     @cost(weight: "10")
   "The import review's Keep: the pair is recorded as kept apart; owner only, no step-up (it writes no fact)."
@@ -299,11 +296,11 @@ type Mutation {
   "Whether the switch or switch back would run now. The switch probe writes temporary files, hence a mutation."
   checkSwitch(id: ID!, back: Boolean!): SwitchCheck! @cost(weight: "10")
   importDirectory(id: ID!, grant: String!): ImportResult! @cost(weight: "10")
-  "The switch (D92, D146): each step is published to directorySwitch; the answer comes after the write pass."
+  "The switch: each step is published to directorySwitch; the answer comes after the write pass."
   switchDirectory(id: ID!, grant: String!): MemoryDirectory! @cost(weight: "10")
   switchBackDirectory(id: ID!, grant: String!): MemoryDirectory!
     @cost(weight: "10")
-  "Merges a similar pair (D96) behind a fresh passkey for the pair's merge subject; the older fact is kept."
+  "Merges a similar pair behind a fresh passkey for the pair's merge subject; the older fact is kept."
   mergeFacts(a: ID!, b: ID!, grant: String!): Fact! @cost(weight: "10")
   """
   Reverts (or puts back) the previewed steps in one write. A stack that moved is CONFLICT with
@@ -317,7 +314,7 @@ type Mutation {
     @cost(weight: "10")
 }
 
-"The subscription root: changes(afterSeq) (D105)."
+"The subscription root: changes(afterSeq)."
 type Subscription {
   "A change after the Seq the client last saw."
   changes(afterSeq: Long!): ChangeEvent!
@@ -437,14 +434,14 @@ type AgentUsageTokens {
   cacheWrite: Long!
 }
 
-"One container's live tasks (D171), counted per display status (statuses with tasks only, by status)."
+"One container's live tasks, counted per display status (statuses with tasks only, by status)."
 type AtlasContainerTasks {
   container: String!
   counts: [AtlasTaskCount!]!
 }
 
 """
-An edge of the Atlas: its stored line and attribute text (D165, D166). Its id carries its type ("AtlasEdge:<id
+An edge of the Atlas: its stored line and attribute text. Its id carries its type ("AtlasEdge:<id
 >", base64).
 work: the edge or either end is of a work organisation.
 """
@@ -461,7 +458,7 @@ type AtlasEdge {
 }
 
 """
-A generation (D169, D182) with the counts of the scope's organisations only. Its id carries its type
+A generation with the counts of the scope's organisations only. Its id carries its type
 ("AtlasGeneration:<id>",
 base64), so Relay's store never merges it with another type's record. counted false: the run touched the
 scope's
@@ -496,14 +493,14 @@ type AtlasGenerationEdge {
   node: AtlasGeneration!
 }
 
-"A view's search hits: its first 6 and how many it has in all (D162)."
+"A view's search hits: its first 6 and how many it has in all."
 type AtlasHitGroup {
   view: AtlasViewId!
   total: Int!
   hits: [AtlasNode!]!
 }
 
-"The Atlas home (D180): the eight cards, the newest generation the scope sees, when it was read."
+"The Atlas home: the eight cards, the newest generation the scope sees, when it was read."
 type AtlasHome {
   "The Dynamic view's scenarios in the home's scope, by key, at most 200; read only when asked."
   scenarios(first: Int = 200): [AtlasScenario!]! @cost(weight: "10")
@@ -513,9 +510,9 @@ type AtlasHome {
 }
 
 """
-A node of the Atlas (D167): its attribute rows as stored, its source (first row's file and line, else its first
+A node of the Atlas: its attribute rows as stored, its source (first row's file and line, else its first
 edge's file),
-its source-changed mark (D169), the off feature switch of its module (D177), its hub project keys.
+its source-changed mark, the off feature switch of its module, its hub project keys.
 """
 type AtlasNode {
   ref: String!
@@ -550,7 +547,7 @@ type AtlasNodeDetail {
     @cost(weight: "10")
   node: AtlasNode!
   """
-  The instant read (D170: an instant inside a run is read at its end), the far ends of the edges too; null for
+  The instant read (an instant inside a run is read at its end), the far ends of the edges too; null for
   now.
   """
   asOf: DateTime
@@ -564,9 +561,9 @@ type AtlasScenario {
 }
 
 """
-A view's raw set (D167): at most 2,000 nodes and 6,000 edges, edgesTotal counted before the cuts;
+A view's raw set: at most 2,000 nodes and 6,000 edges, edgesTotal counted before the cuts;
 asOf the instant
-read (D170: an instant inside a run is read at its end), null for now. As of an instant, a node's
+read (an instant inside a run is read at its end), null for now. As of an instant, a node's
 projectKeys and offSwitch
 are still today's: the repositories registered now and this hub's feature switches now.
 """
@@ -583,7 +580,7 @@ type AtlasSet {
   readAt: DateTime!
 }
 
-"A source file of a node that changed after the latest generation (D169)."
+"A source file of a node that changed after the latest generation."
 type AtlasSourceChange {
   path: String!
   at: DateTime!
@@ -622,7 +619,7 @@ type AtlasTaskCount {
 }
 
 """
-The live Tasks overlay (D171): per container its tasks by status; total counts a task once, however many
+The live Tasks overlay: per container its tasks by status; total counts a task once, however many
 containers it
 touches.
 """
@@ -632,16 +629,16 @@ type AtlasTaskOverlay {
   readAt: DateTime!
 }
 
-"One count of a home card or a view's totals line (D180)."
+"One count of a home card or a view's totals line."
 type AtlasUnit {
   unit: String!
   count: Int!
 }
 
 """
-A home card: the view's units (D180) over its cut set, capped = "2,000+"; stale:
+A home card: the view's units over its cut set, capped = "2,000+"; stale:
 source-changed,
-age or null (D169).
+age or null.
 """
 type AtlasViewCard {
   view: AtlasViewId!
@@ -657,7 +654,7 @@ type BackupState {
   ok: Boolean!
   "The last attempt's first problem, else a failed restore test's reason; null when there is neither."
   error: String
-  "The last restore test of the newest copy (D14); null when none ran or backups are off."
+  "The last restore test of the newest copy; null when none ran or backups are off."
   restoreTest: RestoreTestState
 }
 
@@ -843,7 +840,7 @@ type Fact implements Node {
   history(first: Int = 20, after: String): FactHistoryConnection!
     @cost(weight: "10")
   """
-  D145: for a stale fact, the changes of its cited files (at most 5) since it was verified or created, read by the
+  For a stale fact, the changes of its cited files (at most 5) since it was verified or created, read by the
   hub's git in the configured repositories only; empty for a fresh or retired fact.
   """
   sourceChanges: [SourceChange!]! @cost(weight: "10")
@@ -879,7 +876,7 @@ type Fact implements Node {
   validTo: DateTime
   verifiedAt: DateTime
   freshness: Freshness!
-  "A registered check failed, is overdue or never ran (D143)."
+  "A registered check failed, is overdue or never ran."
   needsCheck: Boolean!
   checkId: String
   retireReason: String
@@ -917,7 +914,7 @@ type FactChain {
   capped: Boolean!
 }
 
-"A back-flow conflict (D149), a Relay node over its id; node(id) answers null (no scope)."
+"A back-flow conflict, a Relay node over its id; node(id) answers null (no scope)."
 type FactConflict implements Node {
   "The hub's overridden wording; null when it is the wording of a fact the scope does not see."
   hubText: String @cost(weight: "10")
@@ -1058,7 +1055,7 @@ type GraphActivityItem {
 }
 
 """
-A walk read as of At (D154): the nodes and edges added and removed since (the as-of set against the
+A walk read as of At: the nodes and edges added and removed since (the as-of set against the
 current walk
 of the same question, in the same scope), and the instants the graph around both changed, at most 20 each way,
 nearest first.
@@ -1172,13 +1169,13 @@ type GraphPaths {
 
 type GraphSearch {
   nodes: [GraphNode!]!
-  "More admitted matches than the 50 listed (D162)."
+  "More admitted matches than the 50 listed."
   capped: Boolean!
 }
 
 """
 A task node's UBT state, only where the task's own organisation is visible. ColourSlot: null for an
-unconfirmed project (D131).
+unconfirmed project.
 """
 type GraphTaskState {
   code: String!
@@ -1389,7 +1386,7 @@ type Passkey implements Node {
   cookie.
   """
   thisSession: Boolean!
-  "Another live passkey has the same host name: the last one of a host name stays (D119)."
+  "Another live passkey has the same host name: the last one of a host name stays."
   removable: Boolean!
 }
 
@@ -1533,7 +1530,7 @@ type SwitchCheck {
 }
 
 """
-A step of a switch (D146): 1 compare byte for byte, 2 keep the originals in the hub, 3 mark the directory
+A step of a switch: 1 compare byte for byte, 2 keep the originals in the hub, 3 mark the directory
 hub-owned, 4 write
 the generated files; then one with Done (or Error).
 """
@@ -1846,7 +1843,7 @@ input FactFilterInput {
 """
 A change to a fact's wording or kind; null = unchanged, "" clears why, how and kind. A new text, why or how is a
 new fact
-that supersedes this one. No check fields: a check is registered code (D95).
+that supersedes this one. No check fields: a check is registered code.
 """
 input FactPatchInput {
   text: String
@@ -1856,7 +1853,7 @@ input FactPatchInput {
 }
 
 """
-Whose facts a read sees (D144): a project's, an organisation's, or - neither named - the personal ones only.
+Whose facts a read sees: a project's, an organisation's, or - neither named - the personal ones only.
 Never both.
 """
 input FactScopeInput {
@@ -1865,7 +1862,7 @@ input FactScopeInput {
 }
 
 """
-The toolbar's scope (D161): nothing = "All projects" = the personal organisations only; a project; the org filter
+The toolbar's scope: nothing = "All projects" = the personal organisations only; a project; the org filter
 (WORK, PERSONAL, or an organisation's name).
 """
 input GraphScopeInput {
@@ -1942,7 +1939,7 @@ enum AnswerOutcome {
   DROP
 }
 
-"The eight Atlas views (D101); one to one with AtlasView by name."
+"The eight Atlas views; one to one with AtlasView by name."
 enum AtlasViewId {
   LANDSCAPE
   PROJECT
@@ -1959,14 +1956,14 @@ enum AuthorKind {
   AGENT
 }
 
-"Who holds the truth of a card file (D92): no directory shows it, its file, or the hub."
+"Who holds the truth of a card file: no directory shows it, its file, or the hub."
 enum CardOwner {
   NONE
   FILE
   HUB
 }
 
-"A back-flow conflict's choices (D149): keep the file edit, use the database edit, retire the fact again."
+"A back-flow conflict's choices: keep the file edit, use the database edit, retire the fact again."
 enum ConflictKeep {
   FILE
   DATABASE
@@ -1985,7 +1982,7 @@ enum DirectoryState {
   SWITCHED
 }
 
-"Where a fact of a scope comes from, in table order (D108)."
+"Where a fact of a scope comes from, in table order."
 enum FactGroup {
   OWN
   ORGANISATION
@@ -1999,7 +1996,7 @@ enum FactOrder {
   CARD_ORDER
 }
 
-"A fact's type, from its card's metadata.type (D99); stored as its name."
+"A fact's type, from its card's metadata.type; stored as its name."
 enum FactType {
   USER
   FEEDBACK

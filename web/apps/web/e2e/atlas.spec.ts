@@ -531,7 +531,7 @@ test("the read-only agent session opens an Atlas view and draws it", async ({ br
   const minted = aghub(["site", "signin-link", "--minutes", "30"]);
   test.skip(minted.code !== 0 && /only the owner/.test(minted.stderr), "minting is the elevated owner's: run the smoke from an elevated terminal");
   expect(minted.code, minted.stderr).toBe(0);
-  const link = /"(http:\/\/localhost:\d+\/signin-link\?token=[A-Za-z0-9_-]{43})"/.exec(minted.stdout)?.[1];
+  const link = /^(http:\/\/localhost:\d+\/signin-link\?token=[A-Za-z0-9_-]{43})$/m.exec(minted.stdout)?.[1];
   expect(link, minted.stdout).toBeTruthy();
   const agent = await newContext(browser, info);
   try {

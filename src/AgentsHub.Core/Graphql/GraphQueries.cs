@@ -47,7 +47,7 @@ public sealed class GraphQueries
 
     /// <summary>
     ///     The walk from <paramref name="focus" />; at most 1,000 nodes and 4,000 edges. With <paramref name="asOf" />, rows
-    ///     are read as of that instant (D154; visibility as now) and compared with the current walk.
+    ///     are read as of that instant (visibility as now) and compared with the current walk.
     /// </summary>
     public async Task<GraphWalk> GetGraphWalkAsync(string focus, GraphWalkMode mode, int depth,
         IResolverContext context, [Service] TimeProvider time,
@@ -122,7 +122,7 @@ public sealed class GraphQueries
     }
 
     /// <summary>
-    ///     At most 3 independent paths of at most 6 steps between two nodes (D158), and the other edges among their
+    ///     At most 3 independent paths of at most 6 steps between two nodes, and the other edges among their
     ///     nodes.
     /// </summary>
     public async Task<GraphPaths> GetGraphPathsAsync(string from, string to, IResolverContext context,
@@ -161,7 +161,7 @@ public sealed class GraphQueries
         return NodeAsync(context, node, scope ?? new GraphScopeInput(), ct);
     }
 
-    /// <summary>Nodes whose key ends with the text or whose label equals it, key matches first; at most 50 (D162).</summary>
+    /// <summary>Nodes whose key ends with the text or whose label equals it, key matches first; at most 50.</summary>
     public async Task<GraphSearch> GetGraphSearchAsync(string text, IResolverContext context, CancellationToken ct,
         GraphScopeInput? scope = null)
     {

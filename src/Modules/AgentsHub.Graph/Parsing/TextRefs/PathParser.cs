@@ -31,7 +31,7 @@ public sealed partial class PathParser : IFileOnlyParser
             let raw = m.Groups["path"].Value.TrimEnd('.', ',', ';', ':')
             let key = Key(raw, repo)
             where key is not null
-            select (new NodeDraft(new NodeRef(NodeKinds.File, key), key[(key.LastIndexOf('/') + 1)..]), l.Line));
+            select (new NodeDraft(new NodeRef(NodeKinds.File, key), key[(key.LastIndexOf('/', StringComparison.Ordinal) + 1)..]), l.Line));
     }
 
     [GeneratedRegex(
@@ -49,9 +49,9 @@ public sealed partial class PathParser : IFileOnlyParser
     private static string? Key(string raw, string? repo)
     {
         var p = TextRefScan.NormalizePath(raw);
-        if (p is null || p.Split('/').Any(s => s.EndsWith('.') && s is not ("." or "..")))
+        if (p is null || p.Split('/').Any(s => s.EndsWith('.', StringComparison.Ordinal) && s is not ("." or "..")))
             return null;
-        if (p.StartsWith('/') || (p.Length >= 2 && p[1] == ':'))
+        if (p.StartsWith('/', StringComparison.Ordinal) || (p.Length >= 2 && p[1] == ':'))
             return p;
         return repo is null ? null : TextRefScan.NormalizePath(repo + "/" + p);
     }

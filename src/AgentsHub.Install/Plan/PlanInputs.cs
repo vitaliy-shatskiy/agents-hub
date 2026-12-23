@@ -4,6 +4,6 @@ namespace AgentsHub.Install.Plan;
 public sealed record PlanInputs(
     InstallOptions Options,
     InstallDefaults Defaults,
-    CheckoutFacts Checkout,
+    SourceFacts Source,
     string OwnerSid,
     CommandNames Commands);

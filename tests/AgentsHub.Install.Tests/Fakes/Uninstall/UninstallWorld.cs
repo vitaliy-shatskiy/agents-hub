@@ -5,7 +5,10 @@ using AgentsHub.Install.Machine;
 using AgentsHub.Install.Plan;
 using AgentsHub.Install.Tests.Fakes.Grants;
 using AgentsHub.Install.Tests.Fakes.Plan;
+using AgentsHub.Install.Tests.Fakes.Upgrade;
 using AgentsHub.Install.Uninstall;
+using AgentsHub.Install.Upgrade;
+using AgentsHub.TestSupport;
 
 namespace AgentsHub.Install.Tests.Fakes.Uninstall;
 
@@ -53,6 +56,9 @@ internal sealed class UninstallWorld
 
     public List<string> Asked { get; } = [];
 
+    /// <summary>The owner's Ctrl+C, for a test that presses it.</summary>
+    public CancellationToken Cancelled { get; set; }
+
     /// <summary>The PowerShell command words the golden files froze.</summary>
     public static CommandNames Commands => GoldenMachine.PowerShellCommands;
 
@@ -99,7 +105,7 @@ internal sealed class UninstallWorld
 
     public static UninstallOptions Options(bool removeAccount = false, bool removeData = false, bool keepFlipGrants = false, bool apply = false)
     {
-        return new UninstallOptions(AccountName, DataDir, Queue, HookJournal, removeAccount, removeData, keepFlipGrants, apply);
+        return new UninstallOptions(AccountName, DataDir, DataDir, Queue, HookJournal, removeAccount, removeData, keepFlipGrants, apply);
     }
 
     /// <summary>The hub's answer to <c>aghub memory flipped</c>: this exit for every directory.</summary>
@@ -112,10 +118,11 @@ internal sealed class UninstallWorld
         };
     }
 
-    public Task<VerbRun> RunAsync(UninstallOptions options, int flipExit = 0)
+    public Task<VerbRun> RunAsync(UninstallOptions options, int flipExit = 0, CommandNames? commands = null)
     {
         _before = Fake.Log.Writes.Count;
-        return HubUninstall.RunAsync(Grants.Guard, Commands, Ask(flipExit), options, CancellationToken.None);
+        return FakeClockDrive.DriveAsync(() => HubUninstall.RunAsync(Grants.Guard, commands ?? Commands, Ask(flipExit), options, Cancelled),
+            Fake.Time, SharingRetry.Poll, HubSimulator.MaxTicks);
     }
 
     public IReadOnlyList<string> RunWrites => [.. Fake.Log.Writes.Skip(_before)];

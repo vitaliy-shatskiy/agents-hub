@@ -70,7 +70,7 @@ public sealed class DirectoryMutations
             [.. report.Unreadable.Select(u => $"{u.Path}: {u.Reason}")]);
     }
 
-    /// <summary>The switch (D92, D146): each step is published to <c>directorySwitch</c>; the answer comes after the write pass.</summary>
+    /// <summary>The switch: each step is published to <c>directorySwitch</c>; the answer comes after the write pass.</summary>
     public async Task<MemoryDirectoryNode> SwitchDirectoryAsync([ID("MemoryDirectory")] string id, string grant,
         ClaimsPrincipal user,
         [Service] ISiteChangeContext site, [Service] ITopicEventSender sender, [Service] SwitchProgress progress,
@@ -136,7 +136,7 @@ public sealed class DirectoryMutations
         return await RowAsync(key, context, ct).ConfigureAwait(false);
     }
 
-    /// <summary>Merges a similar pair (D96) behind a fresh passkey for the pair's merge subject; the older fact is kept.</summary>
+    /// <summary>Merges a similar pair behind a fresh passkey for the pair's merge subject; the older fact is kept.</summary>
     public async Task<FactNode> MergeFactsAsync([ID("Fact")] string a, [ID("Fact")] string b, string grant,
         ClaimsPrincipal user,
         [Service] ISiteChangeContext site, FactRowLoader rows, IResolverContext context, CancellationToken ct)

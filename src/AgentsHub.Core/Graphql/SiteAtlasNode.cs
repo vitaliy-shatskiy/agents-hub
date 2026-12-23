@@ -4,9 +4,9 @@ using HotChocolate;
 namespace AgentsHub.Core.Graphql;
 
 /// <summary>
-///     A node of the Atlas (D167): its attribute rows as stored, its source (first row's file and line, else its first
+///     A node of the Atlas: its attribute rows as stored, its source (first row's file and line, else its first
 ///     edge's file),
-///     its source-changed mark (D169), the off feature switch of its module (D177), its hub project keys.
+///     its source-changed mark, the off feature switch of its module, its hub project keys.
 /// </summary>
 [GraphQLName("AtlasNode")]
 public sealed record SiteAtlasNode(

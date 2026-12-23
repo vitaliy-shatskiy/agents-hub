@@ -2,10 +2,13 @@
 import { useState } from "react";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { Badge, Chip } from "./Chip";
 
 describe("Chip", () => {
+  // the token's sheet is not loaded here; a var() with no value computes to no shadow
+  beforeAll(() => document.documentElement.style.setProperty("--border-contrast", "black"));
+
   it("is plain text with an icon and a word, tone class only when not neutral", () => {
     const { container, rerender } = render(<Chip>queued</Chip>);
     const chip = container.querySelector(".ah-chip") as HTMLElement;
@@ -51,7 +54,7 @@ describe("Chip", () => {
     await userEvent.click(button);
     expect(button.getAttribute("aria-pressed")).toBe("true");
     expect(getComputedStyle(check()).visibility).toBe("visible");
-    expect(getComputedStyle(button).boxShadow).toBe("inset 0 0 0 2px var(--border-contrast)");
+    expect(getComputedStyle(button).boxShadow).toBe(`${getComputedStyle(document.documentElement).color} 0px 0px 0px 2px inset`);
     await userEvent.keyboard("{Enter}");
     expect(button.getAttribute("aria-pressed")).toBe("false");
     expect(getComputedStyle(check()).visibility).toBe("hidden");
@@ -74,7 +77,7 @@ describe("Chip", () => {
     expect(button.querySelectorAll("svg")).toHaveLength(1);
     expect(button.querySelector("svg")!.innerHTML).toBe(iconBefore);
     expect(button.querySelector("[data-chip-check]")).toBeNull();
-    expect(getComputedStyle(button).boxShadow).toBe("inset 0 0 0 2px var(--border-contrast)");
+    expect(getComputedStyle(button).boxShadow).toBe(`${getComputedStyle(document.documentElement).color} 0px 0px 0px 2px inset`);
   });
 
   it("the tag variant is the outlined mono capitals", () => {

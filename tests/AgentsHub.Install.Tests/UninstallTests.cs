@@ -23,8 +23,8 @@ public sealed class UninstallTests
         ["apply: stop, delete, source, link, exactly the logged grants"] = ApplyRemovesWhatWasInstalledAsync,
         ["a re-run after the apply changes nothing"] = ApplyRerunChangesNothingAsync,
         ["remove-account: queue, hook journal, rights, profile, user in that order"] = RemoveAccountInOrderAsync,
-        ["a loaded hive remains, the user goes"] = LoadedHiveRemainsAsync,
-        ["after the reboot the profile goes by its folder"] = ProfileAfterRebootByFolderAsync,
+        ["a profile Windows holds until a restart: done, the Windows command named, the user goes"] = HeldProfileNamesTheWindowsCommandAsync,
+        ["the profiles earlier uninstalls left go by their folder"] = EarlierProfilesGoByFolderAsync,
         ["a missing hook journal directory is skipped"] = MissingHookJournalSkippedAsync,
         ["remove-data deletes DataDir; backups outside stay, named"] = RemoveDataKeepsOutsideBackupsAsync,
         ["a remove-data re-run, the registration gone too, is harmless"] = RemoveDataRerunHarmlessAsync,
@@ -187,6 +187,119 @@ public sealed class UninstallTests
         Assert.Equal($"uninstalled: service {Service}; kept: data {DataDir}, backups {OutsideBackup}", run.Lines[^1]);
     }
 
+    [Fact]
+    public async Task Uninstall_PathHoldsEntry_OnlyThatEntryRemoved()
+    {
+        var w = Installed();
+        SetPath(w, $@"%SystemRoot%;{Cli.ToUpperInvariant()}\;C:\a;");
+
+        var dry = await w.RunAsync(Options());
+        Exit(VerbRun.Clean, dry);
+        Assert.Contains($"would remove {Cli} from the machine Path", dry.Lines, StringComparer.Ordinal);
+        Assert.Empty(w.RunWrites);
+
+        var run = await w.RunAsync(Options(removeAccount: true, removeData: true, apply: true));
+
+        Exit(VerbRun.Clean, run);
+        Assert.Equal(new RegistryText(RegistryTextKind.Expandable, @"%SystemRoot%;C:\a;"), w.Fake.Registry.ReadText(MachineEnvironment.Key, "Path"));
+        Assert.Contains($"{Cli} removed from the machine Path", run.Lines, StringComparer.Ordinal);
+        var writes = w.RunWrites.ToList();
+        var path = writes.FindIndex(c => c.StartsWith($"registry write {MachineEnvironment.Key} Path", StringComparison.Ordinal));
+        Assert.True(path >= 0 && path < writes.IndexOf($"service delete {Service}") && path < writes.IndexOf($"link delete {Current}") && path < writes.IndexOf($"file delete-tree {DataDir}"));
+    }
+
+    [Theory]
+    [InlineData("write")]
+    [InlineData("read")]
+    [InlineData("kind")]
+    public async Task Uninstall_PathCannotBeCleaned_RemainsAndDataStays(string failure)
+    {
+        var w = Installed();
+        SetPath(w, $@"C:\a;{Cli}");
+        if (string.Equals(failure, "kind", StringComparison.Ordinal))
+            w.Fake.Registry.Set(MachineEnvironment.Key, "Path", new[] { Cli });
+        else
+            w.Fake.Log.Fail(string.Equals(failure, "read", StringComparison.Ordinal)
+                ? $"registry read {MachineEnvironment.Key} Path"
+                : $@"registry write {MachineEnvironment.Key} Path Expandable C:\a");
+
+        var run = await w.RunAsync(Options(removeAccount: true, removeData: true, apply: true));
+
+        Exit(VerbRun.Remains, run);
+        Assert.Single(run.Lines, l => l.StartsWith($"REMAINS: {Cli} on the machine Path (", StringComparison.Ordinal));
+        Assert.NotNull(w.Fake.Files.Stat(DataDir));
+        Assert.Empty(w.Writes("file delete-tree"));
+        Assert.Null(w.Fake.Accounts.Find(AccountName));
+    }
+
+    /// <summary>A run cut here is found again: the registration still names the data directory.</summary>
+    [Fact]
+    public async Task Uninstall_ServiceNotDeleted_EntryIsOffAndTheRunSaysSo()
+    {
+        var w = Installed();
+        SetPath(w, $@"C:\a;{Cli}");
+        w.Fake.Log.Fail($"service delete {Service}");
+
+        var run = await w.RunAsync(Options(apply: true));
+
+        Exit(VerbRun.Remains, run);
+        Assert.Equal(new RegistryText(RegistryTextKind.Expandable, @"C:\a"), w.Fake.Registry.ReadText(MachineEnvironment.Key, "Path"));
+        Assert.Contains($@"REMAINS: service {Service}, registered but no longer on the machine Path: run this script again with {Cli}\aghub.exe", run.Lines, StringComparer.Ordinal);
+        Assert.StartsWith("FAILED step 'service'", run.Lines[^1], StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData(DataDir, "run this script again;")]
+    [InlineData(@"E:\other", $"run this script again with -DataDir \"{DataDir}\";")]
+    public async Task Uninstall_PathCannotBeCleaned_TheNextRunIsToldADirectoryThatIsNotTheDefault(string defaultDir, string says)
+    {
+        var w = Installed();
+        w.Fake.Registry.Set(MachineEnvironment.Key, "Path", new[] { Cli });
+
+        var run = await w.RunAsync(Options(apply: true) with { DefaultDataDir = defaultDir });
+
+        Assert.Contains(says, Assert.Single(run.Lines, l => l.StartsWith($"REMAINS: {Cli} on the machine Path (", StringComparison.Ordinal)), StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("refused")]
+    [InlineData("failed")]
+    public async Task Uninstall_PathCannotBeCleanedAndTheAccountStepEndsTheRun_PathStillNamed(string kind)
+    {
+        var w = Installed();
+        w.Fake.Registry.Set(MachineEnvironment.Key, "Path", new[] { Cli });
+        if (string.Equals(kind, "refused", StringComparison.Ordinal))
+            w.Fake.Accounts.Add(new LocalAccount(AccountName, GrantWorld.Account, "somebody", true, false));
+        else
+            w.Fake.Log.Fail($"account delete {AccountName}");
+
+        var run = await w.RunAsync(Options(removeAccount: true, apply: true));
+
+        Exit(VerbRun.Remains, run);
+        Assert.Single(run.Lines, l => l.StartsWith($"REMAINS: {Cli} on the machine Path (", StringComparison.Ordinal));
+        Assert.StartsWith("FAILED step '", run.Lines[^1], StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task Uninstall_PathWithoutEntry_NotNamedNotWritten()
+    {
+        var w = Installed();
+        SetPath(w, @"C:\a");
+
+        var dry = await w.RunAsync(Options());
+        var run = await w.RunAsync(Options(apply: true));
+
+        Assert.DoesNotContain(dry.Lines.Concat(run.Lines), l => l.Contains("machine Path", StringComparison.Ordinal));
+        Assert.Empty(w.Writes("registry"));
+    }
+
+    private const string Cli = Current + @"\cli";
+
+    private static void SetPath(Fakes.Uninstall.UninstallWorld w, string text)
+    {
+        w.Fake.Registry.Set(MachineEnvironment.Key, "Path", new RegistryText(RegistryTextKind.Expandable, text));
+    }
+
     /// <summary>An account the installer did not make is not removed, nothing of it touched.</summary>
     [Theory]
     [InlineData("description")]
@@ -209,29 +322,54 @@ public sealed class UninstallTests
         Assert.Empty(w.Writes("account", "acl remove-all"));
     }
 
-    private static async Task LoadedHiveRemainsAsync()
+    private static async Task HeldProfileNamesTheWindowsCommandAsync()
     {
         var w = Installed();
         w.Fake.Accounts.AddProfile(GrantWorld.Account, true);
-        var run = await w.RunAsync(Options(removeAccount: true, apply: true));
-        Exit(VerbRun.Remains, run);
-        Assert.Single(run.Lines, l => l.StartsWith($"REMAINS: profile of {AccountName} (its registry hive is still loaded): reboot", StringComparison.Ordinal));
+        var run = await w.RunAsync(Options(removeAccount: true, removeData: true, apply: true));
+        Exit(VerbRun.Clean, run);
+        // no command of the hub: with the data gone there is none after the restart
+        Assert.Contains($"profile of {AccountName} kept: Windows holds it until the next restart; after the restart, in an administrator PowerShell: " +
+                        $"Get-CimInstance Win32_UserProfile -Filter \"SID='{GrantWorld.Account}'\" | Remove-CimInstance", run.Lines, StringComparer.Ordinal);
         Assert.Contains($"account delete {AccountName}", w.RunWrites, StringComparer.Ordinal);
     }
 
-    private static async Task ProfileAfterRebootByFolderAsync()
+    private static async Task EarlierProfilesGoByFolderAsync()
     {
+        const string earlier = "S-1-5-21-1-2-3-900", someone = "S-1-5-21-1-2-3-901";
         var w = Installed();
         w.Fake.Accounts.AddProfile(GrantWorld.Account, true);
-        await w.RunAsync(Options(removeAccount: true, apply: true));
-        // after the reboot the user is gone: the profile is found by the folder named after it
-        w.Fake.Accounts.AddProfile(AccountName, false);
-        w.Fake.Accounts.AddProfile("someone", false);
+        w.Fake.Accounts.AddProfile(earlier, true);
+        w.Fake.Accounts.AddProfile(someone, false, "someone");
+        var run = await w.RunAsync(Options(removeAccount: true, apply: true));
+        Assert.Contains(run.Lines, l => l.Contains($"-Filter \"SID='{GrantWorld.Account}' OR SID='{earlier}'\"", StringComparison.Ordinal));
+        // after the restart, when the user is gone too
+        w.Fake.Accounts.AddProfile(GrantWorld.Account, false);
+        w.Fake.Accounts.AddProfile(earlier, false);
         var again = await w.RunAsync(Options(removeAccount: true, apply: true));
         Exit(VerbRun.Clean, again);
-        Assert.Equal([$"account delete-profile-folder {AccountName}"], w.RunWrites);
-        Assert.False(w.Fake.Accounts.HasProfile(AccountName));
-        Assert.True(w.Fake.Accounts.HasProfile("someone"));
+        Assert.Equal([$"account delete-profile {GrantWorld.Account}", $"account delete-profile {earlier}"], w.RunWrites);
+        Assert.Contains($"profile of {AccountName} removed", again.Lines, StringComparer.Ordinal);
+        Assert.True(w.Fake.Accounts.HasProfile(someone));
+    }
+
+    [Fact]
+    public async Task RemoveAccount_WindowsRefusesAnEarlierProfile_NamedAndTheRestGoes()
+    {
+        const string earlier = "S-1-5-21-1-2-3-900";
+        var w = Installed();
+        w.Fake.Accounts.AddProfile(earlier, false);
+        w.Fake.Log.Fail($"account delete-profile {earlier}");
+
+        var run = await w.RunAsync(Options(removeAccount: true, removeData: true, apply: true));
+
+        Exit(VerbRun.Remains, run);
+        Assert.Contains($"REMAINS: profile of {AccountName} (injected failure: account delete-profile {earlier}): in an administrator PowerShell: " +
+                        $"Get-CimInstance Win32_UserProfile -Filter \"SID='{earlier}'\" | Remove-CimInstance", run.Lines, StringComparer.Ordinal);
+        Assert.False(w.Fake.Accounts.HasProfile(GrantWorld.Account));
+        Assert.Null(w.Fake.Accounts.Find(AccountName));
+        Assert.Null(w.Fake.Files.Stat(DataDir));
+        Assert.DoesNotContain(run.Lines, l => l.StartsWith("FAILED", StringComparison.Ordinal));
     }
 
     private static async Task MissingHookJournalSkippedAsync()
@@ -263,7 +401,7 @@ public sealed class UninstallTests
         w.Fake.Registry.Set(RegisteredService.Key, "Environment", Array.Empty<string>());
         var again = await w.RunAsync(Options(removeAccount: true, removeData: true, apply: true));
         Exit(VerbRun.Clean, again);
-        Assert.Equal([$"account delete-profile-folder {AccountName}"], w.RunWrites);
+        Assert.Empty(w.RunWrites);
         Assert.Equal($"uninstalled: service {Service}", again.Lines[^1]);
     }
 

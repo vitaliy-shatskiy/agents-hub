@@ -61,7 +61,7 @@ public sealed class EnrollTests(LiveHubFixture hub) : IClassFixture<LiveHubFixtu
         var (exit, stdout, stderr) = await AghubRunner.RunAsync(info);
         Assert.True(exit == 0, stderr);
         Assert.Matches(
-            $"^enroll\\{{url,expires\\}}: \"{Regex.Escape(hub.Origin)}/enroll#[A-Za-z0-9_-]{{43}}\",\"\\d\\d\\.\\d\\d\\.\\d{{4}} \\d\\d:\\d\\d\"\n\\z",
+            $"^{Regex.Escape(hub.Origin)}/enroll#[A-Za-z0-9_-]{{43}}\nWorks once, until \\d\\d\\.\\d\\d\\.\\d{{4}} \\d\\d:\\d\\d\\.\n\\z",
             stdout);
         Assert.Equal(before + 1, hub.Scalar("SELECT count(*) FROM site_EnrollToken"));
     }

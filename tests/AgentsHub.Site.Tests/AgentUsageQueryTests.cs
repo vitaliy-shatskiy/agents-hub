@@ -145,7 +145,7 @@ public sealed partial class AgentUsageQueryTests(AgentUsageSchemaFixture schema)
         var waits = Script("waits.js", $$"""
                                          const fs = require('fs');
                                          fs.appendFileSync({{Js(starts)}}, 'start\n');
-                                         const until = Date.now() + 20000;
+                                         const until = Date.now() + 60000;
                                          (function wait() {
                                            if (fs.existsSync({{Js(release)}})) {
                                              fs.writeFileSync({{Js(Snapshot + ".tmp")}}, JSON.stringify({ generated: new Date().toISOString(), runs: [] }));

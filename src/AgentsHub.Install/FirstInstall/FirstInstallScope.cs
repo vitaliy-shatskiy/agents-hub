@@ -26,7 +26,7 @@ public sealed record FirstInstallScope(string Account, IReadOnlyList<string> Dir
             return form;
         if (GrantPaths.IsDriveRoot(GrantPaths.Full(path)))
             return "a drive root";
-        if (places.ProtectedAndProfiles.FirstOrDefault(p => GrantPaths.IsOrContains(path, p)) is { } place)
+        if (places.ProtectedAndProfiles().FirstOrDefault(p => GrantPaths.IsOrContains(path, p)) is { } place)
             return $"at or above the protected {place}";
         // inside a configured directory, or above one: the outermost of the directories the run made on its way
         return Directories.Any(d => GrantPaths.Overlap(d, path)) ? null : "outside the configured directories";

@@ -69,7 +69,7 @@ public static class ImportVerifier
             Check("closedReason", r.ClosedReason, t.HasClosedReason ? t.ClosedReason : null);
             Check("labels", string.Join(' ', r.Labels.Distinct(StringComparer.Ordinal).Order(StringComparer.Ordinal)),
                 string.Join(' ', t.Labels.Order(StringComparer.Ordinal)));
-            var key = t.DisplayId[..t.DisplayId.LastIndexOf('-')];
+            var key = t.DisplayId[..t.DisplayId.LastIndexOf('-', StringComparison.Ordinal)];
             Check("links", Links(r.Links.Select(l => (l.Type, $"{key}-{Number(l.ToNumber)}"))),
                 Links(item.Links.Select(l => (l.Type, l.To))));
             var notes = item.Notes.Select(n => n.Text).ToList();

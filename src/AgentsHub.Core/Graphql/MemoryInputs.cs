@@ -10,7 +10,7 @@ using HotChocolate.Types.Relay;
 namespace AgentsHub.Core.Graphql;
 
 /// <summary>
-///     Whose facts a read sees (D144): a project's, an organisation's, or - neither named - the personal ones only.
+///     Whose facts a read sees: a project's, an organisation's, or - neither named - the personal ones only.
 ///     Never both.
 /// </summary>
 [GraphQLName("FactScopeInput")]

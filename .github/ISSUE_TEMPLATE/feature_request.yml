@@ -1,0 +1,21 @@
+name: Feature request
+description: Something Agents Hub should do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Agents Hub serves one person on one Windows PC. [What it is for, and what is planned](https://github.com/vitaliy-shatskiy/agents-hub/blob/main/docs/spec.md) is in the spec.
+        This page is public: leave out the names and texts of your own projects.
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What you or your agent do today, and why it is awkward. The problem, not the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you have in mind
+      description: Optional. If it adds a command, a screen or a setting, say which.

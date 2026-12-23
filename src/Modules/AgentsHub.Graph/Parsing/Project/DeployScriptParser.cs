@@ -46,7 +46,7 @@ public sealed class DeployScriptParser(ProjectSetup setup) : IGraphParser
 
         int? LineOf(DeployFact f)
         {
-            var i = f.Src.LastIndexOf(':');
+            var i = f.Src.LastIndexOf(':', StringComparison.Ordinal);
             return i > 0 && f.Src[..i] == d.File &&
                    int.TryParse(f.Src[(i + 1)..], CultureInfo.InvariantCulture, out var n)
                 ? n

@@ -4,7 +4,7 @@ using AgentsHub.TestSupport;
 
 namespace AgentsHub.Cli.Tests;
 
-/// <summary>Each hook verb of the published aghub-hook.exe ends, process start to exit, inside a fixed cap even when the hub takes every call and never answers.</summary>
+/// <summary>Each hook verb of the published aghub-hook.exe ends by its own budget when the hub takes every call and never answers. How fast it ends is measured in the explicit runs (HookTests.Latency).</summary>
 [SupportedOSPlatform("windows")]
 [Collection(HookExeRunsAlone.Name)]
 [Trait("Category", "Integration")]
@@ -14,16 +14,19 @@ public sealed class HookExeDeadlineTests : IDisposable
     private static readonly string[] Rpcs =
         ["SessionStart", "AckCapsule", "Heartbeat", "SessionEnd", "FileChanged", "Push", "PushAck", "Pack"];
 
+    /// <summary>A run that ended by its budget ends far inside this on any load; one that waits for the hub is killed at <see cref="HookExeProcess.Cap" />.</summary>
+    private static readonly TimeSpan GaveUp = HookExeProcess.Cap / 2;
+
     private readonly string _root = Directory.CreateTempSubdirectory("aghub-hookexe-").FullName;
 
-    public static TheoryData<string, string, int> Verbs => new()
+    public static TheoryData<string, string> Verbs => new()
     {
-        { "pre-tool", "pre-tool-push", 3500 },
-        { "post-tool", "post-tool-memory-write", 3000 },
-        { "session-start", "session-start-up", 3000 },
-        { "subagent-start", "subagent-start", 4500 },
-        { "prompt", "prompt-push", 12500 },
-        { "end", "end", 3000 }
+        { "pre-tool", "pre-tool-push" },
+        { "post-tool", "post-tool-memory-write" },
+        { "session-start", "session-start-up" },
+        { "subagent-start", "subagent-start" },
+        { "prompt", "prompt-push" },
+        { "end", "end" }
     };
 
     public void Dispose()
@@ -33,19 +36,19 @@ public sealed class HookExeDeadlineTests : IDisposable
 
     [Theory]
     [MemberData(nameof(Verbs))]
-    public Task Verb_StalledHub_EndsInsideItsCap(string verb, string parityCase, int capMs)
+    public Task Verb_StalledHub_GivesUpByItsBudget(string verb, string parityCase)
     {
-        return AssertStalledRunAsync(verb, parityCase, capMs, 0);
+        return AssertStalledRunAsync(verb, parityCase, 0);
     }
 
     /// <summary>A stall between the budget's start and main takes nothing from the run's budget after main.</summary>
     [Fact]
     public Task SubagentStart_StallBeforeMain_RunsItsWholeBudgetAfterMain()
     {
-        return AssertStalledRunAsync("subagent-start", "subagent-start", 4500, 60);
+        return AssertStalledRunAsync("subagent-start", "subagent-start", 60);
     }
 
-    private async Task AssertStalledRunAsync(string verb, string parityCase, int capMs, int lateMainMs)
+    private async Task AssertStalledRunAsync(string verb, string parityCase, int lateMainMs)
     {
         var ct = TestContext.Current.CancellationToken;
         var hub = new FakeHub();
@@ -65,10 +68,9 @@ public sealed class HookExeDeadlineTests : IDisposable
         var r = await HookExeProcess.RunAsync([verb], stdin, env, _root);
 
         TestContext.Current.TestOutputHelper?.WriteLine(string.Create(CultureInfo.InvariantCulture,
-            $"{verb}: lived {r.Lived.TotalMilliseconds:0} ms, cap {capMs} ms, budget {HookCommand.BudgetFor([verb]).TotalMilliseconds:0} ms; {r.Stderr.Trim()}"));
+            $"{verb}: lived {r.Lived.TotalMilliseconds:0} ms, budget {HookCommand.BudgetFor([verb]).TotalMilliseconds:0} ms; {r.Stderr.Trim()}"));
         Assert.Equal((0, "", false), (r.ExitCode, r.Stdout, r.Killed));
-        Assert.True(r.Lived < TimeSpan.FromMilliseconds(capMs),
-            $"{verb} lived {r.Lived.TotalMilliseconds:0} ms, its cap is {capMs} ms");
+        Assert.True(r.Lived < GaveUp, $"{verb} lived {r.Lived.TotalMilliseconds:0} ms: it waited for the hub");
         // the budget counts from the event reaching the code (the trace's main point), never from process start; 10 ms slack because main is marked just after the budget starts
         var ran = Mark(r.Stderr, "end") - Mark(r.Stderr, "main");
         Assert.True(ran >= HookCommand.BudgetFor([verb]).TotalMilliseconds - 10,

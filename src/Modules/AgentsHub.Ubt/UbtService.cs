@@ -816,7 +816,7 @@ public sealed partial class UbtService : IUbtService
         var wanted = new HashSet<(string Key, long Number)>();
         foreach (var id in displayIds)
         {
-            var dash = id.LastIndexOf('-');
+            var dash = id.LastIndexOf('-', StringComparison.Ordinal);
             if (dash > 0 &&
                 long.TryParse(id.AsSpan(dash + 1), NumberStyles.None, CultureInfo.InvariantCulture, out var n) && n > 0)
                 wanted.Add((id[..dash], n));

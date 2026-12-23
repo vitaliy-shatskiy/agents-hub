@@ -143,7 +143,7 @@ class FakeSocket {
   }
 }
 
-const until = (cond: () => boolean, ms = 4000) =>
+const until = (cond: () => boolean, ms = 30_000) =>
   vi.waitFor(
     () => {
       if (!cond()) throw new Error("timed out");

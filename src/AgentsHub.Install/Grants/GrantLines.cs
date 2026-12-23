@@ -75,7 +75,7 @@ public static class GrantLines
     {
         ArgumentNullException.ThrowIfNull(plan);
         return plan.Action == GrantAction.Grant
-            ? $@"grant read and execute to the owner's user: {plan.Line}   # D183: aghub runs non-elevated; never on {Path.GetDirectoryName(plan.Path)} itself, data\, secrets\ or the backups; logged like the others"
+            ? $@"grant read and execute to the owner's user: {plan.Line}   # aghub runs non-elevated; never on {Path.GetDirectoryName(plan.Path)} itself, data\, secrets\ or the backups; logged like the others"
             : OwnerBin(plan);
     }
 

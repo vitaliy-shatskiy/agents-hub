@@ -37,6 +37,21 @@ public sealed class HookExeTests : IDisposable
         TempDirs.DeleteTree(_root);
     }
 
+    /// <summary>On a loaded machine the budget can end a run before it reached the hub; that run proves nothing and is made again.</summary>
+    private async Task<HookExeResult> RunToThePushAsync(string pipeName)
+    {
+        for (var attempt = 1; attempt <= 20; attempt++)
+        {
+            if (Directory.Exists(Path.Combine(_root, "AgentsHub")))
+                File.Delete(Path.Combine(_root, "AgentsHub", HookCommand.CutLogFile));
+            var run = await HookExeProcess.RunAsync(["pre-tool"], PreTool, HookExeProcess.Env(_hub, pipeName), _root);
+            if (Rpcs().Length > 0)
+                return run;
+        }
+
+        throw new InvalidOperationException("no hook run reached the hub within its budget");
+    }
+
     [Fact]
     public void Exe_IsNativeAot_NotAManagedApphost()
     {
@@ -80,7 +95,7 @@ public sealed class HookExeTests : IDisposable
         _hub.Stalls.Add("Push");
         await using var pipe = await StartAsync();
 
-        var r = await HookExeProcess.RunAsync(["pre-tool"], PreTool, HookExeProcess.Env(_hub, pipe.PipeName), _root);
+        var r = await RunToThePushAsync(pipe.PipeName);
 
         Assert.Equal((0, "", false), (r.ExitCode, r.Stdout, r.Killed));
         Assert.Equal(["Push"], Rpcs());
@@ -95,7 +110,7 @@ public sealed class HookExeTests : IDisposable
         _hub.Delays["Push"] = HookCommand.PreToolBudget + TimeSpan.FromSeconds(1);
         await using var pipe = await StartAsync();
 
-        var r = await HookExeProcess.RunAsync(["pre-tool"], PreTool, HookExeProcess.Env(_hub, pipe.PipeName), _root);
+        var r = await RunToThePushAsync(pipe.PipeName);
 
         Assert.Equal((0, "", false), (r.ExitCode, r.Stdout, r.Killed));
         Assert.Equal(["Push"], Rpcs());

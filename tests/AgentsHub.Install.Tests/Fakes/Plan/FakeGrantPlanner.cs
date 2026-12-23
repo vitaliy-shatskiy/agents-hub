@@ -49,7 +49,7 @@ internal sealed class FakeGrantPlanner : IGrantPlanner
 
     private static string LinkWhy(string name, int root)
     {
-        return $"link {name} in memory root {root}: the import follows it (D100)";
+        return $"link {name} in memory root {root}: the import follows it";
     }
 
     private static string Covered(string root)
@@ -88,7 +88,7 @@ internal sealed class FakeGrantPlanner : IGrantPlanner
         if (o.EcoFlagPath.Length > 0)
             lines.Add(GrantLines.Eco(new EcoFolderPlan(Path.GetDirectoryName(o.EcoFlagPath), o.EcoFlagPath, EcoFolderAction.Present, null), request.Commands));
         lines.Add(GrantLines.OwnerBin(Present(o.BinRoot, GrantSpec.TreeExecute, o.OwnerSid,
-            "D183: aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)",
+            "aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)",
             "the owner's user has read and execute by his own entry already")));
         return lines;
     }

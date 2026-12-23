@@ -88,7 +88,7 @@ public static class FactVerbs
         var kind = new Option<string>("--kind")
         {
             Description =
-                "A finer kind, lower-kebab (D99); standing = a preference every session capsule that sees the fact shows first"
+                "A finer kind, lower-kebab; standing = a preference every session capsule that sees the fact shows first"
         };
         var card = new Option<string>("--card")
         { Description = "A card slug or real path the fact joins as its last fact (none: a fact in no file)" };
@@ -301,11 +301,7 @@ public static class FactVerbs
         var kind = new Option<string>("--kind") { Description = "Only facts of this kind, e.g. standing" };
         var limit = new Option<int>("--limit")
         { Description = $"Rows to show, 1 to {MaxLimit} (default 50)", DefaultValueFactory = _ => 50 };
-        limit.Validators.Add(r =>
-        {
-            if (r.GetValueOrDefault<int>() is var n && (n < 1 || n > MaxLimit))
-                r.AddError($"--limit must be 1 to {MaxLimit}, not {n}");
-        });
+        limit.UpTo(MaxLimit);
         var after = new Option<string>("--after") { Description = "Start after this fact (paging): F-12" };
         var command = new Command("list", "Facts by id, bounded and paged")
             { project, org, type, stale, aged, retired, card, kind, limit, after };

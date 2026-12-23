@@ -13,6 +13,9 @@ public partial class HookTests
 {
     private const int LatencyRuns = 200;
 
+    /// <summary>A hook that gave up by its budget ends far inside this on any load; one that waited for its call takes <see cref="TestTimeouts.Hang" />.</summary>
+    private static readonly TimeSpan GaveUp = TestTimeouts.Hang / 2;
+
     /// <summary>The Windows power plan "Power saver": runs under it measure the plan, not the hook.</summary>
     private const string PowerSaverScheme = "a1841308-3541-4fab-bc81-f71556f20b4a";
 

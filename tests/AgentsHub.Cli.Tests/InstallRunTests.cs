@@ -9,7 +9,7 @@ using AgentsHub.Install.Tests.Fakes;
 
 namespace AgentsHub.Cli.Tests;
 
-public sealed class InstallRunTests
+public sealed partial class InstallRunTests
 {
     private const string Journal = @"C:\ProgramData\AgentsHub\install\first-install.json";
     private const string LockPath = @"C:\ProgramData\AgentsHub.install.lock";
@@ -17,7 +17,7 @@ public sealed class InstallRunTests
     private const string Image = @"C:\ProgramData\AgentsHub\bin\v1\AgentsHub.Core.exe";
     private static readonly DateTimeOffset OtherStarted = new(2026, 12, 21, 11, 0, 0, TimeSpan.Zero);
 
-    private static readonly Dictionary<string, string?> Environment = new(StringComparer.Ordinal)
+    private readonly Dictionary<string, string?> _environment = new(StringComparer.Ordinal)
     {
         ["ProgramData"] = @"C:\ProgramData", ["USERPROFILE"] = @"C:\Users\owner", ["LOCALAPPDATA"] = @"C:\Users\owner\AppData\Local",
         ["SystemRoot"] = @"C:\Windows", ["ProgramFiles"] = @"C:\Program Files", ["ProgramFiles(x86)"] = @"C:\Program Files (x86)", ["PATH"] = "",
@@ -131,9 +131,25 @@ public sealed class InstallRunTests
         Assert.NotNull(_fake.Files.Stat(@"C:\Hub\hub.db"));
     }
 
+    [Fact]
+    public async Task Uninstall_PathCannotBeCleanedDataDirNotTheDefault_RemainsNamesDataDir()
+    {
+        Registered(@"Hub__DataPath=D:\Agents Hub\data\hub.db");
+        _fake.Registry.Set(MachineEnvironment.Key, "Path", 7);
+
+        var run = await ServiceRuns.UninstallAsync(Context(), new InstallOptions { Apply = true }, Ct);
+
+        Assert.Equal(1, run.Exit);
+        Assert.Contains("--data-dir \"D:\\Agents Hub\"", Assert.Single(run.Lines, l => l.StartsWith("REMAINS: ", StringComparison.Ordinal)), StringComparison.Ordinal);
+    }
+
     private InstallContext Context()
     {
-        var host = new CliHost(TextWriter.Null, TextWriter.Null, name => Environment.GetValueOrDefault(name), Repo,
+        var host = new CliHost(TextWriter.Null, TextWriter.Null, name =>
+            {
+                _asked.Add(name);
+                return _environment.GetValueOrDefault(name);
+            }, Repo,
             () => throw new InvalidOperationException("an install verb never calls the hub"));
         return InstallContext.Of(_fake.Machine, host);
     }

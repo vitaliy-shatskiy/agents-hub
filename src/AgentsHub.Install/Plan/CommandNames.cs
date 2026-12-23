@@ -12,12 +12,12 @@ public sealed record CommandNames(string Install, string Uninstall, string Resta
     public string Apply => Flag("Apply");
 
     /// <summary>The last word of <see cref="FlipRevoke" />, for naming it a second time.</summary>
-    public string FlipRevokeShort => FlipRevoke[(FlipRevoke.LastIndexOf(' ') + 1)..];
+    public string FlipRevokeShort => FlipRevoke[(FlipRevoke.LastIndexOf(' ', StringComparison.Ordinal) + 1)..];
 
     /// <summary>The option with the installer it belongs to (<c>aghub install --backup-dir</c>).</summary>
     public string InstallFlag(string name)
     {
-        var installer = FlipRevoke.LastIndexOf(' ') is > 0 and var at ? FlipRevoke[..at] : FlipRevoke;
+        var installer = FlipRevoke.LastIndexOf(' ', StringComparison.Ordinal) is > 0 and var at ? FlipRevoke[..at] : FlipRevoke;
         return $"{installer} {Flag(name)}";
     }
 

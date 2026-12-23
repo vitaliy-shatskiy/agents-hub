@@ -513,7 +513,7 @@ public sealed partial class SessionService : ISessionService
 
     private static long Number(string displayId)
     {
-        return long.Parse(displayId.AsSpan(displayId.LastIndexOf('-') + 1), CultureInfo.InvariantCulture);
+        return long.Parse(displayId.AsSpan(displayId.LastIndexOf('-', StringComparison.Ordinal) + 1), CultureInfo.InvariantCulture);
     }
 
     private static string TaskRefText(long taskId)

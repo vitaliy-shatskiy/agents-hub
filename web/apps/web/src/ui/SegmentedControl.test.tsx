@@ -49,13 +49,16 @@ describe("SegmentedControl", () => {
   });
 
   it("the chosen segment is outlined, not only tinted", async () => {
+    // the token's sheet is not loaded here; a var() with no value computes to no shadow
+    document.documentElement.style.setProperty("--border-contrast", "black");
+    document.documentElement.style.color = "black"; // read back as the computed colour the outline must have
     render(<Harness />);
     const shadow = (name: string) => getComputedStyle(screen.getByRole("radio", { name })).boxShadow;
-    expect(shadow("All")).toBe("inset 0 0 0 1px var(--border-contrast)");
-    expect(shadow("Work")).toBe("");
+    expect(shadow("All")).toBe(`${getComputedStyle(document.documentElement).color} 0px 0px 0px 1px inset`);
+    expect(shadow("Work")).not.toContain("inset");
     await userEvent.click(screen.getByRole("radio", { name: "Work" }));
-    expect(shadow("Work")).toBe("inset 0 0 0 1px var(--border-contrast)");
-    expect(shadow("All")).toBe("");
+    expect(shadow("Work")).toBe(`${getComputedStyle(document.documentElement).color} 0px 0px 0px 1px inset`);
+    expect(shadow("All")).not.toContain("inset");
   });
 
   it("a click chooses; a shortcut key is the tooltip and aria-keyshortcuts", async () => {

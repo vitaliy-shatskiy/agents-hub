@@ -32,6 +32,18 @@ public sealed class SchemaExportTests : IDisposable
             await File.ReadAllBytesAsync(output, TestContext.Current.CancellationToken));
     }
 
+    // catches: a decision number in a doc comment, which the schema publishes as a description
+    [Fact]
+    public async Task Schema_NoDescription_NamesADecision()
+    {
+        var output = Path.Combine(_tmp, "agentshub.graphql");
+        Assert.Equal(0, await Program.Main(["schema", "export", "--output", output]));
+        var lines = await File.ReadAllLinesAsync(output, TestContext.Current.CancellationToken);
+
+        Assert.NotEmpty(lines);
+        Assert.DoesNotContain(lines, l => Regex.IsMatch(l, @"\bD\d{2,3}\b", RegexOptions.None, TimeSpan.FromSeconds(10)));
+    }
+
     // catches: a type Relay cannot normalise - an `id` field outside a Node type (Relay takes any `id` as the global data id, so a numeric
     // id of one type collides with another's), or a PageInfo without the fields Relay's @connection requires
     [Fact]

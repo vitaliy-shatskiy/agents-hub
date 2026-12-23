@@ -66,7 +66,7 @@ public sealed class GitTestContainer : IDisposable
 
     public static GitProcess Process(string? git, string? scratchRoot, TimeSpan? timeout = null)
     {
-        return new GitProcess(new GitOptions(git, scratchRoot), Name, timeout);
+        return new GitProcess(new GitOptions(git, scratchRoot), Name, timeout ?? TestTimeouts.Hang);
     }
 
     /// <summary>Grants read of the repository's <c>.git</c> only, never the working tree. Windows only.</summary>

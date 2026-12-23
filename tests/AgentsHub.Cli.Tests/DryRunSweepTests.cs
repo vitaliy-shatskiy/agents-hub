@@ -1,12 +1,13 @@
 using System.CommandLine;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using AgentsHub.TestSupport;
 using Grpc.Core;
 
 namespace AgentsHub.Cli.Tests;
 
 /// <summary>Every verb of the command tree is classified: read only, a dry run without <c>--write</c>, or written at once by design. A new verb fails until it is added here.</summary>
-public sealed class DryRunSweepTests : IDisposable
+public sealed partial class DryRunSweepTests : IDisposable
 {
     public enum Kind
     {
@@ -44,16 +45,16 @@ public sealed class DryRunSweepTests : IDisposable
         ["perf"] = Kind.Read,
         ["install"] = Kind.Installer, ["install uninstall"] = Kind.Installer, ["install restart"] = Kind.WritesAtOnce,
         ["install flip-grant"] = Kind.Installer, ["install flip-revoke"] = Kind.Installer, ["install restore-access"] = Kind.Installer,
-        ["install flip-accept"] = Kind.Installer,
+        ["install flip-accept"] = Kind.Installer, ["install package"] = Kind.WritesAtOnce,
         // a write with no --write: git hooks call it unattended, so a dry run would refresh nothing; never queued offline
         ["atlas refresh"] = Kind.WritesAtOnce,
         ["hook session-start"] = Kind.Hook, ["hook prompt"] = Kind.Hook, ["hook pre-tool"] = Kind.Hook,
         ["hook post-tool"] = Kind.Hook, ["hook end"] = Kind.Hook, ["hook subagent-start"] = Kind.Hook
     };
 
-    /// <summary>Dry-run verbs whose tests need fixtures of their own, and <c>install restart</c>, which writes the machine at once.</summary>
+    /// <summary>Dry-run verbs whose tests need fixtures of their own, <c>install restart</c>, which writes the machine at once, and <c>install package</c>, which builds.</summary>
     private static readonly HashSet<string> RunElsewhere =
-        ["atlas push", "fact backfill-checks", "install restart"];
+        ["atlas push", "fact backfill-checks", "install restart", "install package"];
 
     public static readonly TheoryData<string> DryRunLines =
     [
@@ -136,6 +137,31 @@ public sealed class DryRunSweepTests : IDisposable
             }
         }
     }
+
+    // a decision number names a design note a user of the command has never seen
+    [Fact]
+    public void Tree_NoHelpText_NamesADecision()
+    {
+        var hub = new FakeHub();
+        var tree = Aghub.Tree(new CliHost(TextWriter.Null, TextWriter.Null, _ => null, FakeHub.Repo, () => hub));
+
+        var texts = Texts(tree, tree.Name).ToList();
+
+        Assert.True(texts.Count > Verbs.Count, "the walk read fewer texts than there are verbs");
+        Assert.DoesNotContain(texts, t => DecisionNumber().IsMatch(t));
+    }
+
+    /// <summary>Every description below <paramref name="command" />, each after the path it stands at.</summary>
+    private static IEnumerable<string> Texts(Command command, string path)
+    {
+        return command.Options.Cast<Symbol>().Concat(command.Arguments)
+            .Select(s => $"{path} {s.Name}: {s.Description}")
+            .Prepend($"{path}: {command.Description}")
+            .Concat(command.Subcommands.SelectMany(c => Texts(c, $"{path} {c.Name}")));
+    }
+
+    [GeneratedRegex(@"\bD\d{2,3}\b", RegexOptions.NonBacktracking)]
+    private static partial Regex DecisionNumber();
 
     [Fact]
     public void EveryWritingVerb_HasARunBelow()

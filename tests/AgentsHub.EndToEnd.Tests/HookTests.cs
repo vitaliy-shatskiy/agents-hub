@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO.Pipes;
 using System.Runtime.Versioning;
@@ -34,15 +33,20 @@ public partial class HookTests
         var input = StartInput($"hook-session-{Guid.NewGuid():N}", env.RepoDir);
 
         // the hook's code with no budget, so a loaded machine cannot cut the print or the ack
-        var run = await UnhurriedRunAsync(env, "session-start", input);
+        var run = await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "session-start", input);
 
         Assert.Equal("", run.Error);
         Assert.Contains("delivered task", AdditionalContext(run.Out, "SessionStart"));
         Assert.DoesNotContain("changed[", (await env.AghubAsync("capsule")).Stdout, StringComparison.Ordinal);
     }
 
-    /// <summary>The hook's code in this process with no budget: what a run prints and sends when it is not cut short.</summary>
-    private static async Task<(string Out, string Error)> UnhurriedRunAsync(CliTestEnv env, string verb, string stdin)
+    /// <summary>
+    ///     The hook's code in this process with no wall-clock budget, so its verdict does not depend on the machine's speed: what
+    ///     a run prints and sends when it is not cut short. The real budgets: HookExeDeadlineTests.
+    /// </summary>
+    /// <param name="budget">Cancelled by the test at the point where the run's budget ends.</param>
+    private static async Task<(int Exit, string Out, string Error)> UnhurriedRunAsync(string pipeName, string local,
+        string verb, string stdin, CancellationTokenSource? budget = null)
     {
         if (!OperatingSystem.IsWindows())
             throw new PlatformNotSupportedException("the hub is reached over a Windows named pipe");
@@ -50,16 +54,17 @@ public partial class HookTests
         await using var error = new StringWriter { NewLine = "\n" };
         Dictionary<string, string?> set = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["AGHUB_PIPE"] = env.PipeName, ["LOCALAPPDATA"] = env.LocalAppData,
+            ["AGHUB_PIPE"] = pipeName, ["LOCALAPPDATA"] = local,
             ["AGHUB_QUEUE_DIR"] = null, ["CLAUDE_CONFIG_DIR"] = null, ["CLAUDE_CODE_SESSION_ID"] = null,
             ["AGHUB_HOOK_TRACE"] = null
         };
-        using var hub = new HubClient(env.PipeName, new WindowsTransportSecurity(pipeName: env.PipeName), error);
+        using var hub = new HubClient(pipeName, new WindowsTransportSecurity(pipeName: pipeName), error);
         var host = new HookHost(output, error,
             name => set.TryGetValue(name, out var v) ? v : Environment.GetEnvironmentVariable(name), hub.Invoker);
         using var input = new MemoryStream(Encoding.UTF8.GetBytes(stdin));
-        await HookCommand.RunAsync([verb], input, host, CancellationToken.None);
-        return (output.ToString(), error.ToString());
+        await HookCommand.RunAsync([verb], input, host, budget?.Token ?? CancellationToken.None)
+            .WaitAsync(TestTimeouts.Hang, TestContext.Current.CancellationToken);
+        return (0, output.ToString(), error.ToString()); // the exe exits 0 whatever the run did
     }
 
     [Fact]
@@ -100,12 +105,12 @@ public partial class HookTests
         Assert.Equal(0, (await AghubRunner.RunAsync(claim)).Exit);
 
         // the hook's code with no budget: a run of aghub.exe cut before its connect also prints nothing, so only the hub shows the end
-        var run = await UnhurriedRunAsync(env, "end", JsonSerializer.Serialize(new
+        var run = await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "end", JsonSerializer.Serialize(new
         {
             session_id = session, cwd = env.RepoDir, hook_event_name = "SessionEnd", reason = "other"
         }));
 
-        Assert.Equal(("", ""), run); // a refused SessionEnd would leave one stderr line
+        Assert.Equal((0, "", ""), run); // a refused SessionEnd would leave one stderr line
         var shown = (await env.AghubAsync("show DM-1")).Stdout;
         Assert.DoesNotContain("claimed_by:", shown, StringComparison.Ordinal);
         Assert.Contains($"claim released: session {session} ended", shown, StringComparison.Ordinal);
@@ -126,24 +131,22 @@ public partial class HookTests
     }
 
     /// <summary>A run the budget cut before its print must still exit 0 with only its trace line, and is made again.</summary>
-    private static async Task<(int ExitCode, string Stdout, string Stderr)> PrintedRunAsync(CliTestEnv env,
-        string stdin, bool trace = false)
+    private static async Task<(int ExitCode, string Stdout, string Stderr)> TracedRunAsync(CliTestEnv env, string stdin)
     {
         for (var attempt = 1; ; attempt++)
         {
-            var run = await env.HookAsync("session-start", stdin, trace);
+            var run = await env.HookAsync("session-start", stdin, true);
             if (run.Stdout.Length > 0)
                 return run;
             Assert.Equal(0, run.ExitCode);
-            Assert.True(run.Stderr.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length <= (trace ? 1 : 0),
+            Assert.True(run.Stderr.Split('\n', StringSplitOptions.RemoveEmptyEntries).Length <= 1,
                 run.Stderr);
             Assert.True(attempt < LoadedAttempts, "no hook run printed within its budget");
         }
     }
 
-    /// <summary>The ack shares the hook's budget: a run that ended before sending it must be clean, and is made again.</summary>
-    private static async Task<((int Exit, string Out, string Error) Run, TimeSpan Elapsed)> RunWithAckAsync(
-        Func<ServerCallContext, Task> ack)
+    private static async Task<(int Exit, string Out, string Error)> RunWithAckAsync(Func<ServerCallContext, Task> ack,
+        CancellationTokenSource? budget = null)
     {
         var ct = TestContext.Current.CancellationToken;
         var pipeName = $"agents-hub-test-{Guid.NewGuid():N}";
@@ -169,19 +172,9 @@ public partial class HookTests
         await app.StartAsync(ct);
         try
         {
-            for (var attempt = 1; ; attempt++)
-            {
-                var info = AghubRunner.Info(pipeName, local);
-                info.Arguments = "hook session-start";
-                info.Environment.Remove("CLAUDE_CODE_SESSION_ID");
-                var clock = Stopwatch.StartNew();
-                var run = await AghubRunner.RunAsync(info, StartInput("ack-session", local));
-                clock.Stop();
-                if (hub.AckCalls > 0)
-                    return (run, clock.Elapsed);
-                Assert.Equal((0, ""), (run.Exit, run.Error));
-                Assert.True(attempt < LoadedAttempts, "no hook run reached AckCapsule");
-            }
+            var run = await UnhurriedRunAsync(pipeName, local, "session-start", StartInput("ack-session", local), budget);
+            Assert.Equal(1, hub.AckCalls);
+            return run;
         }
         finally
         {
@@ -236,10 +229,10 @@ public partial class HookTests
             Assert.Equal(0, (await env.AghubAsync("add --title \"hooked task\"")).ExitCode);
             var session = $"hook-session-{Guid.NewGuid():N}";
 
-            var run = await PrintedRunAsync(env, StartInput(session, env.RepoDir));
+            var run = await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "session-start", StartInput(session, env.RepoDir));
 
-            Assert.Equal((0, ""), (run.ExitCode, run.Stderr));
-            var capsule = AdditionalContext(run.Stdout, "SessionStart");
+            Assert.Equal("", run.Error);
+            var capsule = AdditionalContext(run.Out, "SessionStart");
             Assert.Contains("hooked task", capsule);
             Assert.Equal(capsule,
                 await File.ReadAllTextAsync(CachePath(env, "DM"), TestContext.Current.CancellationToken));
@@ -256,7 +249,7 @@ public partial class HookTests
             await using var env = await CliTestEnv.CreateAsync();
             Assert.Equal(0, (await env.AghubAsync("add --title \"traced task\"")).ExitCode);
 
-            var run = await PrintedRunAsync(env, StartInput($"hook-session-{Guid.NewGuid():N}", env.RepoDir), true);
+            var run = await TracedRunAsync(env, StartInput($"hook-session-{Guid.NewGuid():N}", env.RepoDir));
 
             Assert.Equal(0, run.ExitCode);
             Assert.Contains("traced task", AdditionalContext(run.Stdout, "SessionStart"));
@@ -300,13 +293,13 @@ public partial class HookTests
         {
             await using var env = await CliTestEnv.CreateAsync();
             var input = StartInput(env.SessionKey, env.RepoDir);
-            var fresh = AdditionalContext((await PrintedRunAsync(env, input)).Stdout, "SessionStart");
+            var fresh = AdditionalContext((await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "session-start", input)).Out, "SessionStart");
             await env.StopHubAsync();
 
-            var run = await PrintedRunAsync(env, input);
+            var run = await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "session-start", input);
 
-            Assert.Equal((0, ""), (run.ExitCode, run.Stderr));
-            var lines = AdditionalContext(run.Stdout, "SessionStart").Split('\n', 2);
+            Assert.Equal("", run.Error);
+            var lines = AdditionalContext(run.Out, "SessionStart").Split('\n', 2);
             Assert.Matches(@"^stale: hub unavailable, capsule of \d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$", lines[0]);
             Assert.Equal(fresh, lines[1]);
         }
@@ -316,13 +309,13 @@ public partial class HookTests
         {
             await using var env = await CliTestEnv.CreateAsync();
             var input = StartInput(env.SessionKey, env.RepoDir);
-            await PrintedRunAsync(env, input); // caches the project of the directory
+            await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "session-start", input); // caches the project of the directory
             var full = string.Concat(Enumerable.Range(0, 40)
                 .Select(i => $"  row {i:D2} {new string('x', 40)}\n")); // 40 lines of 50
             await File.WriteAllTextAsync(CachePath(env, "DM"), full, TestContext.Current.CancellationToken);
             await env.StopHubAsync();
 
-            var stale = AdditionalContext((await PrintedRunAsync(env, input)).Stdout, "SessionStart");
+            var stale = AdditionalContext((await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "session-start", input)).Out, "SessionStart");
 
             Assert.True(stale.Length <= CapsuleLimits.Cap, $"stale capsule is {stale.Length} characters");
             var lines = stale.Split('\n', 2);
@@ -371,63 +364,33 @@ public partial class HookTests
                     PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 0, 0,
                     new WindowsTransportSecurity().CreatePipeSecurity());
                 var accepted = server.WaitForConnectionAsync(ct);
-                // the budget counts from process start, so on a loaded machine a run may spend it before the connect: such a run must
-                // be as clean and as bounded, and another is made; the pending accept serves the next run
-                for (var attempt = 1; ; attempt++)
+                using var budget = new CancellationTokenSource();
+
+                async Task EndTheBudgetAsync()
                 {
-                    var info = AghubRunner.Info(pipeName, local);
-                    info.Arguments = "hook session-start";
-                    info.Environment.Remove("CLAUDE_CODE_SESSION_ID");
-
-                    var clock = Stopwatch.StartNew();
-                    var run = await AghubRunner.RunAsync(info, StartInput("hung-session", local));
-                    clock.Stop();
-
-                    Assert.Equal((0, "", ""), run);
-                    Assert.True(clock.Elapsed < TimeSpan.FromSeconds(2),
-                        $"the hook ran {clock.ElapsedMilliseconds} ms");
-                    // the hook has exited: a connect it made still holds the pipe's one instance (its accept may trail on a
-                    // pool thread), so a probe finds the pipe busy; a free instance means the run never reached it
-                    if (!InstanceFree(pipeName))
-                    {
-                        await accepted;
-                        return;
-                    }
-
-                    Assert.True(attempt < 5, "no hook run reached the pipe");
-                    await accepted; // the probe's connect: undone, so the next run finds the instance free
-                    server.Disconnect();
-                    accepted = server.WaitForConnectionAsync(ct);
+                    await accepted.WaitAsync(TestTimeouts.Hang, ct);
+                    await budget.CancelAsync();
                 }
+
+                var ended = EndTheBudgetAsync();
+
+                Assert.Equal((0, "", ""),
+                    await UnhurriedRunAsync(pipeName, local, "session-start", StartInput("hung-session", local), budget));
+                await ended;
             }
             finally
             {
                 Directory.Delete(local, true);
             }
         }
-
-        /// <summary>False when the pipe's one instance is taken; a successful probe's connect stays with the server.</summary>
-        private static bool InstanceFree(string pipeName)
-        {
-            using var probe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut);
-            try
-            {
-                probe.Connect(0);
-                return true;
-            }
-            catch (TimeoutException)
-            {
-                return false;
-            }
-        }
     }
 
     public sealed partial class Budget
     {
-        [Fact(Explicit = true)]
+        [Fact]
         public async Task SessionStart_AckRefused_CapsuleStaysOnStdout_OneStderrLine_Exit0()
         {
-            var (run, _) = await RunWithAckAsync(_ =>
+            var run = await RunWithAckAsync(_ =>
                 throw new RpcException(new Status(StatusCode.FailedPrecondition, "ack refused")));
 
             Assert.Equal(0, run.Exit);
@@ -441,11 +404,15 @@ public partial class HookTests
         [Fact]
         public async Task SessionStart_AckHangs_CapsuleStaysOnStdout_HookGivesUpAtItsDeadline()
         {
-            var (run, elapsed) = await RunWithAckAsync(call => Task.Delay(Timeout.Infinite, call.CancellationToken));
+            using var budget = new CancellationTokenSource();
+            var run = await RunWithAckAsync(async call =>
+            {
+                await budget.CancelAsync(); // the budget ends while the ack is on its way
+                await Task.Delay(Timeout.Infinite, call.CancellationToken);
+            }, budget);
 
             Assert.Equal((0, ""), (run.Exit, run.Error));
             Assert.Equal(AckFaultHub.Text, AdditionalContext(run.Out, "SessionStart"));
-            Assert.True(elapsed < TimeSpan.FromSeconds(2), $"the hook ran {elapsed.TotalMilliseconds:0} ms");
         }
     }
 

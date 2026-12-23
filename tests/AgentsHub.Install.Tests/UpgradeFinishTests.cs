@@ -207,6 +207,21 @@ public sealed class UpgradeFinishTests
     }
 
     [Fact]
+    public async Task EmbeddingCheck_SearchOff_SkippedWithoutAWaitOrALine()
+    {
+        using var world = new UpgradeFinishWorld(new InstallOptions(), "Search");
+
+        var result = await world.RunAsync();
+
+        Assert.True(result.Exit == 0, string.Join('\n', result.Lines));
+        Assert.Contains("Search__Enabled=false", world.Plan.NewSettings, StringComparer.OrdinalIgnoreCase);
+        Assert.Null(world.FoundAt);
+        Assert.DoesNotContain(result.Lines, l => l.Contains("embedding", StringComparison.Ordinal));
+        // the bin cleanup of a verified upgrade still ran
+        Assert.Null(world.Fake.Files.Stat(Old));
+    }
+
+    [Fact]
     public async Task EmbeddingCheck_WorkerStartsAfterFind_NamesIt()
     {
         using var world = new UpgradeFinishWorld(new InstallOptions());

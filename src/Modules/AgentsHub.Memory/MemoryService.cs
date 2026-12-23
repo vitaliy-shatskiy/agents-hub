@@ -464,7 +464,7 @@ public sealed partial class MemoryService : IMemoryService
             var dropped = await FactAsync(db, drop, c).ConfigureAwait(false);
             if (kept.OrgId != dropped.OrgId)
                 throw new RefusedException(
-                    $"{keep} and {drop} belong to two organisations; facts never merge across them (D96)");
+                    $"{keep} and {drop} belong to two organisations; facts never merge across them");
             if (kept.ValidTo is not null || dropped.ValidTo is not null)
                 throw new RefusedException($"{(kept.ValidTo is not null ? keep : drop)} is retired");
             if (kept.Type != dropped.Type)

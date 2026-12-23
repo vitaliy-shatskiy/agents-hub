@@ -234,7 +234,7 @@ public sealed partial class AtlasService(
             case NodeKinds.File:
                 return FileSet.Of(subject.Id);
             case NodeKinds.SolutionProject or NodeKinds.TestProject:
-                var slash = subject.Ref.Key.LastIndexOf('/');
+                var slash = subject.Ref.Key.LastIndexOf('/', StringComparison.Ordinal);
                 return slash <= 0 ? null : FileSet.Under(subject.Ref.Key[..slash]);
             case NodeKinds.Repo:
                 return FileSet.Under(subject.Ref.Key);

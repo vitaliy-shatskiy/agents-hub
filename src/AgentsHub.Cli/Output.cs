@@ -102,7 +102,7 @@ public static class Output
 
     public static long NumberOf(string displayId)
     {
-        return long.Parse(displayId.AsSpan(displayId.LastIndexOf('-') + 1), CultureInfo.InvariantCulture);
+        return long.Parse(displayId.AsSpan(displayId.LastIndexOf('-', StringComparison.Ordinal) + 1), CultureInfo.InvariantCulture);
     }
 
     private static string Item(ShowItem item, bool explain)

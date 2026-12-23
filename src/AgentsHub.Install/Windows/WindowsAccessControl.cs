@@ -113,6 +113,36 @@ internal sealed class WindowsAccessControl : IAccessControl
             throw new Win32Exception(Marshal.GetLastPInvokeError(), $"SetKernelObjectSecurity {path}");
     }
 
+    /// <summary>
+    ///     Makes the directory with exactly these entries, none taken from its parent, in one call: it is never open to
+    ///     others in between. Throws when it exists.
+    /// </summary>
+    public static void CreateDirectory(string path, string sddl)
+    {
+        var dacl = new RawSecurityDescriptor(sddl).DiscretionaryAcl;
+        foreach (var ace in dacl ?? throw new InvalidOperationException($"no access list to make {path} with"))
+            ace.AceFlags &= ~AceFlags.Inherited;
+        var descriptor = new RawSecurityDescriptor(
+            ControlFlags.SelfRelative | ControlFlags.DiscretionaryAclPresent | ControlFlags.DiscretionaryAclProtected, null, null, null, dacl);
+        var bytes = new byte[descriptor.BinaryLength];
+        descriptor.GetBinaryForm(bytes, 0);
+        var memory = Marshal.AllocHGlobal(bytes.Length);
+        try
+        {
+            Marshal.Copy(bytes, 0, memory, bytes.Length);
+            var security = new SecurityAttributes { Length = Marshal.SizeOf<SecurityAttributes>(), Descriptor = memory };
+            if (!NativeFiles.CreateDirectory(EntryHandle.LongForm(path), ref security))
+            {
+                var error = Marshal.GetLastPInvokeError();
+                throw new Win32Exception(error, $"create {path}: {Marshal.GetPInvokeErrorMessage(error)}");
+            }
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(memory);
+        }
+    }
+
     /// <summary>Keeps the list's protection.</summary>
     private static void EditOwn(string path, Action<List<GenericAce>> edit)
     {

@@ -85,5 +85,5 @@ test("a mark a slow Inspector read overtook stays: fresh chip and the Verified t
   expect(await page.evaluate(() => (window as unknown as { __noReload?: boolean }).__noReload)).toBe(true);
   // bounded: the first read plus at most two again
   expect(reads).toBeLessThanOrEqual(3);
-  await page.unroute("**/graphql");
+  await page.unrouteAll({ behavior: "ignoreErrors" });
 });

@@ -177,7 +177,7 @@ for (const list of lists) {
     stopHub(readState());
     release();
     await expect(page.getByText(list.failed)).toBeVisible();
-    await page.unroute("**/graphql");
+    await page.unrouteAll({ behavior: "ignoreErrors" });
     await startHub(readState(), true);
     await expect(page.getByRole("grid", { name: list.name, exact: true })).toBeVisible({ timeout: 20_000 });
     await expect(page.getByText(/^Hub unreachable/)).toHaveCount(0, { timeout: 20_000 });

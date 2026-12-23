@@ -23,7 +23,7 @@ public sealed partial class AgentsParser(HarnessSetup setup) : IGraphParser
         var text = HarnessText.TextOf(input);
         var fm = HarnessText.FrontMatter(text, input.Path);
         var file = HarnessText.FileNameOf(input.Path);
-        var name = fm.TryGetValue("name", out var n) && n.Length > 0 ? n : file[..file.LastIndexOf('.')];
+        var name = fm.TryGetValue("name", out var n) && n.Length > 0 ? n : file[..file.LastIndexOf('.', StringComparison.Ordinal)];
         var agent = new NodeDraft(new NodeRef(NodeKinds.Agent, name), name);
         var hits = new List<(NodeRef, NodeDraft, string, int?)>
             { (HarnessText.FileOf(input), agent, EdgeKinds.Implements, 1) };

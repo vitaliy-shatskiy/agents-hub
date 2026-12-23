@@ -54,7 +54,7 @@ internal static class GrantPaths
             return @"not a local drive path (\\?\, \\.\, \??\, a share): write C:\...";
         if (!Path.IsPathFullyQualified(path))
             return "not a full path";
-        return path.IndexOf(':', 2) >= 0 ? "names a stream (a colon after the drive): write the directory's path" : null;
+        return path.IndexOf(':', 2, StringComparison.Ordinal) >= 0 ? "names a stream (a colon after the drive): write the directory's path" : null;
     }
 
     /// <summary>True when the full path is a drive root.</summary>

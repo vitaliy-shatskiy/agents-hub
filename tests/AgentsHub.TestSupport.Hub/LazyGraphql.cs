@@ -9,6 +9,7 @@ public static class LazyGraphql
     public static void Apply(WebApplicationBuilder b)
     {
         ArgumentNullException.ThrowIfNull(b);
-        b.Services.AddGraphQLServer().ModifyOptions(o => o.LazyInitialization = true);
+        b.Services.AddGraphQLServer().ModifyOptions(o => o.LazyInitialization = true)
+            .ModifyRequestOptions(o => o.ExecutionTimeout = TestTimeouts.Hang);
     }
 }

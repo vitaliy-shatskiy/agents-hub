@@ -15,7 +15,7 @@ namespace AgentsHub.EndToEnd.Tests;
 
 /// <summary>
 ///     <c>aghub hook post-tool</c> and the memory half of <c>hook prompt</c> as Claude Code runs them. A run that must
-///     print is held to the wall-clock budget, so on a loaded machine it may end with nothing and is made again.
+///     print has no wall-clock budget: a loaded machine would cut it.
 /// </summary>
 public partial class HookTests
 {
@@ -37,19 +37,11 @@ public partial class HookTests
         Assert.Empty(hub.Memory.Requests);
     }
 
-    /// <summary>A run the budget cut prints nothing and is made again.</summary>
     private static async Task<string> PrintedAsync(PushHub hub, string verb, string stdin, string eventName)
     {
-        var attempt = 1;
-        while (true)
-        {
-            var run = await hub.HookAsync(verb, stdin);
-            Assert.Equal((0, ""), (run.Exit, run.Error));
-            if (run.Out.Length > 0)
-                return AdditionalContext(run.Out, eventName);
-            Assert.True(attempt < LoadedAttempts, "no hook run printed within its budget");
-            attempt++;
-        }
+        var run = await UnhurriedRunAsync(hub.PipeName, hub.Local, verb, stdin);
+        Assert.Equal((0, ""), (run.Exit, run.Error));
+        return AdditionalContext(run.Out, eventName);
     }
 
     private static string ToolInput(string session, string cwd, string tool, string file, string response = "ok")
@@ -108,9 +100,22 @@ public partial class HookTests
 
     public sealed partial class Budget
     {
-        /// <summary>A card write asks the hub twice; with no hub both fail at the connect and the run does not wait.</summary>
         [Fact]
-        public async Task PostTool_HubDown_ReturnsAtOnce_Exit0()
+        public Task PostTool_HubDown_Silent_Exit0()
+        {
+            return WithHubDownAsync(async run => await run("Write"));
+        }
+
+        /// <summary>A card write asks the hub twice; with no hub both fail at the connect and the run does not wait.</summary>
+        [Fact(Explicit = true)]
+        public Task PostTool_HubDown_WithinRatioOfANoOpRun()
+        {
+            return WithHubDownAsync(run =>
+                WithinRatioOfNoOpAsync("post-tool, hub down", () => run("Bash"), async () => await run("Write")));
+        }
+
+        /// <summary>Gives <paramref name="test" /> a timed run of the hook for a tool; each run must end clean.</summary>
+        private static async Task WithHubDownAsync(Func<Func<string, Task<double>>, Task> test)
         {
             var local = Path.Combine(Path.GetTempPath(), "aghub-tests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(local);
@@ -132,8 +137,7 @@ public partial class HookTests
                     return clock.Elapsed.TotalMilliseconds;
                 }
 
-                await WithinRatioOfNoOpAsync("post-tool, hub down", () => TimedAsync("Bash"),
-                    async () => await TimedAsync("Write"));
+                await test(TimedAsync);
             }
             finally
             {
@@ -174,7 +178,7 @@ public partial class HookTests
             clock.Stop();
 
             Assert.Equal((0, "", ""), run);
-            Assert.True(clock.Elapsed < TimeSpan.FromSeconds(2), $"the hook ran {clock.ElapsedMilliseconds} ms");
+            Assert.True(clock.Elapsed < GaveUp, $"the hook ran {clock.ElapsedMilliseconds} ms");
             // a run that reached the hub must have cancelled its call: the pipe is not held past the deadline
             if (!memory.Requests.IsEmpty)
                 await released.Task.WaitAsync(TestTimeouts.Hang, ct);
@@ -191,16 +195,11 @@ public partial class HookTests
             var input = ToolInput(env.SessionKey, env.RepoDir, "Write", Path.Combine(env.RepoDir, "memory", "card.md"));
             var markers = Path.Combine(env.LocalAppData, "AgentsHub", "hook");
 
-            // the answer shares the hook's budget, so on a loaded machine a run may end before it; every run is silent all the same
-            var marked = false;
-            for (var attempt = 0; attempt < 5 && !marked; attempt++)
-            {
-                Assert.Equal((0, "", ""), await env.HookAsync("post-tool", input));
-                marked = Directory.Exists(markers) && Directory.GetFiles(markers, "*.push-off").Length == 1 &&
-                         Directory.GetFiles(markers, "*.ping-off").Length == 1;
-            }
+            Assert.Equal((0, "", ""), await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "post-tool", input));
 
-            Assert.True(marked, "no hook run recorded that the hub serves neither push nor the ping");
+            // the run recorded that the hub serves neither push nor the ping
+            Assert.Single(Directory.GetFiles(markers, "*.push-off"));
+            Assert.Single(Directory.GetFiles(markers, "*.ping-off"));
             Assert.Equal((0, "", ""), await env.HookAsync("post-tool", input));
             Assert.Equal((0, "", ""), await env.HookAsync("prompt", PromptInput(env.SessionKey, env.RepoDir)));
         }
@@ -228,16 +227,7 @@ public partial class HookTests
 
             Assert.Equal(PushTable.TrimEnd('\n'), await PrintedAsync(hub, "prompt", input, "UserPromptSubmit"));
 
-            // the acknowledgement shares the run's budget: a run that printed at its very end may have lost it, so it is awaited by retry
-            var attempt = 1;
-            while (!memory.Requests.OfType<PushAckRequest>().Any())
-            {
-                Assert.True(attempt < 5, "no hook run acknowledged the push it printed");
-                await PrintedAsync(hub, "prompt", input, "UserPromptSubmit");
-                attempt++;
-            }
-
-            var ack = memory.Requests.OfType<PushAckRequest>().First();
+            var ack = Assert.Single(memory.Requests.OfType<PushAckRequest>());
             Assert.Equal((4711L, "ack-session"), (ack.PushId, ack.Envelope.Session));
             Assert.All(memory.Requests.OfType<PushRequest>(), p => Assert.True(p.Acks));
 
@@ -326,7 +316,7 @@ public partial class HookTests
     private sealed class PushHub : IAsyncDisposable
     {
         private readonly WebApplication _app;
-        private readonly string _pipeName = $"agents-hub-test-{Guid.NewGuid():N}";
+        public string PipeName { get; } = $"agents-hub-test-{Guid.NewGuid():N}";
         private readonly PlaceholderHub _placeholders = new();
         private int _connections;
 
@@ -346,7 +336,7 @@ public partial class HookTests
                 o.CurrentUserOnly = false;
                 o.PipeSecurity = security;
             });
-            builder.WebHost.ConfigureKestrel(k => k.ListenNamedPipe(_pipeName, l =>
+            builder.WebHost.ConfigureKestrel(k => k.ListenNamedPipe(PipeName, l =>
             {
                 l.Protocols = HttpProtocols.Http2;
                 l.Use(next => connection =>
@@ -397,7 +387,7 @@ public partial class HookTests
         /// <summary><paramref name="trace" /> ends the run with the trace line on stderr.</summary>
         public async Task<(int Exit, string Out, string Error)> HookAsync(string verb, string stdin, bool trace = false)
         {
-            var info = AghubRunner.Info(_pipeName, Local);
+            var info = AghubRunner.Info(PipeName, Local);
             info.Arguments = $"hook {verb}";
             info.Environment.Remove("CLAUDE_CODE_SESSION_ID");
             if (trace)

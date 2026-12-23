@@ -24,7 +24,7 @@ public enum GraphDirection
 }
 
 /// <summary>
-///     The toolbar's scope (D161): nothing = "All projects" = the personal organisations only; a project; the org filter
+///     The toolbar's scope: nothing = "All projects" = the personal organisations only; a project; the org filter
 ///     (<c>WORK</c>, <c>PERSONAL</c>, or an organisation's name).
 /// </summary>
 public sealed record GraphScopeInput(string? Project = null, string? Org = null);
@@ -34,7 +34,7 @@ public sealed record GraphFactState(bool Stale, bool Retired, string? StaleReaso
 
 /// <summary>
 ///     A task node's UBT state, only where the task's own organisation is visible. <see cref="ColourSlot" />: null for an
-///     unconfirmed project (D131).
+///     unconfirmed project.
 /// </summary>
 public sealed record GraphTaskState(string Code, string Title, string Status, string Project, int? ColourSlot);
 
@@ -152,7 +152,7 @@ public sealed record GraphWalk(
     GraphAsOf? AsOf = null);
 
 /// <summary>
-///     A walk read as of <see cref="At" /> (D154): the nodes and edges added and removed since (the as-of set against the
+///     A walk read as of <see cref="At" />: the nodes and edges added and removed since (the as-of set against the
 ///     current walk
 ///     of the same question, in the same scope), and the instants the graph around both changed, at most 20 each way,
 ///     nearest first.
@@ -183,7 +183,7 @@ public sealed record GraphPaths(
     IReadOnlyList<SiteGraphEdge> Others,
     int MaxSteps);
 
-/// <param name="Capped">More admitted matches than the 50 listed (D162).</param>
+/// <param name="Capped">More admitted matches than the 50 listed.</param>
 public sealed record GraphSearch(IReadOnlyList<SiteGraphNode> Nodes, bool Capped);
 
 public sealed record GraphNodeEdge(SiteGraphEdge Edge, SiteGraphNode Other, bool Outgoing);

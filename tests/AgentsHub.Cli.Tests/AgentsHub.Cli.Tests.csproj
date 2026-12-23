@@ -34,9 +34,11 @@
         <!-- the one isolated git start for tests: no machine config, no hooks -->
         <Compile Include="..\AgentsHub.TestSupport\TestGit.cs" Link="TestGit.cs"/>
         <Compile Include="..\AgentsHub.TestSupport\TestTimeouts.cs" Link="TestTimeouts.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\HookStderr.cs" Link="HookStderr.cs"/>
         <Compile Include="..\AgentsHub.TestSupport\RepoRoot.cs" Link="RepoRoot.cs"/>
         <Compile Include="..\AgentsHub.TestSupport\WorkGoldens.cs" Link="WorkGoldens.cs"/>
         <Compile Include="..\AgentsHub.Install.Tests\Fakes\*.cs" Exclude="..\AgentsHub.Install.Tests\Fakes\*Tests.cs" Link="InstallFakes\%(Filename)%(Extension)"/>
+        <Compile Include="..\AgentsHub.Install.Tests\Fakes\Package\*.cs" Link="InstallFakes\Package\%(Filename)%(Extension)"/>
     </ItemGroup>
     <ItemGroup>
         <Using Include="Xunit"/>

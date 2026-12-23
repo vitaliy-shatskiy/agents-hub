@@ -2,7 +2,7 @@ using AgentsHub.Scheduling.Persistence;
 
 namespace AgentsHub.Scheduling.Tests;
 
-// Quartz 3.x reads time only through the static SystemTime.UtcNow and waits for the next fire on the real clock, so no fake clock can drive a firing: the cron and catch-up tests wait real (sub-)seconds and are tagged integration
+// The scheduler runs on Quartz's default, the system clock: the cron and catch-up tests wait real (sub-)seconds and are tagged integration
 public sealed class HubJobsTests : IAsyncDisposable
 {
     private static readonly CancellationToken None = CancellationToken.None;
@@ -141,6 +141,19 @@ public sealed class HubJobsTests : IAsyncDisposable
     }
 
     [Fact]
+    [Trait("Category", "Integration")]
+    public async Task Stop_CancelsTheRunningJob_AndWaitsForIt()
+    {
+        await StartAsync();
+        _index.Delay = Timeout.InfiniteTimeSpan;
+        await _jobs.UpsertAsync("index", "index", "* * * * * ?", null, ChangeContext.Owner, None);
+        await _jobs.StartAsync(None);
+        await _index.WaitForRunsAsync(1);
+        await _jobs.DisposeAsync().AsTask().WaitAsync(TestTimeouts.Hang, TestContext.Current.CancellationToken);
+        Assert.Equal(1, _index.Finished);
+    }
+
+    [Fact]
     public async Task DisabledJob_NeverScheduled()
     {
         await StartAsync();
@@ -276,11 +289,13 @@ public sealed class HubJobsTests : IAsyncDisposable
     {
         private readonly Lock _gate = new();
         private readonly List<(int Runs, TaskCompletionSource Reached)> _waits = [];
+        private int _finished;
         private int _inside;
         private int _runs;
         public int MaxInside { get; private set; }
         public TimeSpan Delay { get; set; }
         public int Runs => Volatile.Read(ref _runs);
+        public int Finished => Volatile.Read(ref _finished);
         public JobOutcome Next { get; set; } = new(true, "fine");
         public Exception? Throw { get; set; }
 
@@ -322,13 +337,14 @@ public sealed class HubJobsTests : IAsyncDisposable
             LastArgs = argsJson;
             try
             {
-                if (Delay > TimeSpan.Zero)
+                if (Delay != TimeSpan.Zero)
                     await Task.Delay(Delay, ct);
                 return Throw is { } ex ? throw ex : Next;
             }
             finally
             {
                 Interlocked.Decrement(ref _inside);
+                Interlocked.Increment(ref _finished);
             }
         }
     }

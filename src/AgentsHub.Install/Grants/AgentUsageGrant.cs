@@ -26,7 +26,7 @@ public static class AgentUsageGrant
             return "not a full path";
         var full = Path.GetFullPath(snapshot);
         var dir = Path.GetDirectoryName(full);
-        if (snapshot.EndsWith('\\') || snapshot.EndsWith('/') || Path.GetFileName(full).Length == 0)
+        if (snapshot.EndsWith('\\', StringComparison.Ordinal) || snapshot.EndsWith('/', StringComparison.Ordinal) || Path.GetFileName(full).Length == 0)
             return @"names a directory: write the snapshot file (...\agent-usage.json)";
         if (dir is null || GrantPaths.IsDriveRoot(dir))
             return "its directory is a drive root";

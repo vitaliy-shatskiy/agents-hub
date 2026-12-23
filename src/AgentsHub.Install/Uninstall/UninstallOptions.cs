@@ -1,6 +1,7 @@
 namespace AgentsHub.Install.Uninstall;
 
 /// <summary>What <c>aghub install uninstall</c> is asked to remove.</summary>
+/// <param name="DefaultDataDir">The directory a run without <c>--data-dir</c> takes once the registration is gone.</param>
 /// <param name="HookJournalDir">Null when the run names none.</param>
 /// <param name="RemoveAccount">Also the account, its rights, grants and profile.</param>
 /// <param name="RemoveData">Also <c>&lt;DataDir&gt;</c>; a backup directory outside it is never deleted.</param>
@@ -9,6 +10,7 @@ namespace AgentsHub.Install.Uninstall;
 public sealed record UninstallOptions(
     string Account,
     string DataDir,
+    string DefaultDataDir,
     string QueueDir,
     string? HookJournalDir,
     bool RemoveAccount,

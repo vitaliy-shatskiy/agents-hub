@@ -21,7 +21,6 @@ export const tasksFrame = {
   "tasksFrame.inspector.empty": "Select a task or a project to see its details.",
   "tasksFrame.inspector.openTab": "Open in a tab",
   "tasksFrame.sheet.close": "Close the Inspector and Activity",
-  "tasksFrame.sheet.closeTip": "Close (Esc)",
   "tasksFrame.inspector.scope": "Scope",
   "tasksFrame.inspector.status": "Status",
   "tasksFrame.inspector.priority": "Priority",

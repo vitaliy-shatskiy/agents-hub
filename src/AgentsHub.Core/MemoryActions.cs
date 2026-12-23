@@ -54,7 +54,7 @@ public sealed partial class MemoryActions(
     /// <summary>The origin of a fact's citations by parser <c>x</c>, the import's: <c>parser:fact-x</c>.</summary>
     private const string FactOriginPrefix = "parser:fact-";
 
-    private const string MergeDoes = "merges facts (D96)",
+    private const string MergeDoes = "merges facts",
         MergeCommand = "aghub memory merge <F> <F> --write",
         MergeSiteDoes = "merge facts";
 
@@ -538,7 +538,7 @@ public sealed partial class MemoryActions(
     {
         ArgumentNullException.ThrowIfNull(listed);
         if (config.Roots.Count == 0)
-            throw new RefusedException("no memory roots are configured: add Memory:Roots to the machine config (D55)");
+            throw new RefusedException("no memory roots are configured: add Memory:Roots to the machine config");
         if (listed.Count == 0)
             return config.Roots;
         var roots = new List<MemoryRoot>();

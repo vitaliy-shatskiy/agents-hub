@@ -189,7 +189,7 @@ public sealed class TaskMutations
     /// </summary>
     internal static ChangeContext Keyed(ISiteChangeContext site, ClaimsPrincipal user, string scoped)
     {
-        if (scoped.EndsWith(':') || scoped.Split(':')[^1].Trim().Length == 0)
+        if (scoped.EndsWith(':', StringComparison.Ordinal) || scoped.Split(':')[^1].Trim().Length == 0)
             throw new RefusedException("a key is required");
         var ctx = Ctx(site, user);
         return ctx with { IdempotencyKey = $"{ctx.Session}:{scoped}" };

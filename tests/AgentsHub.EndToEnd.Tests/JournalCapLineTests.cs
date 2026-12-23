@@ -1,6 +1,6 @@
 namespace AgentsHub.EndToEnd.Tests;
 
-/// <summary>Which stderr lines of a spawned hook <see cref="CliTestEnv" /> leaves out.</summary>
+/// <summary>Which stderr lines of a spawned hook the test runners leave out.</summary>
 public sealed class JournalCapLineTests
 {
     [Theory]
@@ -9,6 +9,6 @@ public sealed class JournalCapLineTests
     [InlineData("first\naghub hook prompt: run journal not written: the write outlasted 100 ms\nlast\n", "first\nlast\n")]
     public void WithoutJournalCap_DropsOnlyTheOutlastedLine(string stderr, string kept)
     {
-        Assert.Equal(kept, CliTestEnv.WithoutJournalCap(stderr));
+        Assert.Equal(kept, HookStderr.WithoutJournalCap(stderr));
     }
 }

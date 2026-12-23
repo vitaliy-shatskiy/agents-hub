@@ -25,14 +25,15 @@ public static class Aghub
         var taken = MistypedOptions(parse);
         if (parse.Errors.Count > 0 || taken.Count > 0)
         {
+            // a refusal is written whole: a cancelled run still ends with its exit code
             foreach (var e in parse.Errors)
-                await host.Error.WriteLineAsync($"error: {e.Message}").ConfigureAwait(false);
+                await host.Error.WriteLineAsync($"error: {e.Message}", CancellationToken.None).ConfigureAwait(false);
             foreach (var t in taken)
-                await host.Error.WriteLineAsync($"error: Unrecognized command or argument '{t}'.")
+                await host.Error.WriteLineAsync($"error: Unrecognized command or argument '{t}'.", CancellationToken.None)
                     .ConfigureAwait(false);
             foreach (var hint in Hints(parse, taken))
-                await host.Error.WriteLineAsync(hint).ConfigureAwait(false);
-            await host.Error.WriteLineAsync("usage: aghub <verb> [options]; aghub <verb> --help lists them")
+                await host.Error.WriteLineAsync(hint, CancellationToken.None).ConfigureAwait(false);
+            await host.Error.WriteLineAsync("usage: aghub <verb> [options]; aghub <verb> --help lists them", CancellationToken.None)
                 .ConfigureAwait(false);
             return Exit.CouldNotRun;
         }
@@ -257,10 +258,10 @@ public static class Aghub
                  ])
         {
             var verb = new Command(name, description);
-            verb.SetAction(async (_, _) =>
+            verb.SetAction(async (_, ct) =>
             {
                 await host.Error
-                    .WriteLineAsync("error: aghub hook runs from the aghub executable with the event JSON on stdin")
+                    .WriteLineAsync("error: aghub hook runs from the aghub executable with the event JSON on stdin", ct)
                     .ConfigureAwait(false);
                 return Exit.CouldNotRun;
             });

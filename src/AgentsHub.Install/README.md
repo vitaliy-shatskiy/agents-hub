@@ -14,9 +14,9 @@ Every step reaches the machine only through `InstallMachine`: one interface per 
 | `ILinks` | reparse points opened as themselves, final paths, the `bin\current` junction |
 | `IEventLog` | the service's event source |
 | `IProcesses` | this process (id, image, user), other processes, waits on exit, child runs with a tree-killing timeout |
-| `IFiles` | facts, listings, reads, atomic writes, create-new, moves, copies, tree deletes, free space; links never followed |
+| `IFiles` | facts, listings, reads, atomic writes, create-new, moves, copies, tree deletes (also of a tree this program runs from), free space; links never followed |
 | `IPipes` | whether a pipe is served, and its server's owner SID and process id |
-| `IRegistry` | values under `HKEY_LOCAL_MACHINE`, multi-string lines in order |
+| `IRegistry` | values under `HKEY_LOCAL_MACHINE`, multi-string lines in order, text with its kind; the broadcast of a changed environment |
 
 ## Invariants
 

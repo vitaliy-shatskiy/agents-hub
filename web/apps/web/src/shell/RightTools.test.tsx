@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { RightColumn, type RightTool } from "./RightTools";
 
 afterEach(cleanup);
 
-function Column({ overlay }: { overlay?: boolean }) {
+function Column() {
   const [inspector, setInspector] = useState(true);
   const [activity, setActivity] = useState(true);
   const tools: RightTool[] = [
@@ -14,7 +14,7 @@ function Column({ overlay }: { overlay?: boolean }) {
     { id: "activity", icon: "activity", label: "Activity", open: activity, onOpen: setActivity },
   ];
   return (
-    <RightColumn tools={tools} overlay={overlay} screen="tasks">
+    <RightColumn tools={tools} screen="tasks">
       {inspector && <section aria-label="Inspector" />}
       {activity && <section aria-label="Activity" />}
     </RightColumn>
@@ -43,9 +43,27 @@ describe("RightColumn (frames Main, Facts, Graph: the right tool stripe)", () =>
     expect(container.querySelector(".ah-right--closed > nav.ah-stripe")).not.toBeNull();
   });
 
-  it("an overlay draws the windows and no stripe", () => {
-    const { container } = render(<Column overlay />);
+  it("an overlay without tools: no stripe, Escape closes it, the focus goes back to where it was", () => {
+    const onClose = vi.fn();
+    const sheet = (
+      <RightColumn tools={[]} overlay screen="tasks" onClose={onClose}>
+        <button type="button">In the sheet</button>
+      </RightColumn>
+    );
+    const page = (open: boolean) => (
+      <>
+        <button type="button">A task</button>
+        {open && sheet}
+      </>
+    );
+    const { rerender } = render(page(false));
+    screen.getByRole("button", { name: "A task" }).focus();
+    rerender(page(true));
     expect(screen.queryByRole("navigation", { name: "Right tool windows" })).toBeNull();
-    expect(container.querySelector(".ah-right__panes.ah-overlay")).not.toBeNull();
+    screen.getByRole("button", { name: "In the sheet" }).focus();
+    fireEvent.keyDown(document.activeElement!, { key: "Escape" });
+    expect(onClose).toHaveBeenCalledOnce();
+    rerender(page(false));
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "A task" }));
   });
 });

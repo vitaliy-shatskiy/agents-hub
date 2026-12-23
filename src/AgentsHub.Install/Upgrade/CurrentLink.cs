@@ -13,6 +13,12 @@ public static class CurrentLink
 
     private const string NewPrefix = Name + ".new-";
 
+    /// <summary>The directory of the installed CLI that stays the same over every version: what goes on PATH.</summary>
+    public static string CliIn(string binDir)
+    {
+        return Path.Join(binDir, Name, "cli");
+    }
+
     /// <summary>Null when <c>current</c> now points at the version; else why it stayed as it was.</summary>
     public static string? Set(InstallMachine machine, string binDir, string versionDir, Func<string>? newId = null)
     {

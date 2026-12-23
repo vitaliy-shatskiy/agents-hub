@@ -1,3 +1,5 @@
+using AgentsHub.Install.Package;
+
 namespace AgentsHub.Install.Plan;
 
 /// <summary>
@@ -20,7 +22,11 @@ public sealed record ResolvedOptions
 
     public required string Version { get; init; }
 
+    /// <summary>The checkout to build, or the package's directory.</summary>
     public required string Repo { get; init; }
+
+    /// <summary>Copied instead of a build; null: <see cref="Repo" /> is a checkout.</summary>
+    public PackageSource? Package { get; init; }
 
     public required string EcoFlagPath { get; init; }
 

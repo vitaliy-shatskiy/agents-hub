@@ -77,7 +77,7 @@ public static class HookExeProcess
             await process.WaitForExitAsync(CancellationToken.None);
         }
 
-        return new HookExeResult(process.ExitCode, await stdout, await stderr, killed,
+        return new HookExeResult(process.ExitCode, await stdout, HookStderr.WithoutJournalCap(await stderr), killed,
             process.ExitTime - process.StartTime);
     }
 

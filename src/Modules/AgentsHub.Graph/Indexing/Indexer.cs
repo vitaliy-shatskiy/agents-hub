@@ -387,7 +387,7 @@ public sealed class Indexer(
                         _unknownRuns[node.Ref] = _unknownRuns.GetValueOrDefault(node.Ref) + 1;
                     if (probe.Fault)
                     {
-                        var fault = node.Ref.Kind == NodeKinds.Commit && node.Ref.Key.LastIndexOf('@') is > 0 and var at
+                        var fault = node.Ref.Kind == NodeKinds.Commit && node.Ref.Key.LastIndexOf('@', StringComparison.Ordinal) is > 0 and var at
                             ? node.Ref.Key[..at]
                             : probe.Why ?? "";
                         if (faults.Add(fault))
