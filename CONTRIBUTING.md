@@ -64,8 +64,7 @@ dotnet run --project src/AgentsHub.Cli -- project add --key DEV --name "Hub deve
 dotnet run --project src/AgentsHub.Cli -- ready
 ```
 
-Development data is in `%LOCALAPPDATA%\AgentsHub\dev`. The same setup is a run configuration in `.run/` for JetBrains Rider.
-
+Development data is in `%LOCALAPPDATA%\AgentsHub\dev`.
 The site is at `http://localhost:18961/` and asks for a passkey of its own. Run this in an **elevated** terminal in the checkout, then open the link it prints:
 
 ```powershell
