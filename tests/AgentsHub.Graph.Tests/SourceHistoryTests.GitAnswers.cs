@@ -128,6 +128,7 @@ public abstract partial class SourceHistoryTests
 
         /// <summary>A configured path with no .git is no repository: refused before git runs (git never looks for one itself).</summary>
         [Fact]
+        [Trait("Category", "Integration")] // the hub's own git check starts git first
         public async Task NotARepository_Problem_NeverThrows()
         {
             var (history, git) = Make();
