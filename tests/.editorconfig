@@ -1,0 +1,38 @@
+# Test projects and their support library.
+[*.cs]
+# Test names read as sentences: Verb_Condition_Outcome.
+dotnet_diagnostic.CA1707.severity = none
+# Test projects run under the test platform: there is no caller's synchronization context to keep.
+dotnet_diagnostic.CA2007.severity = none
+# xUnit finds public test classes only.
+dotnet_diagnostic.CA1515.severity = none
+# Clarity only: the flagged string overloads are already ordinal.
+dotnet_diagnostic.CA1307.severity = none
+# Test inputs are ISO-8601 timestamps and integer literals, which no culture reads differently.
+dotnet_diagnostic.CA1305.severity = none
+# Fixtures expose plain lists the tests index and append to.
+dotnet_diagnostic.CA1002.severity = none
+# One-shot arrays in a test run once.
+dotnet_diagnostic.CA1861.severity = none
+# Test SQL is literal, written to probe the database.
+dotnet_diagnostic.CA2100.severity = none
+# Test fixtures do small synchronous file and SQLite I/O while they set a case up.
+dotnet_diagnostic.CA1849.severity = none
+# Test requests name literal relative paths against the client's base address.
+dotnet_diagnostic.CA2234.severity = none
+# An HttpClient built over a handler owns it (disposeHandler defaults to true).
+dotnet_code_quality.CA2000.dispose_ownership_transfer_at_constructor = true
+# Seeded Random makes reproducible test data, not secrets.
+dotnet_diagnostic.CA5394.severity = none
+
+[AgentsHub.Cli.Tests/FakeHub.cs]
+# Single<T> reads like the LINQ method it mirrors: the one call of an rpc.
+dotnet_diagnostic.CA1720.severity = none
+
+[AgentsHub.EndToEnd.Tests/SecurityTests.cs]
+# SecurityTests keeps instance methods.
+dotnet_diagnostic.CA1822.severity = none
+
+# Line endings match .gitattributes (LF), so dotnet format and the build's style check agree with git.
+[*]
+end_of_line = lf

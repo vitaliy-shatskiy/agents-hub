@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="780" viewBox="0 0 904 780" font-family="sans-serif" font-size="11">
+<rect x="0" y="0" width="904" height="780" fill="#fafafa"/>
+<rect x="72" y="72" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="74" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="88">project 3</text>
+<rect x="576" y="72" width="256" height="100" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="588" y="74" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="594" y="88">project 1</text>
+<rect x="72" y="348" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="350" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="364">project 4</text>
+<rect x="576" y="348" width="256" height="100" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="588" y="350" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="594" y="364">project 1</text>
+<rect x="72" y="608" width="256" height="100" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="610" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="624">project 1</text>
+<polyline points="704.5,372.5 704.5,272.5 424.5,272.5 424.5,148.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="704.5,372.5 704.5,148.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="704.5,372.5 704.5,272.5 540.5,272.5 540.5,240.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,348.5 532.5,264.5 696.5,264.5 696.5,148.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,348.5 532.5,240.5" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="96" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="116">a1</text>
+<rect x="320" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="116">a2</text>
+<rect x="96" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="184">a3</text>
+<rect x="600" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="116">b1</text>
+<rect x="96" y="372" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="392">c1</text>
+<rect x="320" y="372" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="392">c2</text>
+<rect x="96" y="440" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="460">c3</text>
+<rect x="320" y="440" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="460">c4</text>
+<rect x="600" y="372" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="392">d1</text>
+<rect x="96" y="632" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="652">e1</text>
+</svg>

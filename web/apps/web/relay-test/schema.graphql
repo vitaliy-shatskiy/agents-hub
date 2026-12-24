@@ -1,0 +1,8 @@
+# Test-only stub: the real schema is schema/agentshub.graphql (exported by the hub).
+type Query {
+  viewer: Viewer
+}
+
+type Viewer {
+  name: String
+}

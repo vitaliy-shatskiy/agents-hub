@@ -1,0 +1,46 @@
+{
+  "$comment": "An invented landscape configuration for LandscapeConfigTests: the shape of a real example, no real machine.",
+  "title": "Cafe landscape",
+  "core": {
+    "label": "Cafe",
+    "settings": "%USERPROFILE%\\.barista\\settings.json"
+  },
+  "sources": {
+    "hooks": {
+      "manifest": "%USERPROFILE%\\.barista-tools\\common\\pourhost\\hooks.manifest.json",
+      "settings": "%USERPROFILE%\\.barista\\settings.json",
+      "host": { "run": "brew", "event": "pour", "member": "--cup", "exe": "pourhost", "manifestKey": "pourhost", "wrappers": ["grind-timer"] }
+    },
+    "plugins": {
+      "installedFile": "%USERPROFILE%\\.barista\\plugins\\installed_plugins.json"
+    },
+    "skills": {
+      "dirs": [
+        { "label": "user", "path": "%USERPROFILE%\\.barista\\skills" },
+        { "label": "night shift", "path": "~\\.barista-night\\skills" }
+      ],
+      "plugins": true
+    },
+    "agents": {
+      "kindWords": [],
+      "dirs": [ { "label": "user", "path": "%USERPROFILE%\\.barista\\agents" } ],
+      "plugins": true
+    },
+    "rules": {
+      "dirs": [ { "label": "user", "path": "%USERPROFILE%\\.barista\\rules" } ],
+      "registry": "%USERPROFILE%\\.barista-tools\\common\\hooks\\recipe-registry.js"
+    },
+    "tools": {
+      "root": "%USERPROFILE%\\.barista-tools",
+      "sharedTier": "common"
+    },
+    "mcp": {
+      "claudeJson": "%USERPROFILE%\\.barista.json",
+      "plugins": true
+    }
+  },
+  "project": {
+    "label": "Cafe Hub",
+    "planned": "planned/cafe-hub.json"
+  }
+}

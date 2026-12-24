@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2209" height="832" viewBox="0 0 2209 832" font-family="sans-serif" font-size="11">
+<rect x="0" y="0" width="2209" height="832" fill="#fafafa"/>
+<rect x="72" y="72" width="256" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="74" width="232" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="88">task 2</text>
+<rect x="72" y="264" width="480" height="236" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="266" width="264" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="280">rule 5</text>
+<rect x="72" y="524" width="480" height="236" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="526" width="264" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="540">card 5</text>
+<rect x="744" y="72" width="256" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="756" y="74" width="232" height="20" fill="#eee" stroke="#999"/>
+<text x="762" y="88">fact 2</text>
+<rect x="744" y="264" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="756" y="266" width="264" height="20" fill="#eee" stroke="#999"/>
+<text x="762" y="280">task 4</text>
+<rect x="1545" y="72" width="480" height="236" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="1557" y="74" width="264" height="20" fill="#eee" stroke="#999"/>
+<text x="1563" y="88">card 6</text>
+<rect x="1545" y="332" width="480" height="236" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="1557" y="334" width="264" height="20" fill="#eee" stroke="#999"/>
+<text x="1563" y="348">fact 6</text>
+<polyline points="2025.5,288.5 2041.5,288.5 2041.5,548.5 2025.5,548.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="552.5,480.5 576.5,480.5 576.5,740.5 552.5,740.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1545.5,548.5 1256.5,548.5 1256.5,420.5 1224.5,420.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1545.5,288.5 1264.5,288.5 1264.5,114.5 976.5,114.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1545.5,288.5 1264.5,288.5 1264.5,182.5 976.5,182.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="552.5,480.5 568.5,480.5 568.5,710.5 304.5,710.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="744.5,412.5 600.5,412.5 600.5,732.5 552.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1545.5,548.5 1256.5,548.5 1256.5,190.5 976.5,190.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1545.5,548.5 1256.5,548.5 1256.5,130.5 976.5,130.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="744.5,412.5 600.5,412.5 600.5,472.5 552.5,472.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1545.5,288.5 1264.5,288.5 1264.5,404.5 1224.5,404.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1224.5,412.5 1240.5,412.5 1240.5,122.5 976.5,122.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="552.5,740.5 584.5,740.5 584.5,450.5 304.5,450.5" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="96" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="116">n:0000</text>
+<rect x="96" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="184">n:0016</text>
+<rect x="96" y="288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="308">n:0029</text>
+<rect x="96" y="356" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="376">n:0009</text>
+<rect x="96" y="424" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="444">n:0018</text>
+<rect x="320" y="288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="308">n:0020</text>
+<rect x="320" y="356" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="376">n:0003</text>
+<rect x="96" y="548" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="568">n:0007</text>
+<rect x="96" y="616" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="636">n:0006</text>
+<rect x="96" y="684" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="704">n:0027</text>
+<rect x="320" y="548" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="568">n:0022</text>
+<rect x="320" y="616" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="636">n:0013</text>
+<rect x="768" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="774" y="116">n:0024</text>
+<rect x="768" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="774" y="184">n:0001</text>
+<rect x="768" y="288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="774" y="308">n:0004</text>
+<rect x="768" y="356" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="774" y="376">n:0023</text>
+<rect x="992" y="288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="998" y="308">n:0026</text>
+<rect x="992" y="356" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="998" y="376">n:0010</text>
+<rect x="1569" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1575" y="116">n:0014</text>
+<rect x="1569" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1575" y="184">n:0015</text>
+<rect x="1569" y="232" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1575" y="252">n:0011</text>
+<rect x="1793" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1799" y="116">n:0002</text>
+<rect x="1793" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1799" y="184">n:0008</text>
+<rect x="1793" y="232" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1799" y="252">n:0021</text>
+<rect x="1569" y="356" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1575" y="376">n:0028</text>
+<rect x="1569" y="424" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1575" y="444">n:0005</text>
+<rect x="1569" y="492" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1575" y="512">n:0012</text>
+<rect x="1793" y="356" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1799" y="376">n:0025</text>
+<rect x="1793" y="424" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1799" y="444">n:0017</text>
+<rect x="1793" y="492" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1799" y="512">n:0019</text>
+</svg>

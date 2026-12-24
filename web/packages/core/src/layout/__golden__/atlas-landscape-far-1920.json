@@ -1,0 +1,7487 @@
+{
+ "width": 1632,
+ "height": 1572,
+ "compact": false,
+ "level": "far",
+ "nodes": [
+  {
+   "id": "n:0222",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 96,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "card",
+   "current": false,
+   "group": "g:00",
+   "ports": []
+  },
+  {
+   "id": "n:0340",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 164,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "card",
+   "current": false,
+   "group": "g:00",
+   "ports": []
+  },
+  {
+   "id": "n:0314",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 232,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "agent",
+   "current": false,
+   "group": "g:00",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:00",
+   "kind": "stack",
+   "box": {
+    "x": 96,
+    "y": 300,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": false,
+   "count": 40,
+   "members": [
+    "n:0000",
+    "n:0027",
+    "n:0047",
+    "n:0070",
+    "n:0073",
+    "n:0082",
+    "n:0101",
+    "n:0102",
+    "n:0105",
+    "n:0122",
+    "n:0131",
+    "n:0132",
+    "n:0140",
+    "n:0141",
+    "n:0164",
+    "n:0165",
+    "n:0170",
+    "n:0177",
+    "n:0216",
+    "n:0224",
+    "n:0255",
+    "n:0260",
+    "n:0263",
+    "n:0357",
+    "n:0387",
+    "n:0399",
+    "n:0414",
+    "n:0418",
+    "n:0419",
+    "n:0421",
+    "n:0429",
+    "n:0443",
+    "n:0444",
+    "n:0458",
+    "n:0469",
+    "n:0472",
+    "n:0479",
+    "n:0491",
+    "n:0502",
+    "n:0509"
+   ],
+   "group": "g:00",
+   "ports": []
+  },
+  {
+   "id": "n:0464",
+   "kind": "node",
+   "box": {
+    "x": 376,
+    "y": 96,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "fact",
+   "current": false,
+   "group": "g:04",
+   "ports": [],
+   "flag": 1
+  },
+  {
+   "id": "n:0242",
+   "kind": "node",
+   "box": {
+    "x": 376,
+    "y": 164,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "rule",
+   "current": false,
+   "group": "g:04",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0228",
+   "kind": "node",
+   "box": {
+    "x": 376,
+    "y": 232,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "agent",
+   "current": false,
+   "group": "g:04",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "stack:g:04",
+   "kind": "stack",
+   "box": {
+    "x": 376,
+    "y": 300,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": false,
+   "count": 36,
+   "members": [
+    "n:0004",
+    "n:0031",
+    "n:0038",
+    "n:0040",
+    "n:0045",
+    "n:0072",
+    "n:0092",
+    "n:0099",
+    "n:0114",
+    "n:0190",
+    "n:0198",
+    "n:0215",
+    "n:0250",
+    "n:0264",
+    "n:0274",
+    "n:0279",
+    "n:0288",
+    "n:0293",
+    "n:0297",
+    "n:0310",
+    "n:0316",
+    "n:0320",
+    "n:0333",
+    "n:0352",
+    "n:0356",
+    "n:0373",
+    "n:0375",
+    "n:0393",
+    "n:0410",
+    "n:0423",
+    "n:0432",
+    "n:0452",
+    "n:0456",
+    "n:0470",
+    "n:0489",
+    "n:0528"
+   ],
+   "group": "g:04",
+   "ports": []
+  },
+  {
+   "id": "n:0504",
+   "kind": "node",
+   "box": {
+    "x": 656,
+    "y": 96,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": false,
+   "group": "g:08",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0229",
+   "kind": "node",
+   "box": {
+    "x": 656,
+    "y": 164,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "rule",
+   "current": false,
+   "group": "g:08",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0080",
+   "kind": "node",
+   "box": {
+    "x": 656,
+    "y": 232,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "skill",
+   "current": false,
+   "group": "g:08",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:08",
+   "kind": "stack",
+   "box": {
+    "x": 656,
+    "y": 300,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": false,
+   "count": 42,
+   "members": [
+    "n:0008",
+    "n:0041",
+    "n:0043",
+    "n:0050",
+    "n:0055",
+    "n:0056",
+    "n:0058",
+    "n:0059",
+    "n:0062",
+    "n:0068",
+    "n:0079",
+    "n:0109",
+    "n:0124",
+    "n:0134",
+    "n:0157",
+    "n:0184",
+    "n:0196",
+    "n:0203",
+    "n:0254",
+    "n:0256",
+    "n:0290",
+    "n:0298",
+    "n:0325",
+    "n:0329",
+    "n:0342",
+    "n:0346",
+    "n:0353",
+    "n:0361",
+    "n:0363",
+    "n:0367",
+    "n:0377",
+    "n:0402",
+    "n:0409",
+    "n:0416",
+    "n:0440",
+    "n:0442",
+    "n:0446",
+    "n:0461",
+    "n:0483",
+    "n:0497",
+    "n:0515",
+    "n:0517"
+   ],
+   "group": "g:08",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0226",
+   "kind": "node",
+   "box": {
+    "x": 936,
+    "y": 96,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": false,
+   "group": "g:12",
+   "ports": [],
+   "flag": 1
+  },
+  {
+   "id": "n:0407",
+   "kind": "node",
+   "box": {
+    "x": 936,
+    "y": 164,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "card",
+   "current": false,
+   "group": "g:12",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0166",
+   "kind": "node",
+   "box": {
+    "x": 936,
+    "y": 232,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "agent",
+   "current": false,
+   "group": "g:12",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:12",
+   "kind": "stack",
+   "box": {
+    "x": 936,
+    "y": 300,
+    "w": 208,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": false,
+   "count": 36,
+   "members": [
+    "n:0012",
+    "n:0017",
+    "n:0018",
+    "n:0049",
+    "n:0052",
+    "n:0067",
+    "n:0074",
+    "n:0083",
+    "n:0103",
+    "n:0116",
+    "n:0158",
+    "n:0182",
+    "n:0206",
+    "n:0212",
+    "n:0244",
+    "n:0262",
+    "n:0271",
+    "n:0272",
+    "n:0315",
+    "n:0318",
+    "n:0319",
+    "n:0351",
+    "n:0354",
+    "n:0366",
+    "n:0370",
+    "n:0378",
+    "n:0388",
+    "n:0398",
+    "n:0400",
+    "n:0425",
+    "n:0433",
+    "n:0459",
+    "n:0473",
+    "n:0490",
+    "n:0513",
+    "n:0529"
+   ],
+   "group": "g:12",
+   "ports": []
+  },
+  {
+   "id": "n:0501",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 588,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "group": "g:01",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0210",
+   "kind": "node",
+   "box": {
+    "x": 320,
+    "y": 588,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "fact",
+   "current": false,
+   "group": "g:01",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0268",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 656,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "agent",
+   "current": false,
+   "group": "g:01",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:01",
+   "kind": "stack",
+   "box": {
+    "x": 320,
+    "y": 656,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "fact",
+   "current": false,
+   "count": 36,
+   "members": [
+    "n:0001",
+    "n:0021",
+    "n:0022",
+    "n:0028",
+    "n:0071",
+    "n:0084",
+    "n:0097",
+    "n:0117",
+    "n:0151",
+    "n:0155",
+    "n:0178",
+    "n:0189",
+    "n:0204",
+    "n:0218",
+    "n:0249",
+    "n:0285",
+    "n:0291",
+    "n:0294",
+    "n:0299",
+    "n:0300",
+    "n:0301",
+    "n:0307",
+    "n:0312",
+    "n:0336",
+    "n:0338",
+    "n:0343",
+    "n:0372",
+    "n:0381",
+    "n:0386",
+    "n:0403",
+    "n:0408",
+    "n:0428",
+    "n:0436",
+    "n:0488",
+    "n:0508",
+    "n:0520"
+   ],
+   "group": "g:01",
+   "ports": [],
+   "flag": 4
+  },
+  {
+   "id": "n:0005",
+   "kind": "node",
+   "box": {
+    "x": 600,
+    "y": 588,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "group": "g:05",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0500",
+   "kind": "node",
+   "box": {
+    "x": 824,
+    "y": 588,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "fact",
+   "current": false,
+   "group": "g:05",
+   "ports": []
+  },
+  {
+   "id": "n:0431",
+   "kind": "node",
+   "box": {
+    "x": 600,
+    "y": 656,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "card",
+   "current": false,
+   "group": "g:05",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "stack:g:05",
+   "kind": "stack",
+   "box": {
+    "x": 824,
+    "y": 656,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "fact",
+   "current": false,
+   "count": 41,
+   "members": [
+    "n:0013",
+    "n:0016",
+    "n:0039",
+    "n:0044",
+    "n:0053",
+    "n:0091",
+    "n:0106",
+    "n:0113",
+    "n:0121",
+    "n:0136",
+    "n:0145",
+    "n:0147",
+    "n:0162",
+    "n:0174",
+    "n:0186",
+    "n:0192",
+    "n:0201",
+    "n:0209",
+    "n:0219",
+    "n:0221",
+    "n:0234",
+    "n:0245",
+    "n:0251",
+    "n:0252",
+    "n:0257",
+    "n:0266",
+    "n:0286",
+    "n:0302",
+    "n:0335",
+    "n:0374",
+    "n:0415",
+    "n:0417",
+    "n:0430",
+    "n:0448",
+    "n:0454",
+    "n:0463",
+    "n:0485",
+    "n:0492",
+    "n:0510",
+    "n:0514",
+    "n:0519"
+   ],
+   "group": "g:05",
+   "ports": []
+  },
+  {
+   "id": "n:0450",
+   "kind": "node",
+   "box": {
+    "x": 1104,
+    "y": 588,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "rule",
+   "current": false,
+   "group": "g:09",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0524",
+   "kind": "node",
+   "box": {
+    "x": 1328,
+    "y": 588,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "skill",
+   "current": false,
+   "group": "g:09",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0146",
+   "kind": "node",
+   "box": {
+    "x": 1104,
+    "y": 656,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "skill",
+   "current": false,
+   "group": "g:09",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "stack:g:09",
+   "kind": "stack",
+   "box": {
+    "x": 1328,
+    "y": 656,
+    "w": 208,
+    "h": 52
+   },
+   "column": 1,
+   "type": "fact",
+   "current": false,
+   "count": 35,
+   "members": [
+    "n:0009",
+    "n:0020",
+    "n:0042",
+    "n:0054",
+    "n:0064",
+    "n:0077",
+    "n:0119",
+    "n:0126",
+    "n:0159",
+    "n:0180",
+    "n:0183",
+    "n:0191",
+    "n:0195",
+    "n:0197",
+    "n:0211",
+    "n:0213",
+    "n:0261",
+    "n:0283",
+    "n:0292",
+    "n:0313",
+    "n:0323",
+    "n:0355",
+    "n:0362",
+    "n:0383",
+    "n:0411",
+    "n:0420",
+    "n:0434",
+    "n:0465",
+    "n:0484",
+    "n:0498",
+    "n:0499",
+    "n:0503",
+    "n:0518",
+    "n:0526",
+    "n:0527"
+   ],
+   "group": "g:09",
+   "ports": []
+  },
+  {
+   "id": "n:0120",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 904,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "rule",
+   "current": false,
+   "group": "g:02",
+   "ports": [],
+   "flag": 1
+  },
+  {
+   "id": "n:0471",
+   "kind": "node",
+   "box": {
+    "x": 320,
+    "y": 904,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "rule",
+   "current": false,
+   "group": "g:02",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0522",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 972,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "agent",
+   "current": false,
+   "group": "g:02",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:02",
+   "kind": "stack",
+   "box": {
+    "x": 320,
+    "y": 972,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "card",
+   "current": false,
+   "count": 40,
+   "members": [
+    "n:0002",
+    "n:0033",
+    "n:0065",
+    "n:0066",
+    "n:0069",
+    "n:0087",
+    "n:0107",
+    "n:0135",
+    "n:0138",
+    "n:0142",
+    "n:0148",
+    "n:0149",
+    "n:0150",
+    "n:0163",
+    "n:0168",
+    "n:0171",
+    "n:0179",
+    "n:0199",
+    "n:0202",
+    "n:0205",
+    "n:0231",
+    "n:0240",
+    "n:0241",
+    "n:0278",
+    "n:0308",
+    "n:0321",
+    "n:0332",
+    "n:0334",
+    "n:0358",
+    "n:0359",
+    "n:0360",
+    "n:0376",
+    "n:0401",
+    "n:0422",
+    "n:0439",
+    "n:0445",
+    "n:0449",
+    "n:0476",
+    "n:0477",
+    "n:0481"
+   ],
+   "group": "g:02",
+   "ports": []
+  },
+  {
+   "id": "n:0460",
+   "kind": "node",
+   "box": {
+    "x": 600,
+    "y": 904,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "card",
+   "current": false,
+   "group": "g:06",
+   "ports": [],
+   "flag": 1
+  },
+  {
+   "id": "n:0185",
+   "kind": "node",
+   "box": {
+    "x": 824,
+    "y": 904,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "card",
+   "current": false,
+   "group": "g:06",
+   "ports": []
+  },
+  {
+   "id": "n:0154",
+   "kind": "node",
+   "box": {
+    "x": 600,
+    "y": 972,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "agent",
+   "current": false,
+   "group": "g:06",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:06",
+   "kind": "stack",
+   "box": {
+    "x": 824,
+    "y": 972,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "card",
+   "current": false,
+   "count": 39,
+   "members": [
+    "n:0006",
+    "n:0023",
+    "n:0085",
+    "n:0086",
+    "n:0093",
+    "n:0104",
+    "n:0108",
+    "n:0111",
+    "n:0115",
+    "n:0118",
+    "n:0160",
+    "n:0167",
+    "n:0173",
+    "n:0193",
+    "n:0223",
+    "n:0227",
+    "n:0235",
+    "n:0247",
+    "n:0281",
+    "n:0282",
+    "n:0295",
+    "n:0296",
+    "n:0309",
+    "n:0311",
+    "n:0317",
+    "n:0330",
+    "n:0371",
+    "n:0382",
+    "n:0391",
+    "n:0394",
+    "n:0404",
+    "n:0405",
+    "n:0437",
+    "n:0453",
+    "n:0486",
+    "n:0493",
+    "n:0494",
+    "n:0512",
+    "n:0516"
+   ],
+   "group": "g:06",
+   "ports": []
+  },
+  {
+   "id": "n:0129",
+   "kind": "node",
+   "box": {
+    "x": 1104,
+    "y": 904,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "rule",
+   "current": false,
+   "group": "g:10",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0349",
+   "kind": "node",
+   "box": {
+    "x": 1328,
+    "y": 904,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "rule",
+   "current": false,
+   "group": "g:10",
+   "ports": [],
+   "flag": 1
+  },
+  {
+   "id": "n:0258",
+   "kind": "node",
+   "box": {
+    "x": 1104,
+    "y": 972,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "agent",
+   "current": false,
+   "group": "g:10",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:10",
+   "kind": "stack",
+   "box": {
+    "x": 1328,
+    "y": 972,
+    "w": 208,
+    "h": 52
+   },
+   "column": 2,
+   "type": "card",
+   "current": false,
+   "count": 34,
+   "members": [
+    "n:0010",
+    "n:0029",
+    "n:0051",
+    "n:0081",
+    "n:0090",
+    "n:0123",
+    "n:0127",
+    "n:0137",
+    "n:0144",
+    "n:0187",
+    "n:0194",
+    "n:0230",
+    "n:0233",
+    "n:0236",
+    "n:0248",
+    "n:0265",
+    "n:0276",
+    "n:0304",
+    "n:0305",
+    "n:0306",
+    "n:0331",
+    "n:0347",
+    "n:0369",
+    "n:0380",
+    "n:0390",
+    "n:0392",
+    "n:0397",
+    "n:0413",
+    "n:0438",
+    "n:0455",
+    "n:0487",
+    "n:0505",
+    "n:0507",
+    "n:0511"
+   ],
+   "group": "g:10",
+   "ports": []
+  },
+  {
+   "id": "n:0339",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 1220,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "fact",
+   "current": false,
+   "group": "g:03",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0327",
+   "kind": "node",
+   "box": {
+    "x": 320,
+    "y": 1220,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "card",
+   "current": false,
+   "group": "g:03",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0188",
+   "kind": "node",
+   "box": {
+    "x": 96,
+    "y": 1288,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "agent",
+   "current": false,
+   "group": "g:03",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "stack:g:03",
+   "kind": "stack",
+   "box": {
+    "x": 320,
+    "y": 1288,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "rule",
+   "current": false,
+   "count": 29,
+   "members": [
+    "n:0003",
+    "n:0019",
+    "n:0032",
+    "n:0036",
+    "n:0037",
+    "n:0048",
+    "n:0089",
+    "n:0096",
+    "n:0125",
+    "n:0152",
+    "n:0153",
+    "n:0169",
+    "n:0181",
+    "n:0200",
+    "n:0246",
+    "n:0280",
+    "n:0287",
+    "n:0326",
+    "n:0365",
+    "n:0385",
+    "n:0396",
+    "n:0412",
+    "n:0424",
+    "n:0426",
+    "n:0447",
+    "n:0466",
+    "n:0475",
+    "n:0480",
+    "n:0482"
+   ],
+   "group": "g:03",
+   "ports": [],
+   "flag": 1
+  },
+  {
+   "id": "n:0057",
+   "kind": "node",
+   "box": {
+    "x": 600,
+    "y": 1220,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "task",
+   "current": false,
+   "group": "g:07",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "n:0130",
+   "kind": "node",
+   "box": {
+    "x": 824,
+    "y": 1220,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "task",
+   "current": false,
+   "group": "g:07",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0014",
+   "kind": "node",
+   "box": {
+    "x": 600,
+    "y": 1288,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "task",
+   "current": false,
+   "group": "g:07",
+   "ports": [],
+   "flag": 2
+  },
+  {
+   "id": "stack:g:07",
+   "kind": "stack",
+   "box": {
+    "x": 824,
+    "y": 1288,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "rule",
+   "current": false,
+   "count": 47,
+   "members": [
+    "n:0007",
+    "n:0026",
+    "n:0034",
+    "n:0046",
+    "n:0061",
+    "n:0063",
+    "n:0075",
+    "n:0076",
+    "n:0094",
+    "n:0095",
+    "n:0098",
+    "n:0100",
+    "n:0112",
+    "n:0139",
+    "n:0156",
+    "n:0172",
+    "n:0175",
+    "n:0176",
+    "n:0207",
+    "n:0214",
+    "n:0217",
+    "n:0232",
+    "n:0237",
+    "n:0238",
+    "n:0239",
+    "n:0253",
+    "n:0267",
+    "n:0269",
+    "n:0273",
+    "n:0275",
+    "n:0322",
+    "n:0324",
+    "n:0341",
+    "n:0344",
+    "n:0348",
+    "n:0364",
+    "n:0379",
+    "n:0384",
+    "n:0389",
+    "n:0395",
+    "n:0427",
+    "n:0462",
+    "n:0467",
+    "n:0468",
+    "n:0496",
+    "n:0521",
+    "n:0523"
+   ],
+   "group": "g:07",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0030",
+   "kind": "node",
+   "box": {
+    "x": 1104,
+    "y": 1220,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "task",
+   "current": false,
+   "group": "g:11",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0435",
+   "kind": "node",
+   "box": {
+    "x": 1328,
+    "y": 1220,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "fact",
+   "current": false,
+   "group": "g:11",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "n:0277",
+   "kind": "node",
+   "box": {
+    "x": 1104,
+    "y": 1288,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "card",
+   "current": false,
+   "group": "g:11",
+   "ports": [],
+   "flag": 3
+  },
+  {
+   "id": "stack:g:11",
+   "kind": "stack",
+   "box": {
+    "x": 1328,
+    "y": 1288,
+    "w": 208,
+    "h": 52
+   },
+   "column": 3,
+   "type": "rule",
+   "current": false,
+   "count": 36,
+   "members": [
+    "n:0011",
+    "n:0015",
+    "n:0024",
+    "n:0025",
+    "n:0035",
+    "n:0060",
+    "n:0078",
+    "n:0088",
+    "n:0110",
+    "n:0128",
+    "n:0133",
+    "n:0143",
+    "n:0161",
+    "n:0208",
+    "n:0220",
+    "n:0225",
+    "n:0243",
+    "n:0259",
+    "n:0270",
+    "n:0284",
+    "n:0289",
+    "n:0303",
+    "n:0328",
+    "n:0337",
+    "n:0345",
+    "n:0350",
+    "n:0368",
+    "n:0406",
+    "n:0441",
+    "n:0451",
+    "n:0457",
+    "n:0474",
+    "n:0478",
+    "n:0495",
+    "n:0506",
+    "n:0525"
+   ],
+   "group": "g:11",
+   "ports": [],
+   "flag": 5
+  }
+ ],
+ "groups": [
+  {
+   "id": "g:00",
+   "box": {
+    "x": 72,
+    "y": 72,
+    "w": 256,
+    "h": 304
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 43,
+   "band": 0
+  },
+  {
+   "id": "g:04",
+   "box": {
+    "x": 352,
+    "y": 72,
+    "w": 256,
+    "h": 304
+   },
+   "titleBox": {
+    "x": 364,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 39,
+   "band": 0
+  },
+  {
+   "id": "g:08",
+   "box": {
+    "x": 632,
+    "y": 72,
+    "w": 256,
+    "h": 304
+   },
+   "titleBox": {
+    "x": 644,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 45,
+   "band": 0
+  },
+  {
+   "id": "g:12",
+   "box": {
+    "x": 912,
+    "y": 72,
+    "w": 256,
+    "h": 304
+   },
+   "titleBox": {
+    "x": 924,
+    "y": 74,
+    "w": 92,
+    "h": 20
+   },
+   "type": "task",
+   "count": 39,
+   "band": 0
+  },
+  {
+   "id": "g:01",
+   "box": {
+    "x": 72,
+    "y": 564,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 566,
+    "w": 92,
+    "h": 20
+   },
+   "type": "fact",
+   "count": 39,
+   "band": 1
+  },
+  {
+   "id": "g:05",
+   "box": {
+    "x": 576,
+    "y": 564,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 588,
+    "y": 566,
+    "w": 92,
+    "h": 20
+   },
+   "type": "fact",
+   "count": 44,
+   "band": 1
+  },
+  {
+   "id": "g:09",
+   "box": {
+    "x": 1080,
+    "y": 564,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 1092,
+    "y": 566,
+    "w": 92,
+    "h": 20
+   },
+   "type": "fact",
+   "count": 38,
+   "band": 1
+  },
+  {
+   "id": "g:02",
+   "box": {
+    "x": 72,
+    "y": 880,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 882,
+    "w": 92,
+    "h": 20
+   },
+   "type": "card",
+   "count": 43,
+   "band": 2
+  },
+  {
+   "id": "g:06",
+   "box": {
+    "x": 576,
+    "y": 880,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 588,
+    "y": 882,
+    "w": 92,
+    "h": 20
+   },
+   "type": "card",
+   "count": 42,
+   "band": 2
+  },
+  {
+   "id": "g:10",
+   "box": {
+    "x": 1080,
+    "y": 880,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 1092,
+    "y": 882,
+    "w": 92,
+    "h": 20
+   },
+   "type": "card",
+   "count": 37,
+   "band": 2
+  },
+  {
+   "id": "g:03",
+   "box": {
+    "x": 72,
+    "y": 1196,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 84,
+    "y": 1198,
+    "w": 92,
+    "h": 20
+   },
+   "type": "rule",
+   "count": 32,
+   "band": 3
+  },
+  {
+   "id": "g:07",
+   "box": {
+    "x": 576,
+    "y": 1196,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 588,
+    "y": 1198,
+    "w": 92,
+    "h": 20
+   },
+   "type": "rule",
+   "count": 50,
+   "band": 3
+  },
+  {
+   "id": "g:11",
+   "box": {
+    "x": 1080,
+    "y": 1196,
+    "w": 480,
+    "h": 168
+   },
+   "titleBox": {
+    "x": 1092,
+    "y": 1198,
+    "w": 92,
+    "h": 20
+   },
+   "type": "rule",
+   "count": 39,
+   "band": 3
+  }
+ ],
+ "lines": [
+  {
+   "id": "group:g:00|group:g:01",
+   "ids": [
+    "e:0316",
+    "e:0545",
+    "e:0589",
+    "e:0720",
+    "e:0727",
+    "e:0732"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     564
+    ],
+    [
+     532,
+     480
+    ],
+    [
+     292,
+     480
+    ],
+    [
+     292,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     520
+    ],
+    "to": [
+     532,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:01|quiet",
+   "ids": [
+    "e:0050",
+    "e:0329"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:01",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     564
+    ],
+    [
+     532,
+     480
+    ],
+    [
+     300,
+     480
+    ],
+    [
+     300,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     520
+    ],
+    "to": [
+     532,
+     564
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:00|group:g:04",
+   "ids": [
+    "e:0027",
+    "e:0071",
+    "e:0169",
+    "e:0192",
+    "e:0337",
+    "e:0355",
+    "e:0485",
+    "e:0609",
+    "e:0626",
+    "e:0723"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:04",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     376
+    ],
+    [
+     308,
+     392
+    ],
+    [
+     588,
+     392
+    ],
+    [
+     588,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     392
+    ],
+    "to": [
+     580,
+     392
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:05",
+   "ids": [
+    "e:0031",
+    "e:0086",
+    "e:0117",
+    "e:0327",
+    "e:0447",
+    "e:0635"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     564
+    ],
+    [
+     1036,
+     488
+    ],
+    [
+     316,
+     488
+    ],
+    [
+     316,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     520
+    ],
+    "to": [
+     1036,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:08",
+   "ids": [
+    "e:0022",
+    "e:0417",
+    "e:0473",
+    "e:0502",
+    "e:0514",
+    "e:0530",
+    "e:0606",
+    "e:0661",
+    "e:0693"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:08",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     376
+    ],
+    [
+     308,
+     424
+    ],
+    [
+     868,
+     424
+    ],
+    [
+     868,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     424
+    ],
+    "to": [
+     860,
+     424
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:08|quiet",
+   "ids": [
+    "e:0436"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:08",
+   "type": "links",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     376
+    ],
+    [
+     308,
+     432
+    ],
+    [
+     868,
+     432
+    ],
+    [
+     868,
+     376
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     432
+    ],
+    "to": [
+     860,
+     432
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:00|group:g:09",
+   "ids": [
+    "e:0040",
+    "e:0095",
+    "e:0163",
+    "e:0348",
+    "e:0383"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     564
+    ],
+    [
+     1540,
+     472
+    ],
+    [
+     324,
+     472
+    ],
+    [
+     324,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     520
+    ],
+    "to": [
+     1540,
+     564
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:12",
+   "ids": [
+    "e:0098",
+    "e:0195",
+    "e:0255",
+    "e:0360",
+    "e:0411",
+    "e:0416",
+    "e:0556",
+    "e:0561",
+    "e:0604",
+    "e:0667",
+    "e:0699"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:12",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     376
+    ],
+    [
+     308,
+     448
+    ],
+    [
+     1148,
+     448
+    ],
+    [
+     1148,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     448
+    ],
+    "to": [
+     1140,
+     448
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:12|quiet",
+   "ids": [
+    "e:0262"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:12",
+   "type": "links",
+   "kind": "bracket",
+   "points": [
+    [
+     308,
+     376
+    ],
+    [
+     308,
+     456
+    ],
+    [
+     1148,
+     456
+    ],
+    [
+     1148,
+     376
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     316,
+     456
+    ],
+    "to": [
+     1140,
+     456
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:01|group:g:02",
+   "ids": [
+    "e:0006",
+    "e:0049",
+    "e:0203",
+    "e:0306",
+    "e:0392",
+    "e:0396",
+    "e:0480",
+    "e:0529",
+    "e:0659",
+    "e:0717"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     880
+    ],
+    [
+     532,
+     788
+    ],
+    [
+     516,
+     788
+    ],
+    [
+     516,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     836
+    ],
+    "to": [
+     532,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:06",
+   "ids": [
+    "e:0199",
+    "e:0304",
+    "e:0314",
+    "e:0324",
+    "e:0338",
+    "e:0434",
+    "e:0499",
+    "e:0541"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     880
+    ],
+    [
+     1036,
+     804
+    ],
+    [
+     524,
+     804
+    ],
+    [
+     524,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     836
+    ],
+    "to": [
+     1036,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:09",
+   "ids": [
+    "e:0101",
+    "e:0158",
+    "e:0331",
+    "e:0446",
+    "e:0457",
+    "e:0624"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     732
+    ],
+    [
+     532,
+     764
+    ],
+    [
+     1540,
+     764
+    ],
+    [
+     1540,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     764
+    ],
+    "to": [
+     1532,
+     764
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:10",
+   "ids": [
+    "e:0068",
+    "e:0284",
+    "e:0382",
+    "e:0632"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     880
+    ],
+    [
+     1540,
+     796
+    ],
+    [
+     548,
+     796
+    ],
+    [
+     548,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": true,
+   "zone": {
+    "from": [
+     1540,
+     836
+    ],
+    "to": [
+     1540,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:03",
+   "ids": [
+    "e:0057",
+    "e:0139",
+    "e:0227",
+    "e:0233",
+    "e:0271",
+    "e:0326",
+    "e:0385",
+    "e:0421",
+    "e:0474",
+    "e:0496",
+    "e:0610",
+    "e:0652",
+    "e:0708",
+    "e:0722"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1104
+    ],
+    [
+     516,
+     1104
+    ],
+    [
+     516,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     516,
+     1152
+    ],
+    "to": [
+     516,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:06",
+   "ids": [
+    "e:0063",
+    "e:0067",
+    "e:0073",
+    "e:0131",
+    "e:0197",
+    "e:0268",
+    "e:0312",
+    "e:0346",
+    "e:0377",
+    "e:0492",
+    "e:0493",
+    "e:0515",
+    "e:0578",
+    "e:0579",
+    "e:0647",
+    "e:0681",
+    "e:0688"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1064
+    ],
+    [
+     1036,
+     1064
+    ],
+    [
+     1036,
+     1048
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     1064
+    ],
+    "to": [
+     1028,
+     1064
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:02|group:g:07",
+   "ids": [
+    "e:0011",
+    "e:0186",
+    "e:0257",
+    "e:0298",
+    "e:0409",
+    "e:0520",
+    "e:0551",
+    "e:0576",
+    "e:0595",
+    "e:0598",
+    "e:0705",
+    "e:0716"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1104
+    ],
+    [
+     1020,
+     1104
+    ],
+    [
+     1020,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1020,
+     1152
+    ],
+    "to": [
+     1020,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:10",
+   "ids": [
+    "e:0119",
+    "e:0124",
+    "e:0247",
+    "e:0497",
+    "e:0537"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1088
+    ],
+    [
+     1540,
+     1088
+    ],
+    [
+     1540,
+     1048
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     1088
+    ],
+    "to": [
+     1532,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:11",
+   "ids": [
+    "e:0115",
+    "e:0149",
+    "e:0237",
+    "e:0251",
+    "e:0332",
+    "e:0460",
+    "e:0471",
+    "e:0608",
+    "e:0682",
+    "e:0714"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1104
+    ],
+    [
+     1524,
+     1104
+    ],
+    [
+     1524,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1524,
+     1152
+    ],
+    "to": [
+     1524,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:01",
+   "ids": [
+    "e:0005",
+    "e:0008",
+    "e:0081",
+    "e:0122",
+    "e:0150",
+    "e:0352",
+    "e:0379",
+    "e:0404",
+    "e:0597",
+    "e:0643"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     564
+    ],
+    [
+     532,
+     480
+    ],
+    [
+     572,
+     480
+    ],
+    [
+     572,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     520
+    ],
+    "to": [
+     532,
+     564
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:04|group:g:05",
+   "ids": [
+    "e:0019",
+    "e:0033",
+    "e:0054",
+    "e:0285",
+    "e:0315",
+    "e:0334",
+    "e:0347",
+    "e:0393",
+    "e:0449",
+    "e:0464",
+    "e:0500",
+    "e:0638"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     564
+    ],
+    [
+     1036,
+     488
+    ],
+    [
+     580,
+     488
+    ],
+    [
+     580,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     520
+    ],
+    "to": [
+     1036,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:08",
+   "ids": [
+    "e:0128",
+    "e:0317",
+    "e:0431",
+    "e:0531",
+    "e:0586",
+    "e:0599",
+    "e:0617"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:08",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     588,
+     376
+    ],
+    [
+     588,
+     400
+    ],
+    [
+     868,
+     400
+    ],
+    [
+     868,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     596,
+     400
+    ],
+    "to": [
+     860,
+     400
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:08|quiet",
+   "ids": [
+    "e:0274"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:08",
+   "type": "links",
+   "kind": "bracket",
+   "points": [
+    [
+     588,
+     376
+    ],
+    [
+     588,
+     408
+    ],
+    [
+     868,
+     408
+    ],
+    [
+     868,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     596,
+     408
+    ],
+    "to": [
+     860,
+     408
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:04|group:g:09",
+   "ids": [
+    "e:0041",
+    "e:0153",
+    "e:0166",
+    "e:0269",
+    "e:0290",
+    "e:0394",
+    "e:0616",
+    "e:0698"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     564
+    ],
+    [
+     1540,
+     472
+    ],
+    [
+     596,
+     472
+    ],
+    [
+     596,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     520
+    ],
+    "to": [
+     1540,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:09|quiet",
+   "ids": [
+    "e:0674",
+    "e:0724"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     564
+    ],
+    [
+     1540,
+     472
+    ],
+    [
+     604,
+     472
+    ],
+    [
+     604,
+     376
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     520
+    ],
+    "to": [
+     1540,
+     564
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:04|group:g:12",
+   "ids": [
+    "e:0052",
+    "e:0077",
+    "e:0623",
+    "e:0655",
+    "e:0657",
+    "e:0675"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:12",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     588,
+     376
+    ],
+    [
+     588,
+     440
+    ],
+    [
+     1148,
+     440
+    ],
+    [
+     1148,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     596,
+     440
+    ],
+    "to": [
+     1140,
+     440
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:05|group:g:02",
+   "ids": [
+    "e:0058",
+    "e:0103",
+    "e:0214",
+    "e:0234",
+    "e:0242",
+    "e:0270",
+    "e:0344",
+    "e:0381",
+    "e:0478",
+    "e:0528",
+    "e:0658",
+    "e:0669",
+    "e:0704"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     880
+    ],
+    [
+     532,
+     788
+    ],
+    [
+     1020,
+     788
+    ],
+    [
+     1020,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     836
+    ],
+    "to": [
+     532,
+     880
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:05|group:g:06",
+   "ids": [
+    "e:0127",
+    "e:0662",
+    "e:0718",
+    "e:0736"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     880
+    ],
+    [
+     1036,
+     804
+    ],
+    [
+     1044,
+     804
+    ],
+    [
+     1044,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": true,
+   "zone": {
+    "from": [
+     1036,
+     836
+    ],
+    "to": [
+     1036,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:05|group:g:09",
+   "ids": [
+    "e:0279",
+    "e:0301",
+    "e:0336",
+    "e:0420",
+    "e:0440",
+    "e:0448",
+    "e:0532",
+    "e:0568",
+    "e:0695",
+    "e:0696"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     732
+    ],
+    [
+     1036,
+     756
+    ],
+    [
+     1540,
+     756
+    ],
+    [
+     1540,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     756
+    ],
+    "to": [
+     1532,
+     756
+    ]
+   }
+  },
+  {
+   "id": "group:g:05|group:g:10",
+   "ids": [
+    "e:0090",
+    "e:0200",
+    "e:0201",
+    "e:0373",
+    "e:0390",
+    "e:0410",
+    "e:0413",
+    "e:0560",
+    "e:0653",
+    "e:0702"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     880
+    ],
+    [
+     1540,
+     796
+    ],
+    [
+     1052,
+     796
+    ],
+    [
+     1052,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     836
+    ],
+    "to": [
+     1540,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:06|group:g:03",
+   "ids": [
+    "e:0097",
+    "e:0144",
+    "e:0376",
+    "e:0571",
+    "e:0591"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     1048
+    ],
+    [
+     1036,
+     1120
+    ],
+    [
+     524,
+     1120
+    ],
+    [
+     524,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     524,
+     1152
+    ],
+    "to": [
+     524,
+     1196
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:06|group:g:07",
+   "ids": [
+    "e:0056",
+    "e:0087",
+    "e:0295",
+    "e:0506",
+    "e:0544",
+    "e:0603",
+    "e:0642"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     1048
+    ],
+    [
+     1036,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     1152
+    ],
+    "to": [
+     1036,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "group:g:06|group:g:07|quiet",
+   "ids": [
+    "e:0100",
+    "e:0735"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     1048
+    ],
+    [
+     1036,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     1152
+    ],
+    "to": [
+     1036,
+     1196
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:06|group:g:11",
+   "ids": [
+    "e:0012",
+    "e:0083",
+    "e:0088",
+    "e:0093",
+    "e:0137",
+    "e:0223",
+    "e:0504",
+    "e:0508",
+    "e:0510",
+    "e:0548",
+    "e:0585",
+    "e:0664"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     1048
+    ],
+    [
+     1036,
+     1120
+    ],
+    [
+     1540,
+     1120
+    ],
+    [
+     1540,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     1152
+    ],
+    "to": [
+     1540,
+     1196
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:07|group:g:11",
+   "ids": [
+    "e:0194",
+    "e:0283",
+    "e:0286",
+    "e:0361",
+    "e:0395",
+    "e:0719"
+   ],
+   "a": "group:g:07",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     1364
+    ],
+    [
+     1036,
+     1388
+    ],
+    [
+     1540,
+     1388
+    ],
+    [
+     1540,
+     1364
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     1388
+    ],
+    "to": [
+     1532,
+     1388
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:08|group:g:01",
+   "ids": [
+    "e:0034",
+    "e:0130",
+    "e:0224",
+    "e:0422",
+    "e:0700",
+    "e:0739"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     564
+    ],
+    [
+     532,
+     480
+    ],
+    [
+     852,
+     480
+    ],
+    [
+     852,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     520
+    ],
+    "to": [
+     532,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:05",
+   "ids": [
+    "e:0155",
+    "e:0178",
+    "e:0206",
+    "e:0481",
+    "e:0482",
+    "e:0527",
+    "e:0555",
+    "e:0567",
+    "e:0630",
+    "e:0703"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     564
+    ],
+    [
+     1036,
+     488
+    ],
+    [
+     860,
+     488
+    ],
+    [
+     860,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     520
+    ],
+    "to": [
+     1036,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:09",
+   "ids": [
+    "e:0105",
+    "e:0116",
+    "e:0133",
+    "e:0240",
+    "e:0244",
+    "e:0313",
+    "e:0465",
+    "e:0684",
+    "e:0715"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     564
+    ],
+    [
+     1540,
+     472
+    ],
+    [
+     876,
+     472
+    ],
+    [
+     876,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     520
+    ],
+    "to": [
+     1540,
+     564
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:08|group:g:12",
+   "ids": [
+    "e:0064",
+    "e:0082",
+    "e:0123",
+    "e:0187",
+    "e:0291",
+    "e:0424",
+    "e:0512",
+    "e:0602"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:12",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     868,
+     376
+    ],
+    [
+     868,
+     416
+    ],
+    [
+     1148,
+     416
+    ],
+    [
+     1148,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     876,
+     416
+    ],
+    "to": [
+     1140,
+     416
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:02",
+   "ids": [
+    "e:0024",
+    "e:0030",
+    "e:0152",
+    "e:0254",
+    "e:0356",
+    "e:0590",
+    "e:0601",
+    "e:0634"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     880
+    ],
+    [
+     532,
+     788
+    ],
+    [
+     1524,
+     788
+    ],
+    [
+     1524,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     836
+    ],
+    "to": [
+     532,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:06",
+   "ids": [
+    "e:0007",
+    "e:0009",
+    "e:0104",
+    "e:0212",
+    "e:0281",
+    "e:0351",
+    "e:0677"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     880
+    ],
+    [
+     1036,
+     804
+    ],
+    [
+     1548,
+     804
+    ],
+    [
+     1548,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     836
+    ],
+    "to": [
+     1036,
+     880
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:09|group:g:10",
+   "ids": [
+    "e:0121",
+    "e:0249",
+    "e:0359",
+    "e:0401",
+    "e:0425",
+    "e:0479",
+    "e:0631"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     880
+    ],
+    [
+     1540,
+     796
+    ],
+    [
+     1556,
+     796
+    ],
+    [
+     1556,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     836
+    ],
+    "to": [
+     1540,
+     880
+    ]
+   }
+  },
+  {
+   "id": "group:g:10|group:g:07",
+   "ids": [
+    "e:0074",
+    "e:0109",
+    "e:0134",
+    "e:0151",
+    "e:0156",
+    "e:0167",
+    "e:0189",
+    "e:0278",
+    "e:0287",
+    "e:0289",
+    "e:0475",
+    "e:0488",
+    "e:0580",
+    "e:0581"
+   ],
+   "a": "group:g:10",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     1048
+    ],
+    [
+     1540,
+     1112
+    ],
+    [
+     1044,
+     1112
+    ],
+    [
+     1044,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     1152
+    ],
+    "to": [
+     1044,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "group:g:10|group:g:07|quiet",
+   "ids": [
+    "e:0179",
+    "e:0557"
+   ],
+   "a": "group:g:10",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     1048
+    ],
+    [
+     1540,
+     1112
+    ],
+    [
+     1052,
+     1112
+    ],
+    [
+     1052,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1052,
+     1152
+    ],
+    "to": [
+     1052,
+     1196
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:10|group:g:11",
+   "ids": [
+    "e:0112",
+    "e:0217",
+    "e:0248",
+    "e:0649"
+   ],
+   "a": "group:g:10",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     1048
+    ],
+    [
+     1540,
+     1112
+    ],
+    [
+     1548,
+     1112
+    ],
+    [
+     1548,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": true,
+   "zone": {
+    "from": [
+     1548,
+     1152
+    ],
+    "to": [
+     1548,
+     1196
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:12|group:g:01",
+   "ids": [
+    "e:0004",
+    "e:0026",
+    "e:0165",
+    "e:0218",
+    "e:0365"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:01",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     564
+    ],
+    [
+     532,
+     480
+    ],
+    [
+     1132,
+     480
+    ],
+    [
+     1132,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     520
+    ],
+    "to": [
+     532,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:05",
+   "ids": [
+    "e:0211",
+    "e:0256",
+    "e:0292",
+    "e:0340",
+    "e:0374",
+    "e:0439",
+    "e:0620",
+    "e:0706"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     564
+    ],
+    [
+     1036,
+     488
+    ],
+    [
+     1140,
+     488
+    ],
+    [
+     1140,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     520
+    ],
+    "to": [
+     1036,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:09",
+   "ids": [
+    "e:0099",
+    "e:0168",
+    "e:0191",
+    "e:0207",
+    "e:0494",
+    "e:0525",
+    "e:0614",
+    "e:0694"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     564
+    ],
+    [
+     1540,
+     472
+    ],
+    [
+     1156,
+     472
+    ],
+    [
+     1156,
+     376
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1540,
+     520
+    ],
+    "to": [
+     1540,
+     564
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:05",
+   "ids": [
+    "e:0180",
+    "e:0371",
+    "e:0453",
+    "e:0490",
+    "e:0593"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:05",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     732
+    ],
+    [
+     532,
+     748
+    ],
+    [
+     1036,
+     748
+    ],
+    [
+     1036,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     748
+    ],
+    "to": [
+     1028,
+     748
+    ]
+   }
+  },
+  {
+   "id": "group:g:03|group:g:11",
+   "ids": [
+    "e:0014",
+    "e:0245",
+    "e:0407",
+    "e:0487",
+    "e:0534"
+   ],
+   "a": "group:g:03",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     1364
+    ],
+    [
+     532,
+     1404
+    ],
+    [
+     1540,
+     1404
+    ],
+    [
+     1540,
+     1364
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     1404
+    ],
+    "to": [
+     1532,
+     1404
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:06|group:g:10",
+   "ids": [
+    "e:0000",
+    "e:0036",
+    "e:0154",
+    "e:0328",
+    "e:0369",
+    "e:0445"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     1048
+    ],
+    [
+     1036,
+     1080
+    ],
+    [
+     1540,
+     1080
+    ],
+    [
+     1540,
+     1048
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     1080
+    ],
+    "to": [
+     1532,
+     1080
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:02|quiet",
+   "ids": [
+    "e:0501"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:02",
+   "type": "mentions",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     880
+    ],
+    [
+     532,
+     788
+    ],
+    [
+     1532,
+     788
+    ],
+    [
+     1532,
+     732
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     836
+    ],
+    "to": [
+     532,
+     880
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:10|group:g:03",
+   "ids": [
+    "e:0042",
+    "e:0091"
+   ],
+   "a": "group:g:10",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "bus",
+   "points": [
+    [
+     1540,
+     1048
+    ],
+    [
+     1540,
+     1112
+    ],
+    [
+     540,
+     1112
+    ],
+    [
+     540,
+     1196
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": true,
+   "zone": {
+    "from": [
+     540,
+     1152
+    ],
+    "to": [
+     540,
+     1196
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:06|quiet",
+   "ids": [
+    "e:0080"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:06",
+   "type": "cites",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     880
+    ],
+    [
+     1036,
+     804
+    ],
+    [
+     540,
+     804
+    ],
+    [
+     540,
+     732
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     836
+    ],
+    "to": [
+     1036,
+     880
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:01|group:g:09|quiet",
+   "ids": [
+    "e:0264",
+    "e:0400"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:09",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     732
+    ],
+    [
+     532,
+     772
+    ],
+    [
+     1540,
+     772
+    ],
+    [
+     1540,
+     732
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     772
+    ],
+    "to": [
+     1532,
+     772
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:02|group:g:11|quiet",
+   "ids": [
+    "e:0707"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:11",
+   "type": "cites",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1104
+    ],
+    [
+     1532,
+     1104
+    ],
+    [
+     1532,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1532,
+     1152
+    ],
+    "to": [
+     1532,
+     1196
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:03|group:g:07",
+   "ids": [
+    "e:0219",
+    "e:0397",
+    "e:0462"
+   ],
+   "a": "group:g:03",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     1364
+    ],
+    [
+     532,
+     1380
+    ],
+    [
+     1036,
+     1380
+    ],
+    [
+     1036,
+     1364
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": true,
+   "zone": {
+    "from": [
+     540,
+     1380
+    ],
+    "to": [
+     1028,
+     1380
+    ]
+   }
+  },
+  {
+   "id": "group:g:02|group:g:06|quiet",
+   "ids": [
+    "e:0118"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:06",
+   "type": "blocks",
+   "kind": "bracket",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1072
+    ],
+    [
+     1036,
+     1072
+    ],
+    [
+     1036,
+     1048
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     540,
+     1072
+    ],
+    "to": [
+     1028,
+     1072
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:02|group:g:07|quiet",
+   "ids": [
+    "e:0384"
+   ],
+   "a": "group:g:02",
+   "b": "group:g:07",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     1048
+    ],
+    [
+     532,
+     1104
+    ],
+    [
+     1028,
+     1104
+    ],
+    [
+     1028,
+     1196
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1028,
+     1152
+    ],
+    "to": [
+     1028,
+     1196
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:05|group:g:02|quiet",
+   "ids": [
+    "e:0028"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:02",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     532,
+     880
+    ],
+    [
+     532,
+     788
+    ],
+    [
+     1028,
+     788
+    ],
+    [
+     1028,
+     732
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     836
+    ],
+    "to": [
+     532,
+     880
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:06|group:g:03|quiet",
+   "ids": [
+    "e:0509"
+   ],
+   "a": "group:g:06",
+   "b": "group:g:03",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     1048
+    ],
+    [
+     1036,
+     1120
+    ],
+    [
+     532,
+     1120
+    ],
+    [
+     532,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     532,
+     1152
+    ],
+    "to": [
+     532,
+     1196
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:07|group:g:11|quiet",
+   "ids": [
+    "e:0272"
+   ],
+   "a": "group:g:07",
+   "b": "group:g:11",
+   "type": "blocks",
+   "kind": "bracket",
+   "points": [
+    [
+     1036,
+     1364
+    ],
+    [
+     1036,
+     1396
+    ],
+    [
+     1540,
+     1396
+    ],
+    [
+     1540,
+     1364
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1044,
+     1396
+    ],
+    "to": [
+     1532,
+     1396
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:09|group:g:06|quiet",
+   "ids": [
+    "e:0518"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:06",
+   "type": "blocks",
+   "kind": "bus",
+   "points": [
+    [
+     1036,
+     880
+    ],
+    [
+     1036,
+     804
+    ],
+    [
+     1548,
+     804
+    ],
+    [
+     1548,
+     732
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1036,
+     836
+    ],
+    "to": [
+     1036,
+     880
+    ]
+   },
+   "quiet": true
+  }
+ ],
+ "jumps": [
+  {
+   "id": "group:g:00|group:g:02",
+   "ids": [
+    "e:0010",
+    "e:0221",
+    "e:0307",
+    "e:0357",
+    "e:0459",
+    "e:0484",
+    "e:0489",
+    "e:0550",
+    "e:0600",
+    "e:0613",
+    "e:0709",
+    "e:0711"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     288,
+     376
+    ],
+    [
+     288,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     512,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:02|quiet",
+   "ids": [
+    "e:0078"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:02",
+   "type": "links",
+   "kind": "jump",
+   "points": [
+    [
+     288,
+     376
+    ],
+    [
+     288,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     512,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:00|group:g:06",
+   "ids": [
+    "e:0051",
+    "e:0204",
+    "e:0239",
+    "e:0241",
+    "e:0418",
+    "e:0463",
+    "e:0467",
+    "e:0505"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     288,
+     376
+    ],
+    [
+     288,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     1016,
+     780
+    ],
+    [
+     1016,
+     880
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:07",
+   "ids": [
+    "e:0076",
+    "e:0107",
+    "e:0132",
+    "e:0147",
+    "e:0162",
+    "e:0273",
+    "e:0277",
+    "e:0282",
+    "e:0349",
+    "e:0370",
+    "e:0495",
+    "e:0566",
+    "e:0692",
+    "e:0713",
+    "e:0726",
+    "e:0737"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     288,
+     376
+    ],
+    [
+     288,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     1016,
+     1096
+    ],
+    [
+     1016,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:00|group:g:10",
+   "ids": [
+    "e:0038",
+    "e:0125",
+    "e:0181",
+    "e:0215",
+    "e:0259",
+    "e:0522",
+    "e:0678",
+    "e:0691"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     328,
+     376
+    ],
+    [
+     328,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:11",
+   "ids": [
+    "e:0113",
+    "e:0143",
+    "e:0238",
+    "e:0275",
+    "e:0406",
+    "e:0458",
+    "e:0468",
+    "e:0633"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     328,
+     376
+    ],
+    [
+     328,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:03",
+   "ids": [
+    "e:0260",
+    "e:0308",
+    "e:0389",
+    "e:0454",
+    "e:0673"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     512,
+     732
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     788
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:01|group:g:07",
+   "ids": [
+    "e:0126",
+    "e:0543",
+    "e:0562",
+    "e:0565",
+    "e:0592",
+    "e:0639",
+    "e:0683",
+    "e:0697",
+    "e:0721",
+    "e:0729"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     512,
+     732
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     1016,
+     1096
+    ],
+    [
+     1016,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     788
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:01|group:g:07|quiet",
+   "ids": [
+    "e:0173"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:07",
+   "type": "links",
+   "kind": "jump",
+   "points": [
+    [
+     512,
+     732
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     1016,
+     1096
+    ],
+    [
+     1016,
+     1196
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     788
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:01|group:g:11",
+   "ids": [
+    "e:0047",
+    "e:0209",
+    "e:0229",
+    "e:0429",
+    "e:0442",
+    "e:0516",
+    "e:0519",
+    "e:0538",
+    "e:0660"
+   ],
+   "a": "group:g:01",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     552,
+     732
+    ],
+    [
+     552,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:04|group:g:03",
+   "ids": [
+    "e:0032",
+    "e:0053",
+    "e:0062",
+    "e:0159",
+    "e:0208",
+    "e:0342",
+    "e:0438",
+    "e:0611",
+    "e:0615",
+    "e:0671",
+    "e:0730"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     568,
+     376
+    ],
+    [
+     568,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:06",
+   "ids": [
+    "e:0343",
+    "e:0391",
+    "e:0402",
+    "e:0437",
+    "e:0513",
+    "e:0542",
+    "e:0587",
+    "e:0666"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     568,
+     376
+    ],
+    [
+     568,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     1016,
+     780
+    ],
+    [
+     1016,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:07",
+   "ids": [
+    "e:0017",
+    "e:0164",
+    "e:0183",
+    "e:0309",
+    "e:0321",
+    "e:0461",
+    "e:0469"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     568,
+     376
+    ],
+    [
+     568,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     1016,
+     1096
+    ],
+    [
+     1016,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:04|group:g:07|quiet",
+   "ids": [
+    "e:0605"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:07",
+   "type": "links",
+   "kind": "jump",
+   "points": [
+    [
+     568,
+     376
+    ],
+    [
+     568,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     1016,
+     1096
+    ],
+    [
+     1016,
+     1196
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:04|group:g:10",
+   "ids": [
+    "e:0043",
+    "e:0044",
+    "e:0070",
+    "e:0176",
+    "e:0310",
+    "e:0577"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     608,
+     376
+    ],
+    [
+     608,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:11|quiet",
+   "ids": [
+    "e:0016"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:11",
+   "type": "links",
+   "kind": "jump",
+   "points": [
+    [
+     608,
+     376
+    ],
+    [
+     608,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:05|group:g:03",
+   "ids": [
+    "e:0013",
+    "e:0037",
+    "e:0258",
+    "e:0297",
+    "e:0333",
+    "e:0452",
+    "e:0552",
+    "e:0622",
+    "e:0663"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1016,
+     732
+    ],
+    [
+     1016,
+     780
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     788
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:05|group:g:03|quiet",
+   "ids": [
+    "e:0564"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:03",
+   "type": "links",
+   "kind": "jump",
+   "points": [
+    [
+     1016,
+     732
+    ],
+    [
+     1016,
+     780
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     788
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:05|group:g:07",
+   "ids": [
+    "e:0075",
+    "e:0157",
+    "e:0263",
+    "e:0322",
+    "e:0375",
+    "e:0685"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1056,
+     732
+    ],
+    [
+     1056,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1056,
+     1096
+    ],
+    [
+     1056,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:05|group:g:11",
+   "ids": [
+    "e:0035",
+    "e:0055",
+    "e:0142",
+    "e:0573"
+   ],
+   "a": "group:g:05",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1056,
+     732
+    ],
+    [
+     1056,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:02",
+   "ids": [
+    "e:0029",
+    "e:0048",
+    "e:0146",
+    "e:0160",
+    "e:0188",
+    "e:0213",
+    "e:0228",
+    "e:0318",
+    "e:0320",
+    "e:0443",
+    "e:0455",
+    "e:0491",
+    "e:0517",
+    "e:0563",
+    "e:0584",
+    "e:0636",
+    "e:0640",
+    "e:0689",
+    "e:0731"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     848,
+     376
+    ],
+    [
+     848,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     512,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:03",
+   "ids": [
+    "e:0108",
+    "e:0232",
+    "e:0388",
+    "e:0498",
+    "e:0511",
+    "e:0533",
+    "e:0547",
+    "e:0553",
+    "e:0701"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     848,
+     376
+    ],
+    [
+     848,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:06",
+   "ids": [
+    "e:0060",
+    "e:0066",
+    "e:0145",
+    "e:0362",
+    "e:0364",
+    "e:0612",
+    "e:0690",
+    "e:0728"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1056,
+     780
+    ],
+    [
+     1056,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:07",
+   "ids": [
+    "e:0046",
+    "e:0205",
+    "e:0235",
+    "e:0293",
+    "e:0367",
+    "e:0441",
+    "e:0648"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1056,
+     1096
+    ],
+    [
+     1056,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:08|group:g:10",
+   "ids": [
+    "e:0182",
+    "e:0253",
+    "e:0358",
+    "e:0419",
+    "e:0470",
+    "e:0523",
+    "e:0554",
+    "e:0607"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:11",
+   "ids": [
+    "e:0025",
+    "e:0190",
+    "e:0246",
+    "e:0294",
+    "e:0350",
+    "e:0536",
+    "e:0627",
+    "e:0665",
+    "e:0672"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:09|group:g:03",
+   "ids": [
+    "e:0003",
+    "e:0111",
+    "e:0184",
+    "e:0193",
+    "e:0339",
+    "e:0345",
+    "e:0432",
+    "e:0521",
+    "e:0549",
+    "e:0644"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1560,
+     732
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     552,
+     1096
+    ],
+    [
+     552,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:07",
+   "ids": [
+    "e:0120",
+    "e:0129",
+    "e:0216",
+    "e:0220",
+    "e:0319",
+    "e:0368",
+    "e:0372",
+    "e:0378",
+    "e:0415",
+    "e:0687"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1560,
+     732
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1056,
+     1096
+    ],
+    [
+     1056,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:09|group:g:11",
+   "ids": [
+    "e:0015",
+    "e:0069",
+    "e:0085",
+    "e:0089",
+    "e:0177",
+    "e:0261",
+    "e:0325",
+    "e:0399",
+    "e:0507",
+    "e:0535",
+    "e:0574",
+    "e:0594",
+    "e:0619"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1560,
+     732
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:12|group:g:02",
+   "ids": [
+    "e:0079",
+    "e:0135",
+    "e:0141",
+    "e:0288",
+    "e:0299",
+    "e:0380",
+    "e:0546",
+    "e:0559",
+    "e:0710",
+    "e:0712",
+    "e:0725"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     552,
+     780
+    ],
+    [
+     552,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   },
+   "diff": "changed"
+  },
+  {
+   "id": "group:g:12|group:g:03",
+   "ids": [
+    "e:0148",
+    "e:0185",
+    "e:0250",
+    "e:0252",
+    "e:0335",
+    "e:0366",
+    "e:0423",
+    "e:0621"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     552,
+     1096
+    ],
+    [
+     552,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:06",
+   "ids": [
+    "e:0202",
+    "e:0230",
+    "e:0231",
+    "e:0323",
+    "e:0398",
+    "e:0526",
+    "e:0646",
+    "e:0734"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:06",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1056,
+     780
+    ],
+    [
+     1056,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:07",
+   "ids": [
+    "e:0102",
+    "e:0106",
+    "e:0161",
+    "e:0414",
+    "e:0456",
+    "e:0486",
+    "e:0524"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:07",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1056,
+     1096
+    ],
+    [
+     1056,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:12|group:g:10",
+   "ids": [
+    "e:0023",
+    "e:0092",
+    "e:0236",
+    "e:0403"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:10",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:03",
+   "ids": [
+    "e:0059",
+    "e:0170",
+    "e:0296",
+    "e:0303",
+    "e:0387",
+    "e:0435",
+    "e:0596",
+    "e:0676"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:03",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     288,
+     376
+    ],
+    [
+     288,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:00|group:g:03|quiet",
+   "ids": [
+    "e:0300"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:03",
+   "type": "mentions",
+   "kind": "jump",
+   "points": [
+    [
+     288,
+     376
+    ],
+    [
+     288,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:04|group:g:02",
+   "ids": [
+    "e:0065",
+    "e:0222",
+    "e:0226",
+    "e:0408",
+    "e:0426",
+    "e:0575",
+    "e:0618",
+    "e:0641",
+    "e:0650",
+    "e:0668",
+    "e:0679",
+    "e:0738"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:02",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     568,
+     376
+    ],
+    [
+     568,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     512,
+     780
+    ],
+    [
+     512,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:11",
+   "ids": [
+    "e:0198",
+    "e:0210",
+    "e:0354",
+    "e:0466",
+    "e:0629",
+    "e:0645",
+    "e:0686"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     608,
+     376
+    ],
+    [
+     608,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:08|group:g:10|quiet",
+   "ids": [
+    "e:0020",
+    "e:0628"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:10",
+   "type": "mentions",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:09|group:g:07|quiet",
+   "ids": [
+    "e:0280"
+   ],
+   "a": "group:g:09",
+   "b": "group:g:07",
+   "type": "mentions",
+   "kind": "jump",
+   "points": [
+    [
+     1560,
+     732
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1056,
+     1096
+    ],
+    [
+     1056,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     788
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:12|group:g:10|quiet",
+   "ids": [
+    "e:0670"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:10",
+   "type": "mentions",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:12|group:g:11",
+   "ids": [
+    "e:0045",
+    "e:0243",
+    "e:0483",
+    "e:0651"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   }
+  },
+  {
+   "id": "group:g:04|group:g:06|quiet",
+   "ids": [
+    "e:0096"
+   ],
+   "a": "group:g:04",
+   "b": "group:g:06",
+   "type": "cites",
+   "kind": "jump",
+   "points": [
+    [
+     568,
+     376
+    ],
+    [
+     568,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     780
+    ],
+    [
+     1016,
+     780
+    ],
+    [
+     1016,
+     880
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     772
+    ]
+   },
+   "diff": "changed",
+   "quiet": true
+  },
+  {
+   "id": "group:g:08|group:g:03|quiet",
+   "ids": [
+    "e:0472"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:03",
+   "type": "cites",
+   "kind": "jump",
+   "points": [
+    [
+     848,
+     376
+    ],
+    [
+     848,
+     464
+    ],
+    [
+     56,
+     464
+    ],
+    [
+     56,
+     1096
+    ],
+    [
+     512,
+     1096
+    ],
+    [
+     512,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": false,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     56,
+     472
+    ],
+    "to": [
+     56,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:08|group:g:11|quiet",
+   "ids": [
+    "e:0450",
+    "e:0656"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:11",
+   "type": "mixed",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1560,
+     1096
+    ],
+    [
+     1560,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:00|group:g:10|quiet",
+   "ids": [
+    "e:0276"
+   ],
+   "a": "group:g:00",
+   "b": "group:g:10",
+   "type": "blocks",
+   "kind": "jump",
+   "points": [
+    [
+     328,
+     376
+    ],
+    [
+     328,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1560,
+     780
+    ],
+    [
+     1560,
+     880
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:08|group:g:07|quiet",
+   "ids": [
+    "e:0172",
+    "e:0558"
+   ],
+   "a": "group:g:08",
+   "b": "group:g:07",
+   "type": "blocks",
+   "kind": "jump",
+   "points": [
+    [
+     888,
+     376
+    ],
+    [
+     888,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     1096
+    ],
+    [
+     1056,
+     1096
+    ],
+    [
+     1056,
+     1196
+    ]
+   ],
+   "headA": true,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     1088
+    ]
+   },
+   "quiet": true
+  },
+  {
+   "id": "group:g:12|group:g:06|quiet",
+   "ids": [
+    "e:0330"
+   ],
+   "a": "group:g:12",
+   "b": "group:g:06",
+   "type": "blocks",
+   "kind": "jump",
+   "points": [
+    [
+     1168,
+     376
+    ],
+    [
+     1168,
+     464
+    ],
+    [
+     1576,
+     464
+    ],
+    [
+     1576,
+     780
+    ],
+    [
+     1056,
+     780
+    ],
+    [
+     1056,
+     880
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     1576,
+     472
+    ],
+    "to": [
+     1576,
+     772
+    ]
+   },
+   "quiet": true
+  }
+ ],
+ "counts": {
+  "nodes": {
+   "total": 530,
+   "drawn": 39,
+   "piled": 0,
+   "stacked": 491,
+   "piles": 0,
+   "byType": {
+    "agent": 88,
+    "card": 87,
+    "fact": 93,
+    "rule": 78,
+    "skill": 92,
+    "task": 92
+   }
+  },
+  "edges": {
+   "total": 737,
+   "lines": 40,
+   "drawn": 0,
+   "aggregated": 341,
+   "held": {
+    "jump": 289,
+    "inside": 50,
+    "cap": 17,
+    "offPath": 0,
+    "quiet": 40
+   }
+  }
+ },
+ "edgeTypeOrder": [
+  "links",
+  "mentions",
+  "cites",
+  "blocks",
+  "runs",
+  "part-of",
+  "touched-by"
+ ],
+ "labelH": 20,
+ "labelAggregated": true,
+ "labelPack": true,
+ "selectLines": 737
+}

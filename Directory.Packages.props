@@ -1,0 +1,37 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Identity.Core" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.TimeProvider.Testing" Version="11.1.0" />
+    <PackageVersion Include="Google.Protobuf" Version="3.37.1" />
+    <PackageVersion Include="Grpc.AspNetCore" Version="2.85.0" />
+    <PackageVersion Include="Grpc.Net.Client" Version="2.85.0" />
+    <PackageVersion Include="Grpc.Tools" Version="2.86.0" />
+    <PackageVersion Include="HotChocolate.AspNetCore" Version="16.8.3" />
+    <PackageVersion Include="Microsoft.ML.OnnxRuntime" Version="1.32.0" />
+    <PackageVersion Include="Microsoft.ML.Tokenizers" Version="3.0.0" />
+    <PackageVersion Include="Quartz" Version="4.10.0" />
+    <PackageVersion Include="System.CommandLine" Version="3.0.1" />
+    <PackageVersion Include="System.Diagnostics.EventLog" Version="11.0.1" />
+    <PackageVersion Include="System.Formats.Cbor" Version="11.0.1" />
+    <PackageVersion Include="System.Numerics.Tensors" Version="11.0.1" />
+    <PackageVersion Include="TngTech.ArchUnitNET.xUnitV3" Version="0.13.5" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.v3.extensibility.core" Version="4.0.4" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Analyzers in every project. Licences: Meziantou MIT, VS Threading MIT, Roslynator Apache-2.0, Sonar Source-Available License v1.0 (rule parameters in SonarLint.xml) -->
+    <!-- BannedApiAnalyzers (MIT): the symbols in src\BannedSymbols*.txt are RS0030 errors -->
+    <GlobalPackageReference Include="Microsoft.CodeAnalysis.BannedApiAnalyzers" Version="5.6.0" PrivateAssets="all" />
+    <GlobalPackageReference Include="Meziantou.Analyzer" Version="3.0.362" PrivateAssets="all" />
+    <GlobalPackageReference Include="Microsoft.VisualStudio.Threading.Analyzers" Version="18.13.4" PrivateAssets="all" />
+    <GlobalPackageReference Include="Roslynator.Analyzers" Version="5.1.0" PrivateAssets="all" />
+    <GlobalPackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

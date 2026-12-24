@@ -1,0 +1,13 @@
+<Project>
+    <!-- The hub runs on Windows x64 only: a publish leaves out the other platforms' files and the import libraries, which only a linker
+         reads. runtimes\win stays beside win-x64: it holds the managed System.ServiceProcess.ServiceController.dll the service runs on.
+         Not "-r win-x64" instead: that moves onnxruntime.dll out of runtimes\win-x64\native, where StageChecks looks for it. -->
+    <Target Name="LeaveOutOtherPlatforms" AfterTargets="ComputeResolvedFilesToPublishList">
+        <ItemGroup>
+            <_NotForWindowsX64 Include="@(ResolvedFileToPublish)"
+                               Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(RelativePath)', '^runtimes[\\/](?!win(-x64)?[\\/])|\.lib$', RegexOptions.IgnoreCase))"/>
+            <ResolvedFileToPublish Remove="@(_NotForWindowsX64)"/>
+            <_NotForWindowsX64 Remove="@(_NotForWindowsX64)"/>
+        </ItemGroup>
+    </Target>
+</Project>

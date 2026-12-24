@@ -1,0 +1,9 @@
+{
+  "web/design-system/tokens.css": "51cc985b3322923cdbf468f45c844a1d640eb87075751becfdb46b2bd448a154",
+  "web/design-system/tailwind.theme.css": "3bc20981ec854cb56bc4dfa0a31020a79b5111a997ec7944c422b13bbedb635e",
+  "web/design-system/components/bundle.css": "6b51d0041cdfcc968bff5fcc17d2e20abdc38016ad354a6447ee16ec1b544ed3",
+  "web/design-system/components/bundle.js": "1d8d0685658c32ff8070973f6af721031acd0bbe6dee0c82620db4b0eb65f4b9",
+  "web/design-system/fonts/JetBrainsMono-Bold.woff2": "e75bcb1b010ff444fb517bd4a41d40b40f00f573b6e4b6a51aea06fffc851fa4",
+  "web/design-system/fonts/JetBrainsMono-Medium.woff2": "ac746c1da53cf7da147d98a5326a276358adee4da74dc6e19e9488ba3992f04c",
+  "web/design-system/fonts/JetBrainsMono-Regular.woff2": "913fd6b2069afcee3c83fa75617b3383995cd020b716a0c456d1a62758b2ec27"
+}

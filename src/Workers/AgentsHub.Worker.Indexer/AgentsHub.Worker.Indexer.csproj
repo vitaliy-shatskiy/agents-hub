@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <!-- no content files: the worker reads its command line only (WorkerOptions), never appsettings or the environment -->
+        <EnableDefaultContentItems>false</EnableDefaultContentItems>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Grpc.AspNetCore"/>
+        <PackageReference Include="Microsoft.ML.OnnxRuntime"/>
+        <PackageReference Include="Microsoft.ML.Tokenizers"/>
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="AgentsHub.Search.Tests"/>
+        <InternalsVisibleTo Include="AgentsHub.EndToEnd.Tests"/>
+        <!-- an evaluation harness outside this repository embeds through OnnxEmbeddingModel -->
+        <InternalsVisibleTo Include="AgentsHub.EmbedEval"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\..\Modules\AgentsHub.Search\AgentsHub.Search.csproj"/>
+    </ItemGroup>
+</Project>

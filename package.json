@@ -1,0 +1,8 @@
+{
+  "name": "agentshub",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  }
+}

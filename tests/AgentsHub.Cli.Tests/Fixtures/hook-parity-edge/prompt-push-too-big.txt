@@ -1,0 +1,5 @@
+## stdout
+## stderr
+## calls
+Heartbeat { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" } }
+Push { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "startsTurn": true, "acks": true, "goal": "two words" }

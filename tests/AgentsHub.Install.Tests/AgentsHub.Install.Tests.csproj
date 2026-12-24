@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- The install verbs on fakes only: every test runs unelevated against Fakes/, never the Windows adapters (PortBoundaryTests) -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="xunit.v3"/>
+        <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\AgentsHub.Install\AgentsHub.Install.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- the shared fake-clock drive, its counting clock and the hang guard, compiled in: TestSupport itself brings the core and EF -->
+        <Compile Include="..\AgentsHub.TestSupport\FakeClockDrive.cs" Link="FakeClockDrive.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\CountingClock.cs" Link="CountingClock.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\TestTimeouts.cs" Link="TestTimeouts.cs"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit"/>
+    </ItemGroup>
+</Project>

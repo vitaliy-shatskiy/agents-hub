@@ -1,0 +1,4 @@
+## stdout
+## stderr
+## calls
+Push { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "acks": true, "toolName": "Grep", "toolInput": "x\nsrc" }

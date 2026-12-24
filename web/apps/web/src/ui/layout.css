@@ -1,0 +1,95 @@
+/* The kit's bundle.css draws the handles, the ghost, the drop line and the tooltip layer; this file adds only the
+   site's glue. */
+.ah-side {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--gap-island);
+  min-height: 0;
+}
+
+.ah-split__pane > .ah-island {
+  flex: 1 1 0;
+  min-height: 0;
+}
+/* A pane sized by its content: the island takes its own height. */
+.ah-split__pane--content > .ah-island {
+  flex: 0 1 auto;
+}
+.ah-split--column > .ah-split__pane:has(> .ah-island--collapsed) {
+  flex: none !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.ah-split--column > .ah-split__pane--second:has(> .ah-island--collapsed) {
+  flex: 1 1 0 !important;
+}
+.ah-split:has(> .ah-split__pane > .ah-island--collapsed) > .ah-split__handle {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Classes on the header and cells, since the site's CSP refuses the kit's inline style element. */
+.ah-table .ah-col--resizing {
+  box-shadow:
+    inset -2px 0 0 var(--focus-ring),
+    inset 0 -1px 0 var(--border-subtle);
+}
+.ah-table .ah-col--moving {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+html.ah-moving,
+html.ah-moving * {
+  cursor: grabbing !important;
+  user-select: none !important;
+}
+
+.ah-footline {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-16);
+  min-width: 0;
+  container-type: inline-size;
+}
+.ah-footline__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-footline__hints {
+  flex: none;
+  min-width: 0;
+  margin-left: auto;
+}
+.ah-footline__hints > .ah-hints {
+  flex-wrap: nowrap;
+}
+@container (max-width: 560px) {
+  .ah-footline__hints {
+    display: none;
+  }
+}
+
+.ah-bcol__resize.ah-bcol--resizing-handle::after {
+  top: 0;
+  bottom: 0;
+  height: auto;
+  background: var(--focus-ring);
+}
+
+/* The kit's visually hidden checkbox is absolute: contained by its label, or it would lengthen the page from
+   below the fold. */
+.ah-check {
+  position: relative;
+}
+
+/* The selected tree row is bold beyond its fill, with no accent bar at its edge. */
+.ah-tree__row[aria-selected="true"] {
+  font-weight: 600;
+}

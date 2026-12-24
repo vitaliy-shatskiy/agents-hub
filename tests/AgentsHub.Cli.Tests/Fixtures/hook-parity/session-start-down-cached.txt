@@ -1,0 +1,5 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"SessionStart","additionalContext":"stale: hub unavailable, capsule of <time>\ncached: capsule line\n"}}
+## stderr
+## calls
+SessionStart { "envelope": { "session": "s-parity", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "source": "startup" }

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- aghub-hook.exe: the Claude Code hook verbs of AgentsHub.Hooks as a NativeAOT process, one per hook event, without the
+         CLI's parser and its modules. aghub install publishes it beside aghub.exe into <bin>\<version>\cli.
+         PublishAot needs the MSVC linker; ILCompiler finds it through vswhere.exe on PATH (the publish puts the VS Installer dir on it). -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>aghub-hook</AssemblyName>
+        <RootNamespace>AgentsHub.HookExe</RootNamespace>
+        <PublishAot>true</PublishAot>
+        <InvariantGlobalization>true</InvariantGlobalization>
+    </PropertyGroup>
+    <!-- the test build's publish only (tests\AgentsHub.Cli.Tests): the seam (HookExeTestSeam) and the constant that compiles
+         their calls in; a shipped build has neither, so its Program.cs holds no call to them -->
+    <PropertyGroup Condition="'$(AghubHookTestSeam)' == 'true'">
+        <DefineConstants>$(DefineConstants);AGHUB_HOOK_TEST_SEAM</DefineConstants>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(AghubHookTestSeam)' == 'true'">
+        <Compile Include="..\..\tests\HookExeTestSeam\HookExeTestSeam.cs" Link="HookExeTestSeam.cs"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Hooks\AgentsHub.Hooks.csproj"/>
+    </ItemGroup>
+</Project>

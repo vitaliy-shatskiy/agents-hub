@@ -1,0 +1,43 @@
+[*.cs]
+# An executable: there is no caller's synchronization context to keep.
+dotnet_diagnostic.CA2007.severity = none
+# The service's types are public for the test assemblies, which host them.
+dotnet_diagnostic.CA1515.severity = none
+
+[HubGrpcService.cs]
+# The gRPC runtime calls the overrides positionally; r and call are this file's names for request and context.
+dotnet_diagnostic.CA1725.severity = none
+
+[MemoryGrpcService.cs]
+# As HubGrpcService.cs: the overrides are called positionally; r and call are this file's names for request and context.
+dotnet_diagnostic.CA1725.severity = none
+
+[HubWarmup.cs]
+# A failed warm-up is logged and must not stop the service.
+dotnet_diagnostic.CA1031.severity = none
+
+[Embedding/EmbeddingPump.cs]
+# A failed embedding run is logged and the next one tries again: it must not stop the service.
+dotnet_diagnostic.CA1031.severity = none
+
+[Embedding/QueryEmbeddingModel.cs]
+# Any failure of the model on the query path reads as "unavailable", so find goes on without vectors: it must not fail the find.
+dotnet_diagnostic.CA1031.severity = none
+
+[Queue/QueueReplayer.cs]
+# The SemaphoreSlim never hands out its wait handle, so it holds nothing to release.
+dotnet_diagnostic.CA1001.severity = none
+
+[ChangeFeed.cs]
+# A failed publish is logged and the feed goes on: a background service's exception would stop the hub.
+dotnet_diagnostic.CA1031.severity = none
+
+[Graphql/{ActivityType,AgentUsageQueries,AtlasCheckQueries,AtlasQueries,ChangeSubscription,DirectoryMutations,DirectoryTypes,FactActivityQueries,FactMutations,GraphActivityQueries,GraphQueries,GraphStartQueries,HubStatusType,MemoryQueries,Mutation,PasskeyMutations,PasskeyType,ProjectMutations,SwitchSubscription,TaskCardFields,TaskListQueries,TaskLiveQueries,TaskMutations,UndoTypes}.cs]
+# The files of the HotChocolate root types and type extensions: HotChocolate binds their public instance members as
+# schema fields, and a static one drops out of the schema (SchemaExportTests). A file that gains such a type joins the list.
+# CA1822 needs no entry here: it skips public members, and every resolver is public.
+dotnet_diagnostic.S2325.severity = none
+
+# Line endings match .gitattributes (LF), so dotnet format and the build's style check agree with git.
+[*]
+end_of_line = lf

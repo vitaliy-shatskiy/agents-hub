@@ -1,0 +1,108 @@
+name: CI
+
+# Not here: the .NET tests of Category=Integration and the browser tests. Run them on your own PC (CONTRIBUTING.md).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request cancels the run it supersedes; every other run has a group of its own and finishes.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Every job is skipped while the repository is private.
+jobs:
+  dotnet:
+    name: .NET
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      # A directory of its own keeps the runner's newer SDKs out.
+      DOTNET_INSTALL_DIR: C:\dotnet-ci
+      DOTNET_NOLOGO: true
+      DOTNET_CLI_TELEMETRY_OPTOUT: true
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Exactly the SDK of global.json: the version of the NativeAOT compiler in the lock files comes from the SDK, and
+      # a locked restore with another patch fails (NU1004). The action's own global-json-file input follows rollForward
+      # to a newer SDK.
+      - name: Read the SDK version
+        id: sdk
+        run: '"version=$((Get-Content global.json -Raw | ConvertFrom-Json).sdk.version)" >> $env:GITHUB_OUTPUT'
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: ${{ steps.sdk.outputs.version }}
+
+      # Some unit tests run a small script with node.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ^24.15.0
+
+      # CI=true, which GitHub sets, makes this a locked restore and package advisories errors (Directory.Build.props).
+      # The build links aghub-hook.exe with the C++ tools of the runner's Visual Studio.
+      - name: Build
+        run: dotnet build AgentsHub.slnx
+
+      - name: Format, whitespace
+        run: dotnet format whitespace AgentsHub.slnx --verify-no-changes --no-restore
+
+      - name: Format, style
+        run: dotnet format style AgentsHub.slnx --verify-no-changes --no-restore
+
+      # Exit code 8 = a project ran no test: the end-to-end project has no unit test.
+      - name: Unit tests
+        run: dotnet test --solution AgentsHub.slnx --no-build --filter-not-trait "Category=Integration" --ignore-exit-code 8
+
+  web:
+    name: Web
+    if: ${{ !github.event.repository.private }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The pnpm version is the one packageManager in web/package.json names.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: web/package.json
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ^24.15.0
+
+      - name: Install
+        run: pnpm --dir web install --frozen-lockfile
+
+      - name: Format
+        run: pnpm --dir web format:check
+
+      - name: Lint
+        run: pnpm --dir web lint
+
+      - name: Build
+        run: pnpm --dir web build
+
+      # One test file of the next step launches a headless Chromium.
+      - name: Install Chromium
+        run: pnpm --dir web --filter "@agentshub/web" exec playwright install chromium --only-shell
+
+      - name: Test
+        run: pnpm --dir web test

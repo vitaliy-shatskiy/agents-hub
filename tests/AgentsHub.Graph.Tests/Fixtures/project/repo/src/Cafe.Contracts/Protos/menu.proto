@@ -1,0 +1,12 @@
+syntax = "proto3";
+package cafe.menu;
+
+service Menu {
+  rpc List (ListRequest) returns (ListReply);
+  rpc Find (FindRequest) returns (FindReply);
+}
+
+message ListRequest {}
+message ListReply { repeated string drinks = 1; }
+message FindRequest { string text = 1; }
+message FindReply { string drink = 1; }

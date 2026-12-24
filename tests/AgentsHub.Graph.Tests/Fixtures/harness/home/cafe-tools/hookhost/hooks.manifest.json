@@ -1,0 +1,11 @@
+{
+  "brewhost": { "version": "1.4.0" },
+  "events": ["PreToolUse", "Stop"],
+  "hooks": [
+    { "id": "kettle-guard", "event": "PreToolUse", "group": 0, "impl": "cs", "deadlineMs": 5000, "failPolicy": "closed", "script": "~/cafe-tools/shared/hooks/kettle-guard.js" },
+    { "id": "cup-check@PreToolUse", "event": "PreToolUse", "group": 1, "impl": "jint", "deadlineMs": 3000, "failPolicy": "open", "script": "../shared/hooks/cup-check.js" },
+    { "id": "late-order", "event": "Stop", "impl": "cs" },
+    { "id": "milk-temp", "event": "Stop", "impl": "foreign", "raw": { "command": "milk-thermo --max 65 " } }
+  ],
+  "groups": { "PreToolUse": [{ "matcher": "Bash" }, { "matcher": "Edit|Write" }] }
+}

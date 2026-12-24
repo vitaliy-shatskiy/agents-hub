@@ -1,0 +1,619 @@
+{
+ "width": 776,
+ "height": 452,
+ "compact": false,
+ "level": "near",
+ "nodes": [
+  {
+   "id": "f:0",
+   "kind": "node",
+   "box": {
+    "x": 72,
+    "y": 200,
+    "w": 200,
+    "h": 52
+   },
+   "column": 0,
+   "type": "task",
+   "current": true,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "b:0",
+   "kind": "node",
+   "box": {
+    "x": 424,
+    "y": 72,
+    "w": 200,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "b:1",
+   "kind": "node",
+   "box": {
+    "x": 424,
+    "y": 136,
+    "w": 200,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "b:2",
+   "kind": "node",
+   "box": {
+    "x": 424,
+    "y": 200,
+    "w": 200,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "b:3",
+   "kind": "node",
+   "box": {
+    "x": 424,
+    "y": 264,
+    "w": 200,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "ports": [
+    0
+   ]
+  },
+  {
+   "id": "b:4",
+   "kind": "node",
+   "box": {
+    "x": 424,
+    "y": 328,
+    "w": 200,
+    "h": 52
+   },
+   "column": 1,
+   "type": "task",
+   "current": false,
+   "ports": [
+    0
+   ]
+  }
+ ],
+ "groups": [],
+ "lines": [
+  {
+   "id": "f:0|b:0",
+   "ids": [
+    "e:f0"
+   ],
+   "a": "f:0",
+   "b": "b:0",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     272,
+     226
+    ],
+    [
+     288,
+     226
+    ],
+    [
+     288,
+     98
+    ],
+    [
+     424,
+     98
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     296,
+     98
+    ],
+    "to": [
+     416,
+     98
+    ]
+   }
+  },
+  {
+   "id": "f:0|b:1",
+   "ids": [
+    "e:f1"
+   ],
+   "a": "f:0",
+   "b": "b:1",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     272,
+     226
+    ],
+    [
+     288,
+     226
+    ],
+    [
+     288,
+     162
+    ],
+    [
+     424,
+     162
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     296,
+     162
+    ],
+    "to": [
+     416,
+     162
+    ]
+   }
+  },
+  {
+   "id": "f:0|b:2",
+   "ids": [
+    "e:f2"
+   ],
+   "a": "f:0",
+   "b": "b:2",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     272,
+     226
+    ],
+    [
+     424,
+     226
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     296,
+     226
+    ],
+    "to": [
+     416,
+     226
+    ]
+   }
+  },
+  {
+   "id": "f:0|b:3",
+   "ids": [
+    "e:f3"
+   ],
+   "a": "f:0",
+   "b": "b:3",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     272,
+     226
+    ],
+    [
+     288,
+     226
+    ],
+    [
+     288,
+     290
+    ],
+    [
+     424,
+     290
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     296,
+     290
+    ],
+    "to": [
+     416,
+     290
+    ]
+   }
+  },
+  {
+   "id": "f:0|b:4",
+   "ids": [
+    "e:f4"
+   ],
+   "a": "f:0",
+   "b": "b:4",
+   "type": "links",
+   "kind": "bus",
+   "points": [
+    [
+     272,
+     226
+    ],
+    [
+     288,
+     226
+    ],
+    [
+     288,
+     354
+    ],
+    [
+     424,
+     354
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": true,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     296,
+     354
+    ],
+    "to": [
+     416,
+     354
+    ]
+   }
+  },
+  {
+   "id": "b:0|b:1",
+   "ids": [
+    "e:b01"
+   ],
+   "a": "b:0",
+   "b": "b:1",
+   "type": "mentions",
+   "kind": "bracket",
+   "points": [
+    [
+     624,
+     98
+    ],
+    [
+     640,
+     98
+    ],
+    [
+     640,
+     162
+    ],
+    [
+     624,
+     162
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": false,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     640,
+     106
+    ],
+    "to": [
+     640,
+     154
+    ]
+   }
+  },
+  {
+   "id": "b:0|b:2",
+   "ids": [
+    "e:b02"
+   ],
+   "a": "b:0",
+   "b": "b:2",
+   "type": "mentions",
+   "kind": "bracket",
+   "points": [
+    [
+     624,
+     98
+    ],
+    [
+     664,
+     98
+    ],
+    [
+     664,
+     226
+    ],
+    [
+     624,
+     226
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": false,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     664,
+     106
+    ],
+    "to": [
+     664,
+     218
+    ]
+   }
+  },
+  {
+   "id": "b:0|b:4",
+   "ids": [
+    "e:b04"
+   ],
+   "a": "b:0",
+   "b": "b:4",
+   "type": "mentions",
+   "kind": "bracket",
+   "points": [
+    [
+     624,
+     98
+    ],
+    [
+     680,
+     98
+    ],
+    [
+     680,
+     354
+    ],
+    [
+     624,
+     354
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": false,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     680,
+     106
+    ],
+    "to": [
+     680,
+     346
+    ]
+   }
+  },
+  {
+   "id": "b:1|b:2",
+   "ids": [
+    "e:b12"
+   ],
+   "a": "b:1",
+   "b": "b:2",
+   "type": "mentions",
+   "kind": "bracket",
+   "points": [
+    [
+     624,
+     162
+    ],
+    [
+     648,
+     162
+    ],
+    [
+     648,
+     226
+    ],
+    [
+     624,
+     226
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": false,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     648,
+     170
+    ],
+    "to": [
+     648,
+     218
+    ]
+   }
+  },
+  {
+   "id": "b:2|b:4",
+   "ids": [
+    "e:b24"
+   ],
+   "a": "b:2",
+   "b": "b:4",
+   "type": "mentions",
+   "kind": "bracket",
+   "points": [
+    [
+     624,
+     226
+    ],
+    [
+     672,
+     226
+    ],
+    [
+     672,
+     354
+    ],
+    [
+     624,
+     354
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": false,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     672,
+     234
+    ],
+    "to": [
+     672,
+     346
+    ]
+   }
+  },
+  {
+   "id": "b:3|b:4",
+   "ids": [
+    "e:b34"
+   ],
+   "a": "b:3",
+   "b": "b:4",
+   "type": "mentions",
+   "kind": "bracket",
+   "points": [
+    [
+     624,
+     290
+    ],
+    [
+     656,
+     290
+    ],
+    [
+     656,
+     354
+    ],
+    [
+     624,
+     354
+    ]
+   ],
+   "headA": false,
+   "headB": true,
+   "towardFocus": false,
+   "planned": false,
+   "origin": "file",
+   "capped": false,
+   "zone": {
+    "from": [
+     656,
+     298
+    ],
+    "to": [
+     656,
+     346
+    ]
+   }
+  }
+ ],
+ "jumps": [],
+ "counts": {
+  "nodes": {
+   "total": 6,
+   "drawn": 6,
+   "piled": 0,
+   "stacked": 0,
+   "piles": 0,
+   "byType": {
+    "task": 6
+   }
+  },
+  "edges": {
+   "total": 11,
+   "lines": 11,
+   "drawn": 11,
+   "aggregated": 0,
+   "held": {
+    "jump": 0,
+    "inside": 0,
+    "cap": 0,
+    "offPath": 0,
+    "quiet": 0
+   }
+  }
+ },
+ "edgeTypeOrder": [
+  "links",
+  "mentions",
+  "cites",
+  "blocks",
+  "runs",
+  "part-of",
+  "touched-by"
+ ],
+ "labelH": 20
+}

@@ -1,0 +1,11 @@
+{
+  "$comment": "Test fixture: the scenarios ScenarioTests.TheRealRepository_* derive against this repository's own code.",
+  "scenarios": [
+    { "id": "write", "name": "Add a task", "entries": ["verb:add"] },
+    { "id": "read", "name": "List the ready tasks", "entries": ["verb:ready"] },
+    { "id": "session-start", "name": "A session starts: capsule and ack", "entries": ["hook:session-start"] },
+    { "id": "offline", "name": "Add while the hub is down, then replay", "entries": [{ "at": "verb:add", "until": "rpc" }, "method:OfflineWrites.QueueAsync", "method:OfflineWrites.AfterSuccessAsync"] },
+    { "id": "import", "name": "Import a backlog and verify it", "entries": ["verb:backlog", "verb:verify"] },
+    { "id": "backup", "name": "Back the hub up", "entries": ["verb:backup"] }
+  ]
+}

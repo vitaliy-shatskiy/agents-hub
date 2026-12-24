@@ -1,0 +1,14 @@
+syntax = "proto3";
+package cafe;
+
+// Orders of the cafe (Q1).
+service Orders {
+  rpc Place (PlaceRequest) returns (PlaceReply);
+  // rpc Retired (A) returns (B);
+  rpc Find (FindRequest) returns (stream FindReply);
+}
+
+message PlaceRequest { string drink = 1; }
+message PlaceReply { int64 id = 1; }
+message FindRequest { string text = 1; }
+message FindReply { int64 id = 1; }

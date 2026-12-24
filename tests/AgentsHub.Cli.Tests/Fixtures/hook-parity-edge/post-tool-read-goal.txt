@@ -1,0 +1,6 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"PostToolUse","additionalContext":"goal: the goal\nF-6 read me"}}
+## stderr
+## calls
+Push { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "paths": [ "C:\\work\\sandbox\\src\\b.md" ], "acks": true }
+PushAck { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "pushId": "2" }

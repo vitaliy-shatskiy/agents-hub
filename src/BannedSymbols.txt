@@ -1,0 +1,37 @@
+// Banned in src (RS0030, Microsoft.CodeAnalysis.BannedApiAnalyzers).
+// One documentation comment id bans one overload: every overload is listed.
+P:System.DateTime.Now;Read the clock through the injected TimeProvider (GetLocalNow)
+P:System.DateTime.UtcNow;Read the clock through the injected TimeProvider (GetUtcNow)
+P:System.DateTimeOffset.Now;Read the clock through the injected TimeProvider (GetLocalNow)
+P:System.DateTimeOffset.UtcNow;Read the clock through the injected TimeProvider (GetUtcNow)
+M:System.Threading.Thread.Sleep(System.Int32);await Task.Delay (with the TimeProvider) instead
+M:System.Threading.Thread.Sleep(System.TimeSpan);await Task.Delay (with the TimeProvider) instead
+P:System.Threading.Tasks.Task`1.Result;await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait;await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait(System.Int32);await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan);await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait(System.Threading.CancellationToken);await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait(System.Int32,System.Threading.CancellationToken);await the task instead of blocking on it
+M:System.Threading.Tasks.Task.Wait(System.TimeSpan,System.Threading.CancellationToken);await the task instead of blocking on it
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[]);await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAll(System.ReadOnlySpan{System.Threading.Tasks.Task});await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.TimeSpan);await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.Int32);await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.Threading.CancellationToken);await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAll(System.Threading.Tasks.Task[],System.Int32,System.Threading.CancellationToken);await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAll(System.Collections.Generic.IEnumerable{System.Threading.Tasks.Task},System.Threading.CancellationToken);await Task.WhenAll instead of blocking
+M:System.Threading.Tasks.Task.WaitAny(System.Threading.Tasks.Task[]);await Task.WhenAny instead of blocking
+M:System.Threading.Tasks.Task.WaitAny(System.Threading.Tasks.Task[],System.TimeSpan);await Task.WhenAny instead of blocking
+M:System.Threading.Tasks.Task.WaitAny(System.Threading.Tasks.Task[],System.Threading.CancellationToken);await Task.WhenAny instead of blocking
+M:System.Threading.Tasks.Task.WaitAny(System.Threading.Tasks.Task[],System.Int32);await Task.WhenAny instead of blocking
+M:System.Threading.Tasks.Task.WaitAny(System.Threading.Tasks.Task[],System.Int32,System.Threading.CancellationToken);await Task.WhenAny instead of blocking
+M:System.Runtime.CompilerServices.TaskAwaiter.GetResult;await the task instead of blocking on it
+M:System.Runtime.CompilerServices.TaskAwaiter`1.GetResult;await the task instead of blocking on it
+M:System.Runtime.CompilerServices.ConfiguredTaskAwaitable.ConfiguredTaskAwaiter.GetResult;await the task instead of blocking on it
+M:System.Runtime.CompilerServices.ConfiguredTaskAwaitable`1.ConfiguredTaskAwaiter.GetResult;await the task instead of blocking on it
+M:System.Net.Http.HttpClient.#ctor;Take HttpClient from IHttpClientFactory
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler);Take HttpClient from IHttpClientFactory
+M:System.Net.Http.HttpClient.#ctor(System.Net.Http.HttpMessageHandler,System.Boolean);Take HttpClient from IHttpClientFactory
+M:System.Environment.Exit(System.Int32);Return the exit code from Main
+M:System.Random.#ctor;Use Random.Shared
+M:System.Random.#ctor(System.Int32);Use Random.Shared

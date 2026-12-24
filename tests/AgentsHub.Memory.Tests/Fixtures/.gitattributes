@@ -1,0 +1,2 @@
+# No line-ending conversion: these files test CRLF, mixed endings, a BOM and a missing final newline byte for byte.
+* -text

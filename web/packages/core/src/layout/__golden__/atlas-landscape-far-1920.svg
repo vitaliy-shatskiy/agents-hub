@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1632" height="1572" viewBox="0 0 1632 1572" font-family="sans-serif" font-size="11">
+<rect x="0" y="0" width="1632" height="1572" fill="#fafafa"/>
+<rect x="72" y="72" width="256" height="304" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="74" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="88">task 43</text>
+<rect x="352" y="72" width="256" height="304" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="364" y="74" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="370" y="88">task 39</text>
+<rect x="632" y="72" width="256" height="304" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="644" y="74" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="650" y="88">task 45</text>
+<rect x="912" y="72" width="256" height="304" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="924" y="74" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="930" y="88">task 39</text>
+<rect x="72" y="564" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="566" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="580">fact 39</text>
+<rect x="576" y="564" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="588" y="566" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="594" y="580">fact 44</text>
+<rect x="1080" y="564" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="1092" y="566" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="1098" y="580">fact 38</text>
+<rect x="72" y="880" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="882" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="896">card 43</text>
+<rect x="576" y="880" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="588" y="882" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="594" y="896">card 42</text>
+<rect x="1080" y="880" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="1092" y="882" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="1098" y="896">card 37</text>
+<rect x="72" y="1196" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="84" y="1198" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="90" y="1212">rule 32</text>
+<rect x="576" y="1196" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="588" y="1198" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="594" y="1212">rule 50</text>
+<rect x="1080" y="1196" width="480" height="168" fill="none" stroke="#999" stroke-dasharray="4 2"/>
+<rect x="1092" y="1198" width="92" height="20" fill="#eee" stroke="#999"/>
+<text x="1098" y="1212">rule 39</text>
+<polyline points="532.5,564.5 532.5,480.5 292.5,480.5 292.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,564.5 532.5,480.5 300.5,480.5 300.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="308.5,376.5 308.5,392.5 588.5,392.5 588.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,564.5 1036.5,488.5 316.5,488.5 316.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="308.5,376.5 308.5,424.5 868.5,424.5 868.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="308.5,376.5 308.5,432.5 868.5,432.5 868.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,564.5 1540.5,472.5 324.5,472.5 324.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="308.5,376.5 308.5,448.5 1148.5,448.5 1148.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="308.5,376.5 308.5,456.5 1148.5,456.5 1148.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,880.5 532.5,788.5 516.5,788.5 516.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,880.5 1036.5,804.5 524.5,804.5 524.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,732.5 532.5,764.5 1540.5,764.5 1540.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1104.5 516.5,1104.5 516.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1064.5 1036.5,1064.5 1036.5,1048.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1104.5 1020.5,1104.5 1020.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1088.5 1540.5,1088.5 1540.5,1048.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1104.5 1524.5,1104.5 1524.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,564.5 532.5,480.5 572.5,480.5 572.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,564.5 1036.5,488.5 580.5,488.5 580.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="588.5,376.5 588.5,400.5 868.5,400.5 868.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="588.5,376.5 588.5,408.5 868.5,408.5 868.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,564.5 1540.5,472.5 596.5,472.5 596.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,564.5 1540.5,472.5 604.5,472.5 604.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="588.5,376.5 588.5,440.5 1148.5,440.5 1148.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,880.5 532.5,788.5 1020.5,788.5 1020.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,732.5 1036.5,756.5 1540.5,756.5 1540.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,880.5 1540.5,796.5 1052.5,796.5 1052.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1048.5 1036.5,1120.5 524.5,1120.5 524.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1048.5 1036.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1048.5 1036.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1048.5 1036.5,1120.5 1540.5,1120.5 1540.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1364.5 1036.5,1388.5 1540.5,1388.5 1540.5,1364.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,564.5 532.5,480.5 852.5,480.5 852.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,564.5 1036.5,488.5 860.5,488.5 860.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,564.5 1540.5,472.5 876.5,472.5 876.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="868.5,376.5 868.5,416.5 1148.5,416.5 1148.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,880.5 532.5,788.5 1524.5,788.5 1524.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,880.5 1036.5,804.5 1548.5,804.5 1548.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,880.5 1540.5,796.5 1556.5,796.5 1556.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,1048.5 1540.5,1112.5 1044.5,1112.5 1044.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,1048.5 1540.5,1112.5 1052.5,1112.5 1052.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,564.5 532.5,480.5 1132.5,480.5 1132.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,564.5 1036.5,488.5 1140.5,488.5 1140.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1540.5,564.5 1540.5,472.5 1156.5,472.5 1156.5,376.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,732.5 532.5,748.5 1036.5,748.5 1036.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1364.5 532.5,1404.5 1540.5,1404.5 1540.5,1364.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1048.5 1036.5,1080.5 1540.5,1080.5 1540.5,1048.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,880.5 532.5,788.5 1532.5,788.5 1532.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,880.5 1036.5,804.5 540.5,804.5 540.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,732.5 532.5,772.5 1540.5,772.5 1540.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1104.5 1532.5,1104.5 1532.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1072.5 1036.5,1072.5 1036.5,1048.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,1048.5 532.5,1104.5 1028.5,1104.5 1028.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="532.5,880.5 532.5,788.5 1028.5,788.5 1028.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1048.5 1036.5,1120.5 532.5,1120.5 532.5,1196.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,1364.5 1036.5,1396.5 1540.5,1396.5 1540.5,1364.5" fill="none" stroke="#333" stroke-width="1"/>
+<polyline points="1036.5,880.5 1036.5,804.5 1548.5,804.5 1548.5,732.5" fill="none" stroke="#333" stroke-width="1"/>
+<rect x="96" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="116">n:0222</text>
+<rect x="96" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="184">n:0340</text>
+<rect x="96" y="232" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="252">n:0314</text>
+<rect x="96" y="300" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="102" y="320">stack:g:00 (40)</text>
+<rect x="376" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="382" y="116">n:0464</text>
+<rect x="376" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="382" y="184">n:0242</text>
+<rect x="376" y="232" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="382" y="252">n:0228</text>
+<rect x="376" y="300" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="382" y="320">stack:g:04 (36)</text>
+<rect x="656" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="662" y="116">n:0504</text>
+<rect x="656" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="662" y="184">n:0229</text>
+<rect x="656" y="232" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="662" y="252">n:0080</text>
+<rect x="656" y="300" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="662" y="320">stack:g:08 (42)</text>
+<rect x="936" y="96" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="942" y="116">n:0226</text>
+<rect x="936" y="164" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="942" y="184">n:0407</text>
+<rect x="936" y="232" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="942" y="252">n:0166</text>
+<rect x="936" y="300" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="942" y="320">stack:g:12 (36)</text>
+<rect x="96" y="588" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="608">n:0501</text>
+<rect x="320" y="588" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="608">n:0210</text>
+<rect x="96" y="656" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="676">n:0268</text>
+<rect x="320" y="656" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="326" y="676">stack:g:01 (36)</text>
+<rect x="600" y="588" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="608">n:0005</text>
+<rect x="824" y="588" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="830" y="608">n:0500</text>
+<rect x="600" y="656" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="676">n:0431</text>
+<rect x="824" y="656" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="830" y="676">stack:g:05 (41)</text>
+<rect x="1104" y="588" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1110" y="608">n:0450</text>
+<rect x="1328" y="588" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1334" y="608">n:0524</text>
+<rect x="1104" y="656" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1110" y="676">n:0146</text>
+<rect x="1328" y="656" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="1334" y="676">stack:g:09 (35)</text>
+<rect x="96" y="904" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="924">n:0120</text>
+<rect x="320" y="904" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="924">n:0471</text>
+<rect x="96" y="972" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="992">n:0522</text>
+<rect x="320" y="972" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="326" y="992">stack:g:02 (40)</text>
+<rect x="600" y="904" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="924">n:0460</text>
+<rect x="824" y="904" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="830" y="924">n:0185</text>
+<rect x="600" y="972" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="992">n:0154</text>
+<rect x="824" y="972" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="830" y="992">stack:g:06 (39)</text>
+<rect x="1104" y="904" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1110" y="924">n:0129</text>
+<rect x="1328" y="904" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1334" y="924">n:0349</text>
+<rect x="1104" y="972" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1110" y="992">n:0258</text>
+<rect x="1328" y="972" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="1334" y="992">stack:g:10 (34)</text>
+<rect x="96" y="1220" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="1240">n:0339</text>
+<rect x="320" y="1220" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="326" y="1240">n:0327</text>
+<rect x="96" y="1288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="102" y="1308">n:0188</text>
+<rect x="320" y="1288" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="326" y="1308">stack:g:03 (29)</text>
+<rect x="600" y="1220" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="1240">n:0057</text>
+<rect x="824" y="1220" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="830" y="1240">n:0130</text>
+<rect x="600" y="1288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="606" y="1308">n:0014</text>
+<rect x="824" y="1288" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="830" y="1308">stack:g:07 (47)</text>
+<rect x="1104" y="1220" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1110" y="1240">n:0030</text>
+<rect x="1328" y="1220" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1334" y="1240">n:0435</text>
+<rect x="1104" y="1288" width="208" height="52" fill="#fff" stroke="#666"/>
+<text x="1110" y="1308">n:0277</text>
+<rect x="1328" y="1288" width="208" height="52" fill="#f0f0ff" stroke="#666"/>
+<text x="1334" y="1308">stack:g:11 (36)</text>
+</svg>

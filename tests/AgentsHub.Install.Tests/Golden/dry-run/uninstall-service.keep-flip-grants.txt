@@ -1,0 +1,30 @@
+would stop and delete the service AgentsHub
+would remove the event log source AgentsHub.Core and the junction C:\ProgramData\AgentsHub\bin\current
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-12>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-11>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-8>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-13>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-14>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-15>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-10>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-2>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\org-memory\<work-org>] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-3>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-4>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-5>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-6>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-7>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-1>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would hold (-KeepFlipGrants): flip grant on [<profile>\.claude\projects\<project-9>\memory] kept: reinstall the hub, then install-service.ps1 -FlipRevoke with that directory; an entry the revoke names as changed: install-service.ps1 -RestoreAccess with that entry, then -FlipRevoke again
+would remove git's container AgentsHub.Git's readexecute grant ((OI)(CI)RX) from <profile>\Desktop\Projects\AgentsHub\.git
+would remove the hub account's read grant ((OI)(CI)R) from <profile>\Desktop\Projects\AgentsHub
+would remove the hub account's read grant ((OI)(CI)R) from <profile>\.claude\projects\<project-16>\memory
+would remove git's container AgentsHub.Git's readexecute grant ((OI)(CI)RX) from <profile>\Desktop\Projects\sample-repo\.git
+would remove the hub account's read grant ((OI)(CI)R) from <profile>\Desktop\Projects\sample-repo
+would remove the hub account's read grant ((OI)(NP)R) from <profile>\.claude\agent-usage
+would remove the owner's user's readexecute grant ((OI)(CI)RX) from C:\ProgramData\AgentsHub\bin
+would remove the hub account's read grant ((OI)(CI)R) from C:\ProgramData\PowerMode
+would keep account aghub and data C:\ProgramData\AgentsHub; to remove that too: add -RemoveAccount -RemoveData
+<profile>\AppData\Local\AgentsHub stays (your own queue, hook journal, caches and project list): delete it yourself if you want it gone
+the database is not restored or rolled back by this script: docs\operations.md, Restore
+dry run: nothing was changed. Apply: add -Apply

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1" fill="#ebecf0"/></pattern></defs>
+<rect x="0.75" y="0.75" width="1278.5" height="398.5" rx="16" fill="#ffffff" stroke="#c9ccd6" stroke-width="1.5"/>
+<rect x="2" y="2" width="1276" height="396" rx="15" fill="url(#dots)"/>
+<text x="56" y="154" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="76" font-weight="700" fill="#27282e" text-anchor="start">Agents Hub</text>
+<text x="58" y="214" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="25" font-weight="600" fill="#27282e" text-anchor="start">Your coding agents forget everything</text>
+<text x="58" y="250" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="25" font-weight="600" fill="#27282e" text-anchor="start">between sessions. Agents Hub remembers.</text>
+<rect x="58" y="286" width="218" height="48" rx="10" fill="#ebecf0" stroke="#c9ccd6" stroke-width="1.5"/>
+<text x="78" y="317" font-family="&quot;JetBrains Mono&quot;, &quot;Cascadia Mono&quot;, Consolas, ui-monospace, monospace" font-size="21" font-weight="700" fill="#315fbd" text-anchor="start">&gt;</text>
+<text x="104" y="317" font-family="&quot;JetBrains Mono&quot;, &quot;Cascadia Mono&quot;, Consolas, ui-monospace, monospace" font-size="21" font-weight="400" fill="#27282e" text-anchor="start">aghub ready</text>
+<rect x="588" y="64" width="172" height="72" rx="10" fill="#ebecf0" stroke="#c9ccd6" stroke-width="1.5"/>
+<text x="606" y="94" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="600" fill="#27282e" text-anchor="start">Agent session</text>
+<text x="606" y="119" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#5a5d6b" text-anchor="start">closes a task</text>
+<rect x="588" y="164" width="172" height="72" rx="10" fill="#ebecf0" stroke="#c9ccd6" stroke-width="1.5"/>
+<text x="606" y="194" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="600" fill="#27282e" text-anchor="start">Agent session</text>
+<text x="606" y="219" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#5a5d6b" text-anchor="start">notes a cause</text>
+<rect x="588" y="264" width="172" height="72" rx="10" fill="#ebecf0" stroke="#c9ccd6" stroke-width="1.5"/>
+<text x="606" y="294" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="600" fill="#27282e" text-anchor="start">Agent session</text>
+<text x="606" y="319" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#5a5d6b" text-anchor="start">stores a fact</text>
+<path d="M760 100 L790 100 L790 300 L760 300" fill="none" stroke="#818594" stroke-width="2"/>
+<path d="M760 200 L820 200" fill="none" stroke="#818594" stroke-width="2"/><path d="M-11 -6 L0 0 L-11 6 Z" fill="#818594" transform="translate(820 200) rotate(0)"/>
+<rect x="820" y="64" width="230" height="272" rx="10" fill="#d4e2ff" stroke="#3574f0" stroke-width="1.5"/>
+<text x="935" y="102" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="22" font-weight="700" fill="#27282e" text-anchor="middle">Agents Hub</text>
+<rect x="836" y="124" width="198" height="54" rx="10" fill="#ffffff" stroke="#c9ccd6" stroke-width="1.5"/>
+<g transform="translate(842 133) scale(0.375)"><g fill="none" stroke="#315fbd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="26" y="26" width="44" height="44" rx="6"/><path d="M37 48 L45 56 L60 40"/></g></g>
+<text x="882" y="157" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#27282e" text-anchor="start">Tasks</text>
+<rect x="836" y="194" width="198" height="54" rx="10" fill="#ffffff" stroke="#c9ccd6" stroke-width="1.5"/>
+<g transform="translate(842 203) scale(0.375)"><g fill="none" stroke="#315fbd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 24 H64 V72 L48 60 L32 72 Z"/><path d="M41 36 H55 M41 45 H55"/></g></g>
+<text x="882" y="227" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#27282e" text-anchor="start">Facts</text>
+<rect x="836" y="264" width="198" height="54" rx="10" fill="#ffffff" stroke="#c9ccd6" stroke-width="1.5"/>
+<g transform="translate(842 273) scale(0.375)"><g fill="none" stroke="#315fbd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="48" r="8"/><circle cx="65" cy="30" r="8"/><circle cx="65" cy="66" r="8"/><path d="M37 44 L58 33.5 M37 52 L58 62.5"/></g></g>
+<text x="882" y="297" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#27282e" text-anchor="start">Map of the code</text>
+<path d="M1050 200 L1092 200" fill="none" stroke="#818594" stroke-width="2"/><path d="M-11 -6 L0 0 L-11 6 Z" fill="#818594" transform="translate(1092 200) rotate(0)"/>
+<rect x="1092" y="146" width="156" height="108" rx="10" fill="#e4f1e8" stroke="#208a3c" stroke-width="1.5"/>
+<text x="1170" y="178" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="20" font-weight="700" fill="#27282e" text-anchor="middle">Next session</text>
+<text x="1170" y="207" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#5a5d6b" text-anchor="middle">starts knowing</text>
+<text x="1170" y="232" font-family="&quot;Segoe UI&quot;, system-ui, -apple-system, &quot;Roboto&quot;, &quot;Noto Sans&quot;, sans-serif" font-size="18" font-weight="400" fill="#5a5d6b" text-anchor="middle">what was learned</text>
+</svg>

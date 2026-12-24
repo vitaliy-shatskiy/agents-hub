@@ -1,0 +1,68 @@
+#!/bin/sh
+# Main build gate: a move of refs/heads/main, from any worktree, builds the new commit first; a failed or not-run build aborts it.
+# The git command waits for the full build: give it a timeout of 60 minutes or more.
+# Main's committed hook and gate script judge a landing, never the incoming ones: a --ff-only landing has already checked the
+# branch's copies out. The hook dispatcher (tools/install-hooks.ps1) enforces that before this file runs; without it the
+# delegation below does, which a branch could remove. While main has no copy, the incoming one runs.
+# AGHUB_SKIP_MAIN_GATE=<reason>: emergency opt-out. Skips and runs are logged to <git common dir>/main-gate.log.
+[ "$1" = "prepared" ] || { cat >/dev/null; exit 0; }
+[ -z "$AGHUB_MAIN_GATE_RUNNING" ] || { cat >/dev/null; exit 0; }
+input=$(cat)
+new=""
+for line in $(printf '%s\n' "$input" | awk '$3 == "refs/heads/main" { print $2 }'); do
+	# A symbolic ref (sent as ref:<target>) would let main follow any branch.
+	len=${#line}
+	case "$line" in *[!0-9a-f]*) len=0 ;; esac
+	[ "$len" -eq 40 ] || [ "$len" -eq 64 ] || { echo "main-build-gate: refs/heads/main may only hold a commit id, not '$line' - refs/heads/main NOT updated" >&2; exit 1; }
+	# All zeros = a deletion.
+	[ -n "${line#"${line%%[!0]*}"}" ] && new=$line
+done
+[ -n "$new" ] || exit 0
+# Not a move: pack-refs and gc send 0000... <main> and update-ref may rewrite the same value.
+cur=$(git rev-parse -q --verify refs/heads/main 2>/dev/null)
+[ "$new" = "$cur" ] && exit 0
+common=$(git rev-parse --path-format=absolute --git-common-dir) || exit 1
+# AGHUB_MAIN_GATE_SELF marks the run of main's committed copy, so it never re-runs itself.
+if [ -z "$AGHUB_MAIN_GATE_SELF" ] && [ -n "$cur" ] && git cat-file -e "$cur:tools/githooks/reference-transaction" 2>/dev/null; then
+	self="$common/main-gate-hook-$$.sh"
+	git show "$cur:tools/githooks/reference-transaction" >"$self" || { rm -f "$self"; echo "main-build-gate: main's hook not readable - refs/heads/main NOT updated" >&2; exit 1; }
+	printf '%s\n' "$input" | AGHUB_MAIN_GATE_SELF=1 sh "$self" "$@"
+	rc=$?
+	rm -f "$self"
+	exit $rc
+fi
+# The version line of tools/githooks-dispatch/*.
+dispatch_want=2
+if [ -z "$AGHUB_HOOK_DISPATCH" ]; then
+	echo "main-build-gate: warning: the hook dispatcher is not installed, so a landing's own copy of this hook runs first. Install once: pwsh -File tools/install-hooks.ps1" >&2
+elif [ "$AGHUB_HOOK_DISPATCH" -lt "$dispatch_want" ] 2>/dev/null; then
+	echo "main-build-gate: warning: the installed hook dispatcher is v$AGHUB_HOOK_DISPATCH, v$dispatch_want expected. Re-run: pwsh -File tools/install-hooks.ps1" >&2
+fi
+log="$common/main-gate.log"
+note() { printf '%s %s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$new" "$1" >>"$log"; }
+if [ -n "$AGHUB_SKIP_MAIN_GATE" ]; then
+	note "skipped: $AGHUB_SKIP_MAIN_GATE"
+	echo "main-build-gate: SKIPPED for $new (AGHUB_SKIP_MAIN_GATE: $AGHUB_SKIP_MAIN_GATE), logged" >&2
+	exit 0
+fi
+fail() { echo "main-build-gate: $1 - refs/heads/main NOT updated. Files a refused merge checked out: git reset --merge. Emergency: AGHUB_SKIP_MAIN_GATE=<reason> git ... A killed gate's refs/heads/main.lock: delete it only when over 3 h old and no git process runs." >&2; exit 1; }
+# A landing that touches only paths outside every build builds nothing. --no-renames lists a rename's old path too. A failed diff
+# refuses: its empty output would read as such a landing.
+if [ -n "$cur" ]; then
+	changed=$(git diff --no-renames --name-only "$cur" "$new") || fail "the paths changed since $cur could not be listed"
+	if [ -z "$(printf '%s\n' "$changed" | awk '!/\.md$/ && !/^\.claude\// && !/^docs\// && NF')" ]; then
+		note "skipped: only paths outside every build changed since $cur"
+		exit 0
+	fi
+fi
+command -v pwsh >/dev/null 2>&1 || fail "pwsh not on PATH, the gate did not run"
+gate="$common/main-gate-$$.ps1"
+from=${cur:-$new}
+git cat-file -e "$from:tools/gate-main-build.ps1" 2>/dev/null || from=$new
+git show "$from:tools/gate-main-build.ps1" >"$gate" 2>/dev/null || { rm -f "$gate"; fail "no tools/gate-main-build.ps1 in main or $new, the gate did not run"; }
+AGHUB_MAIN_GATE_RUNNING=1 pwsh -NoProfile -File "$gate" -Commit "$new" -Repo "$(dirname "$common")" >&2 </dev/null
+rc=$?
+rm -f "$gate"
+[ $rc -eq 0 ] && exit 0
+[ $rc -eq 2 ] && fail "the gate did not run (exit 2)"
+fail "the build of $new is broken (exit $rc)"

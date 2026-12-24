@@ -1,0 +1,32 @@
+{
+  "name": "agentshub-web-root",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "lint": "eslint . --max-warnings 437",
+    "sync-design": "node scripts/sync-design.mjs",
+    "relay": "pnpm --filter @agentshub/web relay",
+    "build": "node scripts/sync-design.mjs --copy && pnpm -r build",
+    "test": "node scripts/sync-design.mjs --check && node scripts/sync-design.mjs --copy && vitest run --dir scripts --testTimeout=60000 --hookTimeout=60000 && pnpm -r --parallel --no-bail test",
+    "e2e": "pnpm build && pnpm --filter @agentshub/web e2e",
+    "perf": "pnpm --filter @agentshub/core perf",
+    "properties": "pnpm --filter @agentshub/core properties",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}

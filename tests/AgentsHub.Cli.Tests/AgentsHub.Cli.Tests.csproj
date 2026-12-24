@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="xunit.v3"/>
+        <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing"/>
+        <!-- PipeHub: a fake hub served on a named pipe, for the aghub-hook.exe process tests -->
+        <PackageReference Include="Grpc.AspNetCore"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\AgentsHub.Cli\AgentsHub.Cli.csproj"/>
+        <!-- build order only: the multi-process append test runs the probe from its own output -->
+        <ProjectReference Include="..\QueueAppendProbe\QueueAppendProbe.csproj" ReferenceOutputAssembly="false"/>
+        <!-- build order only: PublishHookExe below publishes it -->
+        <ProjectReference Include="..\..\src\AgentsHub.HookExe\AgentsHub.HookExe.csproj" ReferenceOutputAssembly="false"/>
+    </ItemGroup>
+    <!-- the HookExe tests run aghub-hook.exe as it ships (NativeAOT, Release) plus the test seam (tests\HookExeTestSeam). A child publish: the native link's vcvarsall.bat calls vswhere.exe by name, so the VS Installer directory goes on its PATH, which an MSBuild task cannot do for its own node. -->
+    <Target Name="PublishHookExe" AfterTargets="Build" Condition="'$(OS)' == 'Windows_NT'">
+        <Exec Command="dotnet publish &quot;$(MSBuildThisFileDirectory)..\..\src\AgentsHub.HookExe\AgentsHub.HookExe.csproj&quot; -c Release -r win-x64 --no-restore -p:AghubHookTestSeam=true -o &quot;$(TargetDir)aghub-hook&quot; --nologo -v q"
+              EnvironmentVariables="PATH=$([MSBuild]::Escape('$(MSBuildProgramFiles32)\Microsoft Visual Studio\Installer;$(PATH)'))"/>
+    </Target>
+    <ItemGroup>
+        <None Include="Fixtures\**" CopyToOutputDirectory="PreserveNewest"/>
+        <!-- one fixture list for both readers of the swap journal (the install tests read it too) -->
+        <None Include="..\Fixtures\swap-journal-fixtures.json" Link="Fixtures\swap-journal-fixtures.json" CopyToOutputDirectory="PreserveNewest"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- compiled in: TestSupport would bring the core and EF, which these client tests do not need -->
+        <Compile Include="..\AgentsHub.TestSupport\TempDirs.cs" Link="TempDirs.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\FakeClockDrive.cs" Link="FakeClockDrive.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\CountingClock.cs" Link="CountingClock.cs"/>
+        <!-- the one isolated git start for tests: no machine config, no hooks -->
+        <Compile Include="..\AgentsHub.TestSupport\TestGit.cs" Link="TestGit.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\TestTimeouts.cs" Link="TestTimeouts.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\HookStderr.cs" Link="HookStderr.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\RepoRoot.cs" Link="RepoRoot.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\WorkGoldens.cs" Link="WorkGoldens.cs"/>
+        <Compile Include="..\AgentsHub.Install.Tests\Fakes\*.cs" Exclude="..\AgentsHub.Install.Tests\Fakes\*Tests.cs" Link="InstallFakes\%(Filename)%(Extension)"/>
+        <Compile Include="..\AgentsHub.Install.Tests\Fakes\Package\*.cs" Link="InstallFakes\Package\%(Filename)%(Extension)"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit"/>
+        <Using Include="AgentsHub.Cli"/>
+        <Using Include="AgentsHub.Contracts"/>
+        <Using Include="AgentsHub.Hooks"/>
+    </ItemGroup>
+</Project>

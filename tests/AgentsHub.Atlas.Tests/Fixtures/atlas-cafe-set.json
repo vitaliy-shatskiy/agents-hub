@@ -1,0 +1,4088 @@
+{
+  "note": "written by AtlasViewTests.Units_EqualTheFixtureCardCounts; read by core/src/atlas units tests",
+  "rules": {
+    "units": "D180: landscape, decisions, hooks, deployment - nodes, edges; project - repositories (repo), containers, components; dynamic - scenarios, steps (the sum of every attribute row's steps array length); data model - tables, modules (distinct values of the attribute rows' module, compared as the stored JSON text: \"1\" is not 1, 1.5 is not 1.50; null, arrays and objects are no module), references (edges of kind references from a table to a table); matrix - projects (solution-project and test-project), packages, references",
+    "json": "an attribute row's json and an edge's attrs are the stored canonical JSON strings, numbers as spelled",
+    "dynamic": "the Dynamic view has no origin yet: its entry is a scenarios set of origin parser:units-scenarios"
+  },
+  "views": [
+    {
+      "view": "Landscape",
+      "nodes": [
+        {
+          "ref": "account:NT SERVICE\\AgentsHub",
+          "kind": "account",
+          "key": "NT SERVICE\\AgentsHub",
+          "label": "NT SERVICE\\AgentsHub",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "agent:barista",
+          "kind": "agent",
+          "key": "barista",
+          "label": "barista",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "agent:taster",
+          "kind": "agent",
+          "key": "taster",
+          "label": "taster",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/taster.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "config:~/.claude.json",
+          "kind": "config",
+          "key": "~/.claude.json",
+          "label": "home/.claude.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/.claude.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "config:~/cafe-tools/hookhost/hooks.manifest.json",
+          "kind": "config",
+          "key": "~/cafe-tools/hookhost/hooks.manifest.json",
+          "label": "hookhost/hooks.manifest.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "config:~/plugins/latte/.mcp.json",
+          "kind": "config",
+          "key": "~/plugins/latte/.mcp.json",
+          "label": "latte/.mcp.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/plugins/latte/.mcp.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "config:~/profile/settings.json",
+          "kind": "config",
+          "key": "~/profile/settings.json",
+          "label": "profile/settings.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/.claude.json",
+          "kind": "file",
+          "key": "{root}/home/.claude.json",
+          "label": "{root}/home/.claude.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/.claude.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "label": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "label": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "label": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "label": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "label": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/shared/milk/index.js",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/shared/milk/index.js",
+          "label": "{root}/home/cafe-tools/shared/milk/index.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/milk/index.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "file",
+          "key": "{root}/home/cafe-tools/shared/steam.ps1",
+          "label": "{root}/home/cafe-tools/shared/steam.ps1",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/steam.ps1",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/plugins/latte/.mcp.json",
+          "kind": "file",
+          "key": "{root}/home/plugins/latte/.mcp.json",
+          "label": "{root}/home/plugins/latte/.mcp.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/plugins/latte/.mcp.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/agents/barista.md",
+          "kind": "file",
+          "key": "{root}/home/profile/agents/barista.md",
+          "label": "{root}/home/profile/agents/barista.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/agents/taster.md",
+          "kind": "file",
+          "key": "{root}/home/profile/agents/taster.md",
+          "label": "{root}/home/profile/agents/taster.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/taster.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/hooks/notify.sh",
+          "kind": "file",
+          "key": "{root}/home/profile/hooks/notify.sh",
+          "label": "{root}/home/profile/hooks/notify.sh",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/hooks/notify.sh",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/rules/clean-cups.md",
+          "kind": "file",
+          "key": "{root}/home/profile/rules/clean-cups.md",
+          "label": "{root}/home/profile/rules/clean-cups.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/rules/clean-cups.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/rules/no-decaf.md",
+          "kind": "file",
+          "key": "{root}/home/profile/rules/no-decaf.md",
+          "label": "{root}/home/profile/rules/no-decaf.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/rules/no-decaf.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/settings.json",
+          "kind": "file",
+          "key": "{root}/home/profile/settings.json",
+          "label": "{root}/home/profile/settings.json",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "kind": "file",
+          "key": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "label": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/home/profile/skills/grind-beans/SKILL.md",
+          "kind": "file",
+          "key": "{root}/home/profile/skills/grind-beans/SKILL.md",
+          "label": "{root}/home/profile/skills/grind-beans/SKILL.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/skills/grind-beans/SKILL.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:PreToolUse:cup-check",
+          "kind": "hook",
+          "key": "PreToolUse:cup-check",
+          "label": "cup-check",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 6,
+              "json": "{\"budgetMs\":3000,\"event\":\"PreToolUse\",\"failPolicy\":\"open\",\"impl\":\"host\",\"implKind\":\"jint\",\"matcher\":\"Edit|Write\",\"order\":2}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 6,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:PreToolUse:kettle-guard",
+          "kind": "hook",
+          "key": "PreToolUse:kettle-guard",
+          "label": "kettle-guard",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:rules",
+              "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+              "line": 1,
+              "json": "{\"effect\":\"gate\",\"rules\":[{\"effect\":\"gate\",\"id\":\"no-decaf\",\"line\":5},{\"effect\":\"note\",\"id\":\"cup-note\",\"line\":12},{\"effect\":\"gate\",\"id\":\"queue-order\",\"line\":32}]}"
+            },
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 5,
+              "json": "{\"budgetMs\":5000,\"event\":\"PreToolUse\",\"failPolicy\":\"closed\",\"impl\":\"host\",\"implKind\":\"cs\",\"matcher\":\"Bash\",\"order\":1}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:PreToolUse:steam",
+          "kind": "hook",
+          "key": "PreToolUse:steam",
+          "label": "steam",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 9,
+              "json": "{\"event\":\"PreToolUse\",\"impl\":\"script\",\"implKind\":\"script\",\"matcher\":\"Bash\",\"order\":3,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 9,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:jq#9f65cbcf",
+          "kind": "hook",
+          "key": "Stop:jq#9f65cbcf",
+          "label": "jq",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 24,
+              "json": "{\"event\":\"Stop\",\"impl\":\"command\",\"implKind\":\"shell\",\"order\":5,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 24,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:late-order",
+          "kind": "hook",
+          "key": "Stop:late-order",
+          "label": "late-order",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 7,
+              "json": "{\"event\":\"Stop\",\"impl\":\"host\",\"implKind\":\"cs\",\"order\":1}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 7,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:lint",
+          "kind": "hook",
+          "key": "Stop:lint",
+          "label": "lint",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 23,
+              "json": "{\"event\":\"Stop\",\"impl\":\"script\",\"implKind\":\"script\",\"order\":4,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 23,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:milk-temp",
+          "kind": "hook",
+          "key": "Stop:milk-temp",
+          "label": "milk-temp",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 8,
+              "json": "{\"event\":\"Stop\",\"impl\":\"command\",\"implKind\":\"foreign\",\"order\":2}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 8,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:notify",
+          "kind": "hook",
+          "key": "Stop:notify",
+          "label": "notify",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 22,
+              "json": "{\"event\":\"Stop\",\"impl\":\"script\",\"implKind\":\"script\",\"order\":3,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 22,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:prompt#aa153ea6",
+          "kind": "hook",
+          "key": "Stop:prompt#aa153ea6",
+          "label": "prompt",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 25,
+              "json": "{\"event\":\"Stop\",\"impl\":\"command\",\"implKind\":\"shell\",\"order\":6,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 25,
+          "projectKeys": []
+        },
+        {
+          "ref": "mcp-server:bean-stock",
+          "kind": "mcp-server",
+          "key": "bean-stock",
+          "label": "bean-stock",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/.claude.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "mcp-server:order-board",
+          "kind": "mcp-server",
+          "key": "order-board",
+          "label": "order-board",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/.claude.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "mcp-server:plugin_latte_milk-frother",
+          "kind": "mcp-server",
+          "key": "plugin_latte_milk-frother",
+          "label": "latte:milk-frother",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/plugins/latte/.mcp.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "model:inherit",
+          "kind": "model",
+          "key": "inherit",
+          "label": "inherit",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/taster.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "model:opus",
+          "kind": "model",
+          "key": "opus",
+          "label": "opus",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "repo:{root}/home/projects/espresso",
+          "kind": "repo",
+          "key": "{root}/home/projects/espresso",
+          "label": "espresso",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/.claude.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rule:clean-cups",
+          "kind": "rule",
+          "key": "clean-cups",
+          "label": "clean-cups",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rule:no-decaf",
+          "kind": "rule",
+          "key": "no-decaf",
+          "label": "no-decaf",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh",
+          "kind": "script",
+          "key": "$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh",
+          "label": "lint.sh",
+          "work": false,
+          "unresolved": true,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "label": "cup-check.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "label": "kettle-guard.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "label": "util.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "label": "rule-registry.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/milk/index.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/milk/index.js",
+          "label": "index.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/milk/index.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/steam.ps1",
+          "label": "steam.ps1",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/steam.ps1",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/profile/hooks/notify.sh",
+          "kind": "script",
+          "key": "{root}/home/profile/hooks/notify.sh",
+          "label": "notify.sh",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/hooks/notify.sh",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "service:AgentsHub",
+          "kind": "service",
+          "key": "AgentsHub",
+          "label": "AgentsHub",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:deploy-probe",
+              "sourcePath": "probe:units-pc",
+              "line": null,
+              "json": "{\"declared\":{\"start\":\"auto\"},\"state\":\"observed\"}"
+            }
+          ],
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "skill:brew-coffee",
+          "kind": "skill",
+          "key": "brew-coffee",
+          "label": "brew-coffee",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "skill:grind-beans",
+          "kind": "skill",
+          "key": "grind-beans",
+          "label": "grind-beans",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/skills/grind-beans/SKILL.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "tool:Bash",
+          "kind": "tool",
+          "key": "Bash",
+          "label": "Bash",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "tool:Edit",
+          "kind": "tool",
+          "key": "Edit",
+          "label": "Edit",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "tool:Read",
+          "kind": "tool",
+          "key": "Read",
+          "label": "Read",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": null,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "agent:barista",
+          "to": "agent:taster",
+          "kind": "names",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "agent:barista",
+          "to": "mcp-server:order-board",
+          "kind": "names",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "2",
+          "from": "agent:barista",
+          "to": "rule:clean-cups",
+          "kind": "names",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 9,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "3",
+          "from": "agent:barista",
+          "to": "skill:brew-coffee",
+          "kind": "names",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "4",
+          "from": "agent:barista",
+          "to": "mcp-server:order-board",
+          "kind": "references",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "5",
+          "from": "agent:barista",
+          "to": "model:opus",
+          "kind": "references",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "6",
+          "from": "agent:barista",
+          "to": "tool:Bash",
+          "kind": "references",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "7",
+          "from": "agent:barista",
+          "to": "tool:Edit",
+          "kind": "references",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "8",
+          "from": "agent:barista",
+          "to": "tool:Read",
+          "kind": "references",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "9",
+          "from": "agent:taster",
+          "to": "agent:barista",
+          "kind": "names",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/taster.md",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "10",
+          "from": "agent:taster",
+          "to": "model:inherit",
+          "kind": "references",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/taster.md",
+          "line": null,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "11",
+          "from": "file:{root}/home/.claude.json",
+          "to": "config:~/.claude.json",
+          "kind": "implements",
+          "origin": "parser:configs",
+          "sourcePath": "{root}/home/.claude.json",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "12",
+          "from": "file:{root}/home/.claude.json",
+          "to": "mcp-server:bean-stock",
+          "kind": "implements",
+          "origin": "parser:mcp-config",
+          "sourcePath": "{root}/home/.claude.json",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "13",
+          "from": "file:{root}/home/.claude.json",
+          "to": "mcp-server:order-board",
+          "kind": "implements",
+          "origin": "parser:mcp-config",
+          "sourcePath": "{root}/home/.claude.json",
+          "line": 11,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "14",
+          "from": "file:{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "to": "config:~/cafe-tools/hookhost/hooks.manifest.json",
+          "kind": "implements",
+          "origin": "parser:configs",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "15",
+          "from": "file:{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "to": "hook:PreToolUse:cup-check",
+          "kind": "implements",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "16",
+          "from": "file:{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "to": "hook:PreToolUse:kettle-guard",
+          "kind": "implements",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "17",
+          "from": "file:{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "to": "hook:Stop:late-order",
+          "kind": "implements",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "18",
+          "from": "file:{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "to": "hook:Stop:milk-temp",
+          "kind": "implements",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "19",
+          "from": "file:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "20",
+          "from": "file:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "21",
+          "from": "file:{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "22",
+          "from": "file:{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "23",
+          "from": "file:{root}/home/cafe-tools/shared/milk/index.js",
+          "to": "script:{root}/home/cafe-tools/shared/milk/index.js",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/milk/index.js",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "24",
+          "from": "file:{root}/home/cafe-tools/shared/steam.ps1",
+          "to": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/steam.ps1",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "25",
+          "from": "file:{root}/home/plugins/latte/.mcp.json",
+          "to": "config:~/plugins/latte/.mcp.json",
+          "kind": "implements",
+          "origin": "parser:configs",
+          "sourcePath": "{root}/home/plugins/latte/.mcp.json",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "26",
+          "from": "file:{root}/home/plugins/latte/.mcp.json",
+          "to": "mcp-server:plugin_latte_milk-frother",
+          "kind": "implements",
+          "origin": "parser:mcp-config",
+          "sourcePath": "{root}/home/plugins/latte/.mcp.json",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "27",
+          "from": "file:{root}/home/profile/agents/barista.md",
+          "to": "agent:barista",
+          "kind": "implements",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/barista.md",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "28",
+          "from": "file:{root}/home/profile/agents/taster.md",
+          "to": "agent:taster",
+          "kind": "implements",
+          "origin": "parser:agents",
+          "sourcePath": "{root}/home/profile/agents/taster.md",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "29",
+          "from": "file:{root}/home/profile/hooks/notify.sh",
+          "to": "script:{root}/home/profile/hooks/notify.sh",
+          "kind": "implements",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/profile/hooks/notify.sh",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "30",
+          "from": "file:{root}/home/profile/rules/clean-cups.md",
+          "to": "rule:clean-cups",
+          "kind": "implements",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/clean-cups.md",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "31",
+          "from": "file:{root}/home/profile/rules/no-decaf.md",
+          "to": "rule:no-decaf",
+          "kind": "implements",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/no-decaf.md",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "32",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "config:~/profile/settings.json",
+          "kind": "implements",
+          "origin": "parser:configs",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "33",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:PreToolUse:cup-check",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 15,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "34",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:PreToolUse:kettle-guard",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "35",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:PreToolUse:steam",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 9,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "36",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:Stop:jq#9f65cbcf",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 24,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "37",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:Stop:lint",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 23,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "38",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:Stop:milk-temp",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 26,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "39",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:Stop:notify",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 22,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "40",
+          "from": "file:{root}/home/profile/settings.json",
+          "to": "hook:Stop:prompt#aa153ea6",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 25,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "41",
+          "from": "file:{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "to": "skill:brew-coffee",
+          "kind": "implements",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "42",
+          "from": "file:{root}/home/profile/skills/grind-beans/SKILL.md",
+          "to": "skill:grind-beans",
+          "kind": "implements",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/grind-beans/SKILL.md",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "43",
+          "from": "hook:PreToolUse:cup-check",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "44",
+          "from": "hook:PreToolUse:kettle-guard",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "45",
+          "from": "hook:PreToolUse:steam",
+          "to": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 9,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "46",
+          "from": "hook:Stop:lint",
+          "to": "script:$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 23,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "47",
+          "from": "hook:Stop:notify",
+          "to": "script:{root}/home/profile/hooks/notify.sh",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 22,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "48",
+          "from": "repo:{root}/home/projects/espresso",
+          "to": "mcp-server:bean-stock",
+          "kind": "references",
+          "origin": "parser:mcp-config",
+          "sourcePath": "{root}/home/.claude.json",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "49",
+          "from": "rule:clean-cups",
+          "to": "rule:no-decaf",
+          "kind": "names",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/clean-cups.md",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "50",
+          "from": "rule:no-decaf",
+          "to": "agent:barista",
+          "kind": "names",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/no-decaf.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "51",
+          "from": "rule:no-decaf",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "names",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/no-decaf.md",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "52",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "rule:clean-cups",
+          "kind": "implements",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 12,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "53",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "rule:no-decaf",
+          "kind": "implements",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "54",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "kind": "runs",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "55",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "kind": "runs",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "56",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "runs",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "57",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "to": "script:{root}/home/cafe-tools/shared/milk/index.js",
+          "kind": "runs",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/lib/util.js",
+          "line": 2,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "58",
+          "from": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "to": "script:{root}/home/cafe-tools/shared/milk/index.js",
+          "kind": "runs",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/cafe-tools/shared/steam.ps1",
+          "line": 2,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "59",
+          "from": "script:{root}/home/profile/hooks/notify.sh",
+          "to": "script:{root}/home/cafe-tools/shared/milk/index.js",
+          "kind": "runs",
+          "origin": "parser:hook-callees",
+          "sourcePath": "{root}/home/profile/hooks/notify.sh",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "60",
+          "from": "service:AgentsHub",
+          "to": "account:NT SERVICE\\AgentsHub",
+          "kind": "references",
+          "origin": "parser:deploy-probe",
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "61",
+          "from": "skill:brew-coffee",
+          "to": "agent:taster",
+          "kind": "names",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": 10,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "62",
+          "from": "skill:brew-coffee",
+          "to": "mcp-server:order-board",
+          "kind": "names",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": 12,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "63",
+          "from": "skill:brew-coffee",
+          "to": "rule:no-decaf",
+          "kind": "names",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": 9,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "64",
+          "from": "skill:brew-coffee",
+          "to": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "names",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": 11,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "65",
+          "from": "skill:brew-coffee",
+          "to": "skill:grind-beans",
+          "kind": "names",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/brew-coffee/SKILL.md",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "66",
+          "from": "skill:grind-beans",
+          "to": "skill:brew-coffee",
+          "kind": "names",
+          "origin": "parser:skills",
+          "sourcePath": "{root}/home/profile/skills/grind-beans/SKILL.md",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 67
+      },
+      "units": [
+        {
+          "unit": "nodes",
+          "count": 55
+        },
+        {
+          "unit": "edges",
+          "count": 67
+        }
+      ]
+    },
+    {
+      "view": "Project",
+      "nodes": [
+        {
+          "ref": "cli-verb:{root}/repo@cafe OrderVerbs.FindOrder",
+          "kind": "cli-verb",
+          "key": "{root}/repo@cafe OrderVerbs.FindOrder",
+          "label": "cafe find (OrderVerbs.FindOrder)",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "cli-verb:{root}/repo@cafe OrderVerbs.Place",
+          "kind": "cli-verb",
+          "key": "{root}/repo@cafe OrderVerbs.Place",
+          "label": "cafe place (OrderVerbs.Place)",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "component:units:hub/Atlas",
+          "kind": "component",
+          "key": "units:hub/Atlas",
+          "label": "units:hub/Atlas",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "component:units:hub/Graph",
+          "kind": "component",
+          "key": "units:hub/Graph",
+          "label": "units:hub/Graph",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "component:{root}/repo@component:Cafe.Core.Barista",
+          "kind": "component",
+          "key": "{root}/repo@component:Cafe.Core.Barista",
+          "label": "Barista",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+              "line": 16,
+              "json": "{\"kind\":\"class\",\"methods\":[{\"line\":18,\"name\":\"Brew\",\"rpcs\":[\"{root}/repo@cafe.Orders.Place\"],\"tables\":[]}],\"methodsTotal\":2,\"namespace\":\"Cafe.Core\",\"project\":\"Cafe.Core\",\"registered\":[\"singleton\"]}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": 16,
+          "projectKeys": []
+        },
+        {
+          "ref": "component:{root}/repo@component:Cafe.Core.IOrderStore",
+          "kind": "component",
+          "key": "{root}/repo@component:Cafe.Core.IOrderStore",
+          "label": "IOrderStore",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+              "line": 3,
+              "json": "{\"kind\":\"interface\",\"methods\":[],\"methodsTotal\":0,\"namespace\":\"Cafe.Core\",\"project\":\"Cafe.Core\",\"registered\":[\"singleton, implemented by SqlOrderStore\"]}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "line": 3,
+          "projectKeys": []
+        },
+        {
+          "ref": "component:{root}/repo@component:Cafe.Core.OrdersService",
+          "kind": "component",
+          "key": "{root}/repo@component:Cafe.Core.OrdersService",
+          "label": "OrdersService",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+              "line": 3,
+              "json": "{\"kind\":\"class\",\"methods\":[],\"methodsTotal\":2,\"namespace\":\"Cafe.Core\",\"project\":\"Cafe.Core\",\"registered\":[\"gRPC service\"]}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": 3,
+          "projectKeys": []
+        },
+        {
+          "ref": "component:{root}/repo@component:Cafe.Core.SqlOrderStore",
+          "kind": "component",
+          "key": "{root}/repo@component:Cafe.Core.SqlOrderStore",
+          "label": "SqlOrderStore",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+              "line": 7,
+              "json": "{\"kind\":\"class\",\"methods\":[{\"line\":9,\"name\":\"AddAsync\",\"rpcs\":[\"{root}/repo@cafe.Orders.Place\"],\"tables\":[\"{root}/repo@ord_Order\"]},{\"line\":16,\"name\":\"FindAsync\",\"rpcs\":[\"{root}/repo@cafe.Orders.Find\"],\"tables\":[\"{root}/repo@ord_Order\"]}],\"methodsTotal\":3,\"namespace\":\"Cafe.Core\",\"project\":\"Cafe.Core\",\"registered\":[\"singleton as IOrderStore\"]}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "line": 7,
+          "projectKeys": []
+        },
+        {
+          "ref": "container:units:hub",
+          "kind": "container",
+          "key": "units:hub",
+          "label": "units:hub",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "C:/units/Units.csproj",
+              "line": null,
+              "json": "{\"role\":\"process\"}"
+            }
+          ],
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "container:{root}/repo@container:Cafe.Cli",
+          "kind": "container",
+          "key": "{root}/repo@container:Cafe.Cli",
+          "label": "Cafe.Cli",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+              "line": 1,
+              "json": "{\"folder\":\"src/Cafe.Cli\",\"project\":\"Cafe.Cli\",\"role\":\"process\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "container:{root}/repo@container:Cafe.Core",
+          "kind": "container",
+          "key": "{root}/repo@container:Cafe.Core",
+          "label": "Cafe.Core",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+              "line": 1,
+              "json": "{\"folder\":\"src/Cafe.Core\",\"project\":\"Cafe.Core\",\"role\":\"process\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "container:{root}/repo@endpoint:pipe:Cafe.Core",
+          "kind": "container",
+          "key": "{root}/repo@endpoint:pipe:Cafe.Core",
+          "label": "named pipe",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Program.cs",
+              "line": 10,
+              "json": "{\"folder\":\"src/Cafe.Core\",\"project\":\"Cafe.Core\",\"role\":\"endpoint\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Program.cs",
+          "line": 10,
+          "projectKeys": []
+        },
+        {
+          "ref": "container:{root}/repo@store:db:CafeDbContext",
+          "kind": "container",
+          "key": "{root}/repo@store:db:CafeDbContext",
+          "label": "CafeDbContext",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+              "line": 6,
+              "json": "{\"folder\":\"src/Cafe.Core\",\"project\":\"Cafe.Core\",\"role\":\"store\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": 6,
+          "projectKeys": []
+        },
+        {
+          "ref": "container:{root}/repo@store:db:MenuDbContext",
+          "kind": "container",
+          "key": "{root}/repo@store:db:MenuDbContext",
+          "label": "MenuDbContext",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:c4",
+              "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+              "line": 5,
+              "json": "{\"folder\":\"src/Cafe.Menu\",\"project\":\"Cafe.Menu\",\"role\":\"store\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": 5,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/Cafe.slnx",
+          "kind": "file",
+          "key": "{root}/repo/Cafe.slnx",
+          "label": "{root}/repo/Cafe.slnx",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/Cafe.slnx",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "label": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "label": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "label": "menu.proto",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "label": "orders.proto",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "label": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "label": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "label": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/Program.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/Program.cs",
+          "label": "{root}/repo/src/Cafe.Core/Program.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Program.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "label": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook-verb:{root}/repo@cafe hook end",
+          "kind": "hook-verb",
+          "key": "{root}/repo@cafe hook end",
+          "label": "cafe hook end",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook-verb:{root}/repo@cafe hook session-start",
+          "kind": "hook-verb",
+          "key": "{root}/repo@cafe hook session-start",
+          "label": "cafe hook session-start",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "repo:C:/units",
+          "kind": "repo",
+          "key": "C:/units",
+          "label": "C:/units",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rpc:{root}/repo@cafe.Orders.Find",
+          "kind": "rpc",
+          "key": "{root}/repo@cafe.Orders.Find",
+          "label": "Orders.Find",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rpc:{root}/repo@cafe.Orders.Place",
+          "kind": "rpc",
+          "key": "{root}/repo@cafe.Orders.Place",
+          "label": "Orders.Place",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rpc:{root}/repo@cafe.menu.Menu.Find",
+          "kind": "rpc",
+          "key": "{root}/repo@cafe.menu.Menu.Find",
+          "label": "Menu.Find",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rpc:{root}/repo@cafe.menu.Menu.List",
+          "kind": "rpc",
+          "key": "{root}/repo@cafe.menu.Menu.List",
+          "label": "Menu.List",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:C:/units/Units.csproj",
+          "kind": "solution-project",
+          "key": "C:/units/Units.csproj",
+          "label": "C:/units/Units.csproj",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "label": "Cafe.Cli",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "label": "Cafe.Contracts",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "label": "Cafe.Core",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "label": "Cafe.Menu",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "test-project:{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "kind": "test-project",
+          "key": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "label": "Cafe.Tests",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+              "line": 1,
+              "json": "{\"test\":true}"
+            }
+          ],
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "line": 1,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "cli-verb:{root}/repo@cafe OrderVerbs.FindOrder",
+          "to": "rpc:{root}/repo@cafe.Orders.Find",
+          "kind": "references",
+          "origin": "parser:cli-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": 19,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "cli-verb:{root}/repo@cafe OrderVerbs.FindOrder",
+          "to": "rpc:{root}/repo@cafe.menu.Menu.Find",
+          "kind": "references",
+          "origin": "parser:cli-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": 19,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "2",
+          "from": "cli-verb:{root}/repo@cafe OrderVerbs.Place",
+          "to": "rpc:{root}/repo@cafe.Orders.Place",
+          "kind": "references",
+          "origin": "parser:cli-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": 11,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "3",
+          "from": "component:{root}/repo@component:Cafe.Core.OrdersService",
+          "to": "component:{root}/repo@component:Cafe.Core.Barista",
+          "kind": "references",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "4",
+          "from": "component:{root}/repo@component:Cafe.Core.OrdersService",
+          "to": "component:{root}/repo@component:Cafe.Core.IOrderStore",
+          "kind": "references",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "5",
+          "from": "component:{root}/repo@component:Cafe.Core.SqlOrderStore",
+          "to": "component:{root}/repo@component:Cafe.Core.IOrderStore",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "6",
+          "from": "container:units:hub",
+          "to": "component:units:hub/Atlas",
+          "kind": "implements",
+          "origin": "parser:csproj",
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "7",
+          "from": "container:units:hub",
+          "to": "component:units:hub/Graph",
+          "kind": "implements",
+          "origin": "parser:csproj",
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "8",
+          "from": "container:{root}/repo@container:Cafe.Core",
+          "to": "container:{root}/repo@endpoint:pipe:Cafe.Core",
+          "kind": "references",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Program.cs",
+          "line": 10,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "9",
+          "from": "container:{root}/repo@container:Cafe.Core",
+          "to": "container:{root}/repo@store:db:CafeDbContext",
+          "kind": "references",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "10",
+          "from": "container:{root}/repo@container:Cafe.Core",
+          "to": "container:{root}/repo@store:db:MenuDbContext",
+          "kind": "references",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "11",
+          "from": "file:{root}/repo/Cafe.slnx",
+          "to": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "kind": "references",
+          "origin": "parser:slnx",
+          "sourcePath": "{root}/repo/Cafe.slnx",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "12",
+          "from": "file:{root}/repo/Cafe.slnx",
+          "to": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "references",
+          "origin": "parser:slnx",
+          "sourcePath": "{root}/repo/Cafe.slnx",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "13",
+          "from": "file:{root}/repo/Cafe.slnx",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:slnx",
+          "sourcePath": "{root}/repo/Cafe.slnx",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "14",
+          "from": "file:{root}/repo/Cafe.slnx",
+          "to": "solution-project:{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "kind": "references",
+          "origin": "parser:slnx",
+          "sourcePath": "{root}/repo/Cafe.slnx",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "15",
+          "from": "file:{root}/repo/Cafe.slnx",
+          "to": "test-project:{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "kind": "references",
+          "origin": "parser:slnx",
+          "sourcePath": "{root}/repo/Cafe.slnx",
+          "line": 9,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "16",
+          "from": "file:{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "to": "hook-verb:{root}/repo@cafe hook end",
+          "kind": "implements",
+          "origin": "parser:hook-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "line": 11,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "17",
+          "from": "file:{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "to": "hook-verb:{root}/repo@cafe hook session-start",
+          "kind": "implements",
+          "origin": "parser:hook-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "18",
+          "from": "file:{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "to": "cli-verb:{root}/repo@cafe OrderVerbs.FindOrder",
+          "kind": "implements",
+          "origin": "parser:cli-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": 15,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "19",
+          "from": "file:{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "to": "cli-verb:{root}/repo@cafe OrderVerbs.Place",
+          "kind": "implements",
+          "origin": "parser:cli-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Verbs/OrderVerbs.cs",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "20",
+          "from": "file:{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "to": "rpc:{root}/repo@cafe.menu.Menu.Find",
+          "kind": "implements",
+          "origin": "parser:proto",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "21",
+          "from": "file:{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "to": "rpc:{root}/repo@cafe.menu.Menu.List",
+          "kind": "implements",
+          "origin": "parser:proto",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "22",
+          "from": "file:{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "to": "rpc:{root}/repo@cafe.Orders.Find",
+          "kind": "implements",
+          "origin": "parser:proto",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "23",
+          "from": "file:{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "to": "rpc:{root}/repo@cafe.Orders.Place",
+          "kind": "implements",
+          "origin": "parser:proto",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "24",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "to": "container:{root}/repo@store:db:CafeDbContext",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "25",
+          "from": "file:{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "to": "component:{root}/repo@component:Cafe.Core.IOrderStore",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "26",
+          "from": "file:{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "to": "component:{root}/repo@component:Cafe.Core.SqlOrderStore",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrderStore.cs",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "27",
+          "from": "file:{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "to": "component:{root}/repo@component:Cafe.Core.Barista",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": 16,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "28",
+          "from": "file:{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "to": "component:{root}/repo@component:Cafe.Core.OrdersService",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/OrdersService.cs",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "29",
+          "from": "file:{root}/repo/src/Cafe.Core/Program.cs",
+          "to": "container:{root}/repo@endpoint:pipe:Cafe.Core",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Program.cs",
+          "line": 10,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "30",
+          "from": "file:{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "to": "container:{root}/repo@store:db:MenuDbContext",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "31",
+          "from": "hook-verb:{root}/repo@cafe hook session-start",
+          "to": "rpc:{root}/repo@cafe.menu.Menu.List",
+          "kind": "references",
+          "origin": "parser:hook-verbs",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Hooks/HookCommand.cs",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "32",
+          "from": "solution-project:C:/units/Units.csproj",
+          "to": "repo:C:/units",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "C:/units/Units.csproj",
+          "line": null,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "33",
+          "from": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "to": "container:{root}/repo@container:Cafe.Cli",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "34",
+          "from": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "35",
+          "from": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "36",
+          "from": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "to": "file:{root}/repo/src/Cafe.Contracts/Protos/menu.proto",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "37",
+          "from": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "to": "file:{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "38",
+          "from": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "to": "container:{root}/repo@container:Cafe.Core",
+          "kind": "implements",
+          "origin": "parser:c4",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 1,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "39",
+          "from": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "40",
+          "from": "solution-project:{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "41",
+          "from": "test-project:{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 42
+      },
+      "units": [
+        {
+          "unit": "repositories",
+          "count": 1
+        },
+        {
+          "unit": "containers",
+          "count": 6
+        },
+        {
+          "unit": "components",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "view": "Dynamic",
+      "nodes": [
+        {
+          "ref": "scenario:empty",
+          "kind": "scenario",
+          "key": "empty",
+          "label": "empty",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:units-scenarios",
+              "sourcePath": "C:/units/scenarios.json",
+              "line": null,
+              "json": "{\"name\":\"empty\",\"steps\":{}}"
+            }
+          ],
+          "sourcePath": "C:/units/scenarios.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "scenario:push",
+          "kind": "scenario",
+          "key": "push",
+          "label": "push",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:units-scenarios",
+              "sourcePath": "C:/units/scenarios.json",
+              "line": null,
+              "json": "{\"name\":\"push\",\"steps\":[{\"n\":1},{\"n\":2},{\"n\":3}]}"
+            }
+          ],
+          "sourcePath": "C:/units/scenarios.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "scenario:refresh",
+          "kind": "scenario",
+          "key": "refresh",
+          "label": "refresh",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:units-scenarios",
+              "sourcePath": "C:/units/scenarios.json",
+              "line": null,
+              "json": "{\"name\":\"refresh\",\"steps\":[{\"n\":1},{\"n\":2}]}"
+            }
+          ],
+          "sourcePath": "C:/units/scenarios.json",
+          "line": null,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "scenario:push",
+          "to": "scenario:refresh",
+          "kind": "names",
+          "origin": "parser:units-scenarios",
+          "sourcePath": "C:/units/scenarios.json",
+          "line": null,
+          "attrs": null,
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 1
+      },
+      "units": [
+        {
+          "unit": "scenarios",
+          "count": 3
+        },
+        {
+          "unit": "steps",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "view": "Deployment",
+      "nodes": [
+        {
+          "ref": "account:NT SERVICE\\AgentsHub",
+          "kind": "account",
+          "key": "NT SERVICE\\AgentsHub",
+          "label": "NT SERVICE\\AgentsHub",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "directory:C:/ProgramData/AgentsHub",
+          "kind": "directory",
+          "key": "C:/ProgramData/AgentsHub",
+          "label": "C:/ProgramData/AgentsHub",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "service:AgentsHub",
+          "kind": "service",
+          "key": "AgentsHub",
+          "label": "AgentsHub",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:deploy-probe",
+              "sourcePath": "probe:units-pc",
+              "line": null,
+              "json": "{\"declared\":{\"start\":\"auto\"},\"state\":\"observed\"}"
+            }
+          ],
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "service:AgentsHub",
+          "to": "account:NT SERVICE\\AgentsHub",
+          "kind": "references",
+          "origin": "parser:deploy-probe",
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "service:AgentsHub",
+          "to": "directory:C:/ProgramData/AgentsHub",
+          "kind": "references",
+          "origin": "parser:deploy-probe",
+          "sourcePath": "probe:units-pc",
+          "line": null,
+          "attrs": "{\"access\":\"M\",\"quiet\":true}",
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 2
+      },
+      "units": [
+        {
+          "unit": "nodes",
+          "count": 3
+        },
+        {
+          "unit": "edges",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "view": "DataModel",
+      "nodes": [
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "label": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "label": "CafeDbContextModelSnapshot.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "label": "{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "label": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_0",
+          "kind": "table",
+          "key": "u_0",
+          "label": "u_0",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 10,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":\"Orders\"}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 10,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_1",
+          "kind": "table",
+          "key": "u_1",
+          "label": "u_1",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 11,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":\"Orders\"}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 11,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_2",
+          "kind": "table",
+          "key": "u_2",
+          "label": "u_2",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 12,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":\"1\"}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 12,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_3",
+          "kind": "table",
+          "key": "u_3",
+          "label": "u_3",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 13,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":1}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 13,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_4",
+          "kind": "table",
+          "key": "u_4",
+          "label": "u_4",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 14,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":1.5}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 14,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_5",
+          "kind": "table",
+          "key": "u_5",
+          "label": "u_5",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 15,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":1.50}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 15,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_6",
+          "kind": "table",
+          "key": "u_6",
+          "label": "u_6",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 16,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":null}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 16,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:u_7",
+          "kind": "table",
+          "key": "u_7",
+          "label": "u_7",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "C:/units/Model.cs",
+              "line": 17,
+              "json": "{\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"type\":\"long\"}],\"module\":[1]}"
+            }
+          ],
+          "sourcePath": "C:/units/Model.cs",
+          "line": 17,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@entity:Price",
+          "kind": "table",
+          "key": "{root}/repo@entity:Price",
+          "label": "Price (table name not derived: no ToTable and no migration yet)",
+          "work": false,
+          "unresolved": true,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@log_Change",
+          "kind": "table",
+          "key": "{root}/repo@log_Change",
+          "label": "log_Change",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+              "line": 22,
+              "json": "{\"checks\":[],\"columns\":[{\"name\":\"Id\",\"nullable\":false,\"type\":\"long\"}],\"indexes\":[],\"migration\":\"20260101000000_Initial\",\"module\":\"Cafe.Core\",\"prefix\":\"log_\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 22,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@menu_Drink",
+          "kind": "table",
+          "key": "{root}/repo@menu_Drink",
+          "label": "menu_Drink (no migration yet)",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+              "line": 16,
+              "json": "{\"checks\":[],\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"nullable\":false,\"type\":\"long\"}],\"indexes\":[],\"migration\":null,\"module\":\"Cafe.Menu\",\"notDerived\":[\"column types, the conventions EF applies, and what the context configures outside the calls read here (helpers, loops over the model): there is no model snapshot to read them from\"],\"prefix\":\"menu_\",\"status\":\"no migration yet\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": 16,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@ord_Customer",
+          "kind": "table",
+          "key": "{root}/repo@ord_Customer",
+          "label": "ord_Customer",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+              "line": 50,
+              "json": "{\"checks\":[],\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"nullable\":false,\"type\":\"INTEGER\"},{\"name\":\"Email\",\"nullable\":true,\"type\":\"TEXT\"},{\"name\":\"Name\",\"nullable\":false,\"type\":\"TEXT\"}],\"indexes\":[{\"columns\":[\"Email\"],\"filter\":\"Email IS NOT NULL\",\"unique\":true}],\"migration\":\"20260101000000_Initial\",\"module\":\"Cafe.Core\",\"prefix\":\"ord_\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 50,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@ord_Fts",
+          "kind": "table",
+          "key": "{root}/repo@ord_Fts",
+          "label": "ord_Fts (fts5)",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Search/Fts.cs",
+              "line": 5,
+              "json": "{\"checks\":[],\"columns\":[{\"name\":\"drink\",\"nullable\":null,\"type\":\"\"}],\"indexes\":[],\"migration\":null,\"module\":\"Cafe.Core\",\"prefix\":\"ord_\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "line": 5,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@ord_Line",
+          "kind": "table",
+          "key": "{root}/repo@ord_Line",
+          "label": "ord_Line",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+              "line": 80,
+              "json": "{\"checks\":[{\"name\":\"CK_ord_Line_Qty\",\"sql\":\"Qty > 0\"}],\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"nullable\":false,\"type\":\"INTEGER\"},{\"key\":\"fk\",\"name\":\"CustomerId\",\"nullable\":false,\"type\":\"INTEGER\"},{\"key\":\"fk\",\"name\":\"GiftOrderId\",\"nullable\":true,\"type\":\"INTEGER\"},{\"key\":\"fk\",\"name\":\"OrderId\",\"nullable\":false,\"type\":\"INTEGER\"},{\"name\":\"DrinkId\",\"nullable\":false,\"type\":\"INTEGER\"},{\"name\":\"ExternalId\",\"nullable\":false,\"type\":\"INTEGER\"},{\"name\":\"Qty\",\"nullable\":false,\"type\":\"INTEGER\"}],\"indexes\":[{\"columns\":[\"OrderId\"],\"unique\":false}],\"migration\":\"20260201000000_Lines\",\"module\":\"Cafe.Core\",\"prefix\":\"ord_\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 80,
+          "projectKeys": []
+        },
+        {
+          "ref": "table:{root}/repo@ord_Order",
+          "kind": "table",
+          "key": "{root}/repo@ord_Order",
+          "label": "ord_Order",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:ef-model",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+              "line": 16,
+              "json": "{\"checks\":[],\"columns\":[{\"key\":\"pk\",\"name\":\"Id\",\"nullable\":false,\"type\":\"long\"},{\"name\":\"Note\",\"nullable\":true,\"type\":\"string\"}],\"indexes\":[],\"migration\":\"20260101000000_Initial\",\"module\":\"Cafe.Core\",\"prefix\":\"ord_\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 16,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "to": "file:{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "kind": "references",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "to": "table:{root}/repo@log_Change",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 22,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "2",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "to": "table:{root}/repo@ord_Customer",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 50,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "3",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "to": "table:{root}/repo@ord_Line",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 80,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "4",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "to": "table:{root}/repo@ord_Order",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 16,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "5",
+          "from": "file:{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "to": "table:{root}/repo@ord_Fts",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Search/Fts.cs",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "6",
+          "from": "file:{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "to": "table:{root}/repo@entity:Price",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "7",
+          "from": "file:{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "to": "table:{root}/repo@menu_Drink",
+          "kind": "implements",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Menu/MenuDbContext.cs",
+          "line": 16,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "8",
+          "from": "table:u_0",
+          "to": "table:u_1",
+          "kind": "references",
+          "origin": "parser:ef-model",
+          "sourcePath": "C:/units/Model.cs",
+          "line": 4,
+          "attrs": "{\"refs\":[{\"column\":\"U1Id\",\"soft\":false}]}",
+          "work": false
+        },
+        {
+          "id": "9",
+          "from": "table:{root}/repo@ord_Line",
+          "to": "table:{root}/repo@menu_Drink",
+          "kind": "references",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 67,
+          "attrs": "{\"refs\":[{\"column\":\"DrinkId\",\"soft\":true}]}",
+          "work": false
+        },
+        {
+          "id": "10",
+          "from": "table:{root}/repo@ord_Line",
+          "to": "table:{root}/repo@ord_Customer",
+          "kind": "references",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 94,
+          "attrs": "{\"refs\":[{\"column\":\"CustomerId\",\"soft\":false}]}",
+          "work": false
+        },
+        {
+          "id": "11",
+          "from": "table:{root}/repo@ord_Line",
+          "to": "table:{root}/repo@ord_Order",
+          "kind": "references",
+          "origin": "parser:ef-model",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/Migrations/CafeDbContextModelSnapshot.cs",
+          "line": 88,
+          "attrs": "{\"refs\":[{\"column\":\"OrderId\",\"soft\":false},{\"column\":\"GiftOrderId\",\"soft\":false}]}",
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 12
+      },
+      "units": [
+        {
+          "unit": "tables",
+          "count": 15
+        },
+        {
+          "unit": "modules",
+          "count": 7
+        },
+        {
+          "unit": "references",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "view": "Matrix",
+      "nodes": [
+        {
+          "ref": "package:Grpc.AspNetCore",
+          "kind": "package",
+          "key": "Grpc.AspNetCore",
+          "label": "Grpc.AspNetCore",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/Directory.Packages.props",
+              "line": 3,
+              "json": "{\"version\":\"2.84.0\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/Directory.Packages.props",
+          "line": 3,
+          "projectKeys": []
+        },
+        {
+          "ref": "package:Microsoft.EntityFrameworkCore.Sqlite",
+          "kind": "package",
+          "key": "Microsoft.EntityFrameworkCore.Sqlite",
+          "label": "Microsoft.EntityFrameworkCore.Sqlite",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/Directory.Packages.props",
+              "line": 4,
+              "json": "{\"version\":\"10.0.12\"}"
+            },
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+              "line": 3,
+              "json": "{\"overrides\":[{\"project\":\"Cafe.Core\",\"version\":\"10.0.11\"}]}"
+            }
+          ],
+          "sourcePath": "{root}/repo/Directory.Packages.props",
+          "line": 4,
+          "projectKeys": []
+        },
+        {
+          "ref": "package:xunit.v3",
+          "kind": "package",
+          "key": "xunit.v3",
+          "label": "xunit.v3",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "label": "Cafe.Cli",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "label": "Cafe.Contracts",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "label": "Cafe.Core",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "solution-project:{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "kind": "solution-project",
+          "key": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "label": "Cafe.Menu",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+              "line": 1,
+              "json": "{\"test\":false}"
+            }
+          ],
+          "sourcePath": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "test-project:{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "kind": "test-project",
+          "key": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "label": "Cafe.Tests",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:csproj",
+              "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+              "line": 1,
+              "json": "{\"test\":true}"
+            }
+          ],
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "line": 1,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "solution-project:{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Cli/Cafe.Cli.csproj",
+          "line": 8,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "2",
+          "from": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "to": "package:Grpc.AspNetCore",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "3",
+          "from": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "to": "package:Microsoft.EntityFrameworkCore.Sqlite",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "4",
+          "from": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Contracts/Cafe.Contracts.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "5",
+          "from": "solution-project:{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/src/Cafe.Menu/Cafe.Menu.csproj",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "6",
+          "from": "test-project:{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "to": "package:xunit.v3",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "7",
+          "from": "test-project:{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "to": "solution-project:{root}/repo/src/Cafe.Core/Cafe.Core.csproj",
+          "kind": "references",
+          "origin": "parser:csproj",
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/Cafe.Tests.csproj",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 8
+      },
+      "units": [
+        {
+          "unit": "projects",
+          "count": 5
+        },
+        {
+          "unit": "packages",
+          "count": 3
+        },
+        {
+          "unit": "references",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "view": "Decisions",
+      "nodes": [
+        {
+          "ref": "decision:{root}/repo@Q1",
+          "kind": "decision",
+          "key": "{root}/repo@Q1",
+          "label": "Q1",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:decision-citations",
+              "sourcePath": "{root}/repo/docs/spec.md",
+              "line": 5,
+              "json": "{\"state\":\"in-code\",\"summary\":\"Orders are placed through the hub only.\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": 5,
+          "projectKeys": []
+        },
+        {
+          "ref": "decision:{root}/repo@Q2",
+          "kind": "decision",
+          "key": "{root}/repo@Q2",
+          "label": "Q2",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:decision-citations",
+              "sourcePath": "{root}/repo/docs/spec.md",
+              "line": 6,
+              "json": "{\"state\":\"in-code\",\"summary\":\"The menu has its own database (amended by Q3).\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": 6,
+          "projectKeys": []
+        },
+        {
+          "ref": "decision:{root}/repo@Q3",
+          "kind": "decision",
+          "key": "{root}/repo@Q3",
+          "label": "Q3",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:decision-citations",
+              "sourcePath": "{root}/repo/docs/spec.md",
+              "line": 7,
+              "json": "{\"state\":\"in-code\",\"summary\":\"Every change of an order is logged.\"}"
+            }
+          ],
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": 7,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/docs/notes.md",
+          "kind": "file",
+          "key": "{root}/repo/docs/notes.md",
+          "label": "{root}/repo/docs/notes.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/docs/notes.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/docs/spec.md",
+          "kind": "file",
+          "key": "{root}/repo/docs/spec.md",
+          "label": "{root}/repo/docs/spec.md",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "label": "orders.proto",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "kind": "file",
+          "key": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "label": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "file:{root}/repo/tests/Cafe.Tests/FakeContext.cs",
+          "kind": "file",
+          "key": "{root}/repo/tests/Cafe.Tests/FakeContext.cs",
+          "label": "{root}/repo/tests/Cafe.Tests/FakeContext.cs",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/FakeContext.cs",
+          "line": null,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "file:{root}/repo/docs/notes.md",
+          "to": "decision:{root}/repo@Q1",
+          "kind": "cites",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/docs/notes.md",
+          "line": 2,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "file:{root}/repo/docs/notes.md",
+          "to": "decision:{root}/repo@Q2",
+          "kind": "cites",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/docs/notes.md",
+          "line": 2,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "2",
+          "from": "file:{root}/repo/docs/notes.md",
+          "to": "decision:{root}/repo@Q3",
+          "kind": "cites",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/docs/notes.md",
+          "line": 2,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "3",
+          "from": "file:{root}/repo/docs/spec.md",
+          "to": "decision:{root}/repo@Q1",
+          "kind": "implements",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "4",
+          "from": "file:{root}/repo/docs/spec.md",
+          "to": "decision:{root}/repo@Q2",
+          "kind": "implements",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "5",
+          "from": "file:{root}/repo/docs/spec.md",
+          "to": "decision:{root}/repo@Q3",
+          "kind": "implements",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/docs/spec.md",
+          "line": 7,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "6",
+          "from": "file:{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "to": "decision:{root}/repo@Q1",
+          "kind": "cites",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/src/Cafe.Contracts/Protos/orders.proto",
+          "line": 4,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "7",
+          "from": "file:{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "to": "decision:{root}/repo@Q3",
+          "kind": "cites",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/src/Cafe.Core/Data/CafeDbContext.cs",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "8",
+          "from": "file:{root}/repo/tests/Cafe.Tests/FakeContext.cs",
+          "to": "decision:{root}/repo@Q2",
+          "kind": "cites",
+          "origin": "parser:decision-citations",
+          "sourcePath": "{root}/repo/tests/Cafe.Tests/FakeContext.cs",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 9
+      },
+      "units": [
+        {
+          "unit": "nodes",
+          "count": 8
+        },
+        {
+          "unit": "edges",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "view": "Hooks",
+      "nodes": [
+        {
+          "ref": "hook:PreToolUse:cup-check",
+          "kind": "hook",
+          "key": "PreToolUse:cup-check",
+          "label": "cup-check",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 6,
+              "json": "{\"budgetMs\":3000,\"event\":\"PreToolUse\",\"failPolicy\":\"open\",\"impl\":\"host\",\"implKind\":\"jint\",\"matcher\":\"Edit|Write\",\"order\":2}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 6,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:PreToolUse:kettle-guard",
+          "kind": "hook",
+          "key": "PreToolUse:kettle-guard",
+          "label": "kettle-guard",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:rules",
+              "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+              "line": 1,
+              "json": "{\"effect\":\"gate\",\"rules\":[{\"effect\":\"gate\",\"id\":\"no-decaf\",\"line\":5},{\"effect\":\"note\",\"id\":\"cup-note\",\"line\":12},{\"effect\":\"gate\",\"id\":\"queue-order\",\"line\":32}]}"
+            },
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 5,
+              "json": "{\"budgetMs\":5000,\"event\":\"PreToolUse\",\"failPolicy\":\"closed\",\"impl\":\"host\",\"implKind\":\"cs\",\"matcher\":\"Bash\",\"order\":1}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 1,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:PreToolUse:steam",
+          "kind": "hook",
+          "key": "PreToolUse:steam",
+          "label": "steam",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 9,
+              "json": "{\"event\":\"PreToolUse\",\"impl\":\"script\",\"implKind\":\"script\",\"matcher\":\"Bash\",\"order\":3,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 9,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:jq#9f65cbcf",
+          "kind": "hook",
+          "key": "Stop:jq#9f65cbcf",
+          "label": "jq",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 24,
+              "json": "{\"event\":\"Stop\",\"impl\":\"command\",\"implKind\":\"shell\",\"order\":5,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 24,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:late-order",
+          "kind": "hook",
+          "key": "Stop:late-order",
+          "label": "late-order",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 7,
+              "json": "{\"event\":\"Stop\",\"impl\":\"host\",\"implKind\":\"cs\",\"order\":1}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 7,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:lint",
+          "kind": "hook",
+          "key": "Stop:lint",
+          "label": "lint",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 23,
+              "json": "{\"event\":\"Stop\",\"impl\":\"script\",\"implKind\":\"script\",\"order\":4,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 23,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:milk-temp",
+          "kind": "hook",
+          "key": "Stop:milk-temp",
+          "label": "milk-temp",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+              "line": 8,
+              "json": "{\"event\":\"Stop\",\"impl\":\"command\",\"implKind\":\"foreign\",\"order\":2}"
+            }
+          ],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 8,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:notify",
+          "kind": "hook",
+          "key": "Stop:notify",
+          "label": "notify",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 22,
+              "json": "{\"event\":\"Stop\",\"impl\":\"script\",\"implKind\":\"script\",\"order\":3,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 22,
+          "projectKeys": []
+        },
+        {
+          "ref": "hook:Stop:prompt#aa153ea6",
+          "kind": "hook",
+          "key": "Stop:prompt#aa153ea6",
+          "label": "prompt",
+          "work": false,
+          "unresolved": false,
+          "attrs": [
+            {
+              "origin": "parser:settings-hooks",
+              "sourcePath": "{root}/home/profile/settings.json",
+              "line": 25,
+              "json": "{\"event\":\"Stop\",\"impl\":\"command\",\"implKind\":\"shell\",\"order\":6,\"scope\":\"unknown\"}"
+            }
+          ],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 25,
+          "projectKeys": []
+        },
+        {
+          "ref": "rule:clean-cups",
+          "kind": "rule",
+          "key": "clean-cups",
+          "label": "clean-cups",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "rule:no-decaf",
+          "kind": "rule",
+          "key": "no-decaf",
+          "label": "no-decaf",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh",
+          "kind": "script",
+          "key": "$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh",
+          "label": "lint.sh",
+          "work": false,
+          "unresolved": true,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "label": "cup-check.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "label": "kettle-guard.js",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "script",
+          "key": "{root}/home/cafe-tools/shared/steam.ps1",
+          "label": "steam.ps1",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": null,
+          "projectKeys": []
+        },
+        {
+          "ref": "script:{root}/home/profile/hooks/notify.sh",
+          "kind": "script",
+          "key": "{root}/home/profile/hooks/notify.sh",
+          "label": "notify.sh",
+          "work": false,
+          "unresolved": false,
+          "attrs": [],
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": null,
+          "projectKeys": []
+        }
+      ],
+      "edges": [
+        {
+          "id": "0",
+          "from": "hook:PreToolUse:cup-check",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/cup-check.js",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 6,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "1",
+          "from": "hook:PreToolUse:kettle-guard",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/cafe-tools/hookhost/hooks.manifest.json",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "2",
+          "from": "hook:PreToolUse:steam",
+          "to": "script:{root}/home/cafe-tools/shared/steam.ps1",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 9,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "3",
+          "from": "hook:Stop:lint",
+          "to": "script:$CLAUDE_PROJECT_DIR/.claude/hooks/lint.sh",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 23,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "4",
+          "from": "hook:Stop:notify",
+          "to": "script:{root}/home/profile/hooks/notify.sh",
+          "kind": "runs",
+          "origin": "parser:settings-hooks",
+          "sourcePath": "{root}/home/profile/settings.json",
+          "line": 22,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "5",
+          "from": "rule:clean-cups",
+          "to": "rule:no-decaf",
+          "kind": "names",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/clean-cups.md",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "6",
+          "from": "rule:no-decaf",
+          "to": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "kind": "names",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/profile/rules/no-decaf.md",
+          "line": 3,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "7",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "rule:clean-cups",
+          "kind": "implements",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 12,
+          "attrs": null,
+          "work": false
+        },
+        {
+          "id": "8",
+          "from": "script:{root}/home/cafe-tools/shared/hooks/kettle-guard.js",
+          "to": "rule:no-decaf",
+          "kind": "implements",
+          "origin": "parser:rules",
+          "sourcePath": "{root}/home/cafe-tools/shared/hooks/rule-registry.js",
+          "line": 5,
+          "attrs": null,
+          "work": false
+        }
+      ],
+      "server": {
+        "nodesCapped": false,
+        "edgesCapped": false,
+        "edgesTotal": 9
+      },
+      "units": [
+        {
+          "unit": "nodes",
+          "count": 16
+        },
+        {
+          "unit": "edges",
+          "count": 9
+        }
+      ]
+    }
+  ]
+}

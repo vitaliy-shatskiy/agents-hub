@@ -1,0 +1,19 @@
+[HubWriter.cs]
+# The writer loop hands every failure to the waiting caller's task.
+dotnet_diagnostic.CA1031.severity = none
+
+[ChangeLogInterceptor.cs]
+# A false positive: a null long? boxes to null.
+dotnet_diagnostic.CA1508.severity = none
+
+[{ChangeLogReader,HubBackup,HubDb,LogSchemaSync,LogVerifier}.cs]
+# Command texts are constants or a table name checked against the database's own catalog; values go as parameters.
+dotnet_diagnostic.CA2100.severity = none
+
+[NulTextInterceptor.cs]
+# The command text is EF's own; only a parameter's name, taken from that command, is wrapped in a CAST.
+dotnet_diagnostic.CA2100.severity = none
+
+# Line endings match .gitattributes (LF), so dotnet format and the build's style check agree with git.
+[*]
+end_of_line = lf

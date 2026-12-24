@@ -1,0 +1,150 @@
+kept from the existing service: -DataDir C:\ProgramData\AgentsHub
+kept from the existing service: -QueueDir <profile>\AppData\Local\AgentsHub\queue
+kept from the existing service: -HookJournalDir <profile>\AppData\Local\AgentsHub\hook-journal
+kept from the existing service: -BackupDir D:\AgentsHubBackup
+kept from the existing service: -EcoFlagPath C:\ProgramData\PowerMode\power-mode.json
+kept from the existing service: -AgentUsageSnapshot <profile>\.claude\agent-usage\agent-usage.json
+kept from the existing service: -AgentUsageTask AgentsHubUsageExport
+kept from the existing service: -GitPath C:\Program Files\Git\cmd\git.exe
+[1 preflight] installed: 1a2b3c4d (1.0.0+1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d), image C:\ProgramData\AgentsHub\bin\1a2b3c4d\AgentsHub.Core.exe
+[1 preflight] to install: 5e6f7a8b from <repo>
+[1 preflight] site: built from <repo>\web into <version>\wwwroot (a failed web build ends the run, nothing stopped); served on 127.0.0.1:18960 after the open, probed there (GET /healthz)
+[1 preflight] service: Running, start mode Auto, account .\aghub (<account-sid>)
+[1 preflight] database: C:\ProgramData\AgentsHub\data\hub.db, 123,456,789 bytes with its -wal and -shm
+[1 preflight] swap copies: C:\ProgramData\AgentsHub, 200,000,000,000 bytes free, 493,827,156 needed (4 x the database)
+[1 preflight] backups: D:\AgentsHubBackup, 500,000,000,000 bytes free, 246,913,578 needed for two copies
+[1 preflight] binaries: C:\ProgramData\AgentsHub\bin, 200,000,000,000 bytes free, 300,000,000 needed (twice the installed build)
+[1 preflight] switches: on now: Graph, Memory, Search, Scheduling; on after this run: Graph, Memory, Search, Scheduling
+[1 preflight] memory root 0: <profile>\.claude\org-memory\<work-org> | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 1: <profile>\.claude\projects\<project-1>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight]   link org in memory root 1: the import follows it -> <profile>\.claude\org-memory\<work-org> | readable today: yes | inside the configured root <profile>\.claude\org-memory\<work-org>, whose grant reaches it
+[1 preflight] memory root 2: <profile>\.claude\projects\<project-2>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 3: <profile>\.claude\projects\<project-3>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 4: <profile>\.claude\projects\<project-4>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 5: <profile>\.claude\projects\<project-5>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 6: <profile>\.claude\projects\<project-6>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 7: <profile>\.claude\projects\<project-7>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 8: <profile>\.claude\projects\<project-8>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 9: <profile>\.claude\projects\<project-9>\memory | work (<work-org>) | exists | readable by the hub account today: yes
+[1 preflight] memory root 10: <profile>\.claude\projects\<project-10>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight]   repository <profile>\Desktop\Projects\sample-repo: granted with -GitPath (below)
+[1 preflight] memory root 11: <profile>\.claude\projects\<project-11>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight] memory root 12: <profile>\.claude\projects\<project-12>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight] memory root 13: <profile>\.claude\projects\<project-13>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight] memory root 14: <profile>\.claude\projects\<project-14>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight] memory root 15: <profile>\.claude\projects\<project-15>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight] memory root 16: <profile>\.claude\projects\<project-16>\memory | personal | exists | readable by the hub account today: yes
+[1 preflight]   repository <profile>\Desktop\Projects\AgentsHub: granted with -GitPath (below)
+[1 preflight] git: C:\Program Files\Git\cmd\git.exe (only SYSTEM, Administrators and TrustedInstaller may change it and the directories above it)
+[4 rights] repository: nothing to grant on <profile>\Desktop\Projects\sample-repo: the hub account reads it already   # repository of memory root 10 (Graph__GitPath): the hub reads the files facts cite
+[4 rights] repository: nothing to grant on <profile>\Desktop\Projects\sample-repo\.git: git's container has read and execute by its own entry already   # repository of memory root 10 (Graph__GitPath): git reads it in its container AgentsHub.Git
+[4 rights] repository: nothing to grant on <profile>\Desktop\Projects\AgentsHub: the hub account reads it already   # repository of memory root 16 (Graph__GitPath): the hub reads the files facts cite
+[4 rights] repository: nothing to grant on <profile>\Desktop\Projects\AgentsHub\.git: git's container has read and execute by its own entry already   # repository of memory root 16 (Graph__GitPath): git reads it in its container AgentsHub.Git
+[1 preflight] agent usage: snapshot <profile>\.claude\agent-usage\agent-usage.json, written by the owner's task AgentsHubUsageExport | its directory exists | readable by the hub account today: yes
+[4 rights] agent usage: nothing to grant on <profile>\.claude\agent-usage: the hub account reads it already   # agent usage snapshot agent-usage.json (AgentUsage__Snapshot): the Agents page reads it; the files directly in the directory, not its subdirectories
+[4 rights] hook journal: grant read: icacls.exe "<profile>\AppData\Local\AgentsHub\hook-journal" /grant:r "*<account-sid>:(OI)(CI)RX" /Q   # the weekly hook-perf job reads the hooks' journal; read and execute only, never a write right, never through a link; made when the directory is new or missing
+[4 rights] eco flag C:\ProgramData\PowerMode\power-mode.json (Site__EcoFlagPath): folder C:\ProgramData\PowerMode as it should be: nothing to do; the read grant is logged like the others
+[4 rights] nothing to grant on C:\ProgramData\AgentsHub\bin: the owner's user has read and execute by his own entry already   # aghub runs from a non-elevated process of the owner (owner-only operations are still refused at the pipe)
+[2 backup] would run: "C:\ProgramData\AgentsHub\bin\1a2b3c4d\cli\aghub.exe" backup --now --json on pipe agents-hub; the copy must be verified, in D:\AgentsHubBackup and written by that call - else stop, nothing replaced
+[2 backup] this copy is restored by hand only (docs\operations.md, Restore); a swap that fails before its commit puts back the stopped snapshot itself
+[3 binaries] preflight: the new build migrates a copy of that backup in C:\ProgramData\AgentsHub\preflight\<id>\ (removed after) and verifies it; a problem ends the run, nothing stopped
+[3 binaries] would publish into C:\ProgramData\AgentsHub\bin\5e6f7a8b while the service runs 1a2b3c4d (a build that fails changes nothing)
+[3 binaries] the only stopped window: journal C:\ProgramData\AgentsHub\bin\swap-journal.json -> stop, the process waited for -> snapshot C:\ProgramData\AgentsHub\preswap\<id> -> journal (snapshot, started) -> sc.exe config AgentsHub settings + Hub__Swap=<id>, then binPath= "C:\ProgramData\AgentsHub\bin\5e6f7a8b\AgentsHub.Core.exe" (swap-private: only pipe agents-hub.swap-<id>; agents see the hub down, writes queue) -> start -> step 6 over the swap pipe -> bin\current -> finished mark (the commit) -> the open: stop, registered as published, start, pipe agents-hub checked -> journal removed (a failed removal is a warning)
+[3 binaries] on any failure before the commit, or Ctrl+C: the stopped snapshot back (the migrated set kept in C:\ProgramData\AgentsHub\failed-swap\<id>, the writes it got since the snapshot counted), then "C:\ProgramData\AgentsHub\bin\1a2b3c4d\AgentsHub.Core.exe" with its settings (a slow stop waited for up to 120 s, three starts) and checked; a snapshot that cannot be put back leaves the service STOPPED; after the commit nothing restores data, a failed open is finished by the next -Apply; killed in between: the next -Apply only repairs from the journal and ends. C:\ProgramData\AgentsHub\bin\1a2b3c4d is not deleted
+[3 binaries] after a verified upgrade bin\ keeps 5e6f7a8b (current) and 1a2b3c4d (the rollback); what is in use stays for a later run
+[3 binaries] would remove C:\ProgramData\AgentsHub\bin\0f1e2d3c
+[4 rights] nothing to grant on <profile>\.claude\org-memory\<work-org>: the hub account reads it already   # memory root 0 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-1>\memory: the hub account reads it already   # memory root 1 (work: <work-org>): the import reads it
+[4 rights] no grant of its own on <profile>\.claude\org-memory\<work-org>: inside the configured root <profile>\.claude\org-memory\<work-org>, whose grant reaches it   # link org in memory root 1: the import follows it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-2>\memory: the hub account reads it already   # memory root 2 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-3>\memory: the hub account reads it already   # memory root 3 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-4>\memory: the hub account reads it already   # memory root 4 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-5>\memory: the hub account reads it already   # memory root 5 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-6>\memory: the hub account reads it already   # memory root 6 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-7>\memory: the hub account reads it already   # memory root 7 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-8>\memory: the hub account reads it already   # memory root 8 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-9>\memory: the hub account reads it already   # memory root 9 (work: <work-org>): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-10>\memory: the hub account reads it already   # memory root 10 (personal): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-11>\memory: the hub account reads it already   # memory root 11 (personal): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-12>\memory: the hub account reads it already   # memory root 12 (personal): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-13>\memory: the hub account reads it already   # memory root 13 (personal): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-14>\memory: the hub account reads it already   # memory root 14 (personal): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-15>\memory: the hub account reads it already   # memory root 15 (personal): the import reads it
+[4 rights] nothing to grant on <profile>\.claude\projects\<project-16>\memory: the hub account reads it already   # memory root 16 (personal): the import reads it
+[4 rights] no grant to make
+[4 rights] each grant is logged in C:\ProgramData\AgentsHub\install-log.json before it is applied and read back after; no write right is granted (Modify on a flipped memory directory is -FlipGrant's, a run of its own)
+[5 config] setting: Hub__DataPath=C:\ProgramData\AgentsHub\data\hub.db
+[5 config] setting: Hub__QueueDir=<profile>\AppData\Local\AgentsHub\queue
+[5 config] setting: HookPerf__Journal=<profile>\AppData\Local\AgentsHub\hook-journal\hook-runs.jsonl
+[5 config] setting: Hub__BackupDir=D:\AgentsHubBackup
+[5 config] setting: Hub__PipeName=agents-hub
+[5 config] setting: Hub__OwnerSid=<owner-sid>
+[5 config] setting: Hub__SitePort=18960
+[5 config] setting: Site__PersistedOnly=true
+[5 config] setting: Site__EcoFlagPath=C:\ProgramData\PowerMode\power-mode.json
+[5 config] setting: Embedding__PowerFlagPath=C:\ProgramData\PowerMode\power-mode.json
+[5 config] setting: AgentUsage__Snapshot=<profile>\.claude\agent-usage\agent-usage.json
+[5 config] setting: AgentUsage__Task=AgentsHubUsageExport
+[5 config] setting: Graph__GitPath=C:\Program Files\Git\cmd\git.exe
+[5 config] setting: Graph__Enabled=true
+[5 config] setting: Memory__Enabled=true
+[5 config] setting: Search__Enabled=true
+[5 config] setting: Scheduling__Enabled=true
+[5 config] setting: Memory__Roots__0__Path=<profile>\.claude\org-memory\<work-org>
+[5 config] setting: Memory__Roots__0__Org=<work-org>
+[5 config] setting: Memory__Roots__1__Path=<profile>\.claude\projects\<project-1>\memory
+[5 config] setting: Memory__Roots__1__Org=<work-org>
+[5 config] setting: Memory__Roots__2__Path=<profile>\.claude\projects\<project-2>\memory
+[5 config] setting: Memory__Roots__2__Org=<work-org>
+[5 config] setting: Memory__Roots__3__Path=<profile>\.claude\projects\<project-3>\memory
+[5 config] setting: Memory__Roots__3__Org=<work-org>
+[5 config] setting: Memory__Roots__4__Path=<profile>\.claude\projects\<project-4>\memory
+[5 config] setting: Memory__Roots__4__Org=<work-org>
+[5 config] setting: Memory__Roots__5__Path=<profile>\.claude\projects\<project-5>\memory
+[5 config] setting: Memory__Roots__5__Org=<work-org>
+[5 config] setting: Memory__Roots__6__Path=<profile>\.claude\projects\<project-6>\memory
+[5 config] setting: Memory__Roots__6__Org=<work-org>
+[5 config] setting: Memory__Roots__7__Path=<profile>\.claude\projects\<project-7>\memory
+[5 config] setting: Memory__Roots__7__Org=<work-org>
+[5 config] setting: Memory__Roots__8__Path=<profile>\.claude\projects\<project-8>\memory
+[5 config] setting: Memory__Roots__8__Org=<work-org>
+[5 config] setting: Memory__Roots__9__Path=<profile>\.claude\projects\<project-9>\memory
+[5 config] setting: Memory__Roots__9__Org=<work-org>
+[5 config] setting: Memory__Roots__10__Path=<profile>\.claude\projects\<project-10>\memory
+[5 config] setting: Memory__Roots__10__Org=Personal
+[5 config] setting: Memory__Roots__10__ProjectKey=DM
+[5 config] setting: Memory__Roots__10__RepoPath=<profile>\Desktop\Projects\sample-repo
+[5 config] setting: Memory__Roots__11__Path=<profile>\.claude\projects\<project-11>\memory
+[5 config] setting: Memory__Roots__11__Org=Personal
+[5 config] setting: Memory__Roots__12__Path=<profile>\.claude\projects\<project-12>\memory
+[5 config] setting: Memory__Roots__12__Org=Personal
+[5 config] setting: Memory__Roots__13__Path=<profile>\.claude\projects\<project-13>\memory
+[5 config] setting: Memory__Roots__13__Org=Personal
+[5 config] setting: Memory__Roots__14__Path=<profile>\.claude\projects\<project-14>\memory
+[5 config] setting: Memory__Roots__14__Org=Personal
+[5 config] setting: Memory__Roots__15__Path=<profile>\.claude\projects\<project-15>\memory
+[5 config] setting: Memory__Roots__15__Org=Personal
+[5 config] setting: Memory__Roots__16__Path=<profile>\.claude\projects\<project-16>\memory
+[5 config] setting: Memory__Roots__16__Org=Personal
+[5 config] setting: Memory__Roots__16__ProjectKey=AG
+[5 config] setting: Memory__Roots__16__RepoPath=<profile>\Desktop\Projects\AgentsHub
+[5 config] setting: Memory__WorkTerms__<work-term-1>=<work-org>
+[5 config] setting: Memory__WorkTerms__<work-term-2>=<work-org>
+[5 config] setting: Memory__WorkTerms__<work-term-3>=<work-org>
+[5 config] setting: Memory__WorkTerms__<work-term-4>=<work-org>
+[5 config] setting: Memory__WorkTerms__<work-term-5>=<work-org>
+[5 config] setting: Memory__WorkTerms__<work-term-6>=<work-org>
+[5 config] setting: Memory__SimilarThreshold=0.77
+[5 config] setting: Embedding__Enabled=true
+[5 config] setting: Embedding__ModelDir=D:\Models\embeddinggemma-300m
+[5 config] setting: Embedding__ModelName=embeddinggemma-300m
+[5 config] setting: Embedding__Pooling=mean
+[5 config] setting: Embedding__QueryPrefix=task: search result | query: 
+[5 config] setting: Embedding__PassagePrefix=title: none | text: 
+[6 after] over the swap pipe: pipe and its owner; the agents' pipe agents-hub not served; running image = registered image; service build = CLI build = Indexer worker build; reads only: aghub projects, aghub list --limit 1
+[6 after] a second verified copy: its task count may not be lower, its schema must equal the preflight's migrated copy (the new build's migrations for the switches after this run), whose migration may only add objects and NULL-able or defaulted columns (listed); a changed or removed object, column, foreign key or constraint, or fewer rows in a table, fails
+[6 after] after the open, not before (the swap-private start has no site): GET http://127.0.0.1:18960/healthz = 200 ok; a failure exits 1 and rolls nothing back, restores no data (the commit is behind it)
+[6 after] then aghub memory git on pipe agents-hub: the service runs git's start checks and reads HEAD of each configured repository - 'git: OK ...', or 'git: FAILED <reason>' and exit 1 with the new version kept
+[7 undo] uninstall-service.ps1 removes exactly the grants in C:\ProgramData\AgentsHub\install-log.json; the database is restored automatically only from the stopped snapshot of a swap that failed before its commit, otherwise by hand
+[next] after -Apply and a check that tasks work: pwsh -File "<repo>\deploy\install-service.ps1" -Enable Graph,Memory[,Search,Scheduling]   (dry run; -Apply to do it)
+dry run: nothing was changed. Apply: pwsh -File "<repo>\deploy\install-service.ps1" -Apply

@@ -1,0 +1,320 @@
+/* Agents Hub tokens as a Tailwind CSS v4 theme. Edited by hand, together with tokens.css.
+
+   Use, in the app's main stylesheet:
+     @import "tailwindcss";
+     @import "./tokens.css";
+     @import "./tailwind.theme.css";
+
+   Rules of the mapping:
+   - Colors: the utility is the property prefix plus the full token name: bg-bg-island, text-text-secondary,
+     border-border-subtle, text-success-text, bg-task-open-bg, fill-viz-1, ring-focus-ring.
+     One exception: the token "accent" is called "brand" here (bg-brand), because shadcn/ui reserves "accent".
+     The default Tailwind palette is removed: only tokens exist. Values stay CSS variables, so both themes work.
+   - shadcn/ui names (background, foreground, card, popover, primary, secondary, muted, accent, destructive,
+     border, input, ring, chart-*, sidebar-*) are mapped to tokens, so stock components pick up the system.
+   - Spacing: --spacing is 4px, so the scale is the token scale: space-2 = 0.5, space-4 = 1, space-6 = 1.5,
+     space-8 = 2, space-12 = 3, space-16 = 4, space-20 = 5, space-24 = 6 (p-3 = 12px). gap-island is "island".
+   - Sizes: size tokens are named spacing values: h-row (24), h-row-table (28), h-control (28), h-header (40),
+     w-stripe (40), size-icon (16), size-icon-sm (12), size-icon-lg (20), h-chip (20), h-touch (48), size-touch-icon (44).
+   - Radius and shadows keep their token names: rounded-sm, rounded-xl, rounded-pill, shadow-popup, shadow-toast.
+   - Type: type-body, type-heading, type-prose, type-small, type-caption, type-code, type-data, type-data-small,
+     type-data-caption, type-title, type-touch set family, size, line height and weight together.
+     text-body, text-small... set size, line height and weight without the family.
+     text-xs = 11/14, text-sm = 12/16 (the UI base), text-base = 13/20, text-lg = 16/22.
+   - Layers have no theme namespace in Tailwind: write z-(--layer-menu).
+   - Breakpoint: desktop: applies from bp-phone (720px) up; max-desktop: is the phone layout.
+   - Variants: light: and dark: follow data-theme on <html>. Tokens already switch by themselves, so these are
+     rarely needed. */
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+@custom-variant dark (&:where(:not([data-theme="light"], [data-theme="light"] *)));
+
+/* Same names as the tokens: tokens.css provides the live values; these defaults tell Tailwind which keys exist. */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Roboto", "Noto Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-pill: 999px;
+  --spacing: 4px;
+  --breakpoint-desktop: 720px;
+  --default-transition-duration: 80ms;
+  --default-transition-timing-function: linear;
+  --text-title: 16px;
+  --text-title--line-height: 22px;
+  --text-title--font-weight: 600;
+  --text-heading: 12px;
+  --text-heading--line-height: 16px;
+  --text-heading--font-weight: 600;
+  --text-body: 12px;
+  --text-body--line-height: 16px;
+  --text-body--font-weight: 400;
+  --text-prose: 13px;
+  --text-prose--line-height: 20px;
+  --text-prose--font-weight: 400;
+  --text-small: 11px;
+  --text-small--line-height: 14px;
+  --text-small--font-weight: 400;
+  --text-caption: 11px;
+  --text-caption--line-height: 14px;
+  --text-caption--font-weight: 600;
+  --text-touch: 16px;
+  --text-touch--line-height: 22px;
+  --text-touch--font-weight: 400;
+  --text-code: 13px;
+  --text-code--line-height: 22px;
+  --text-code--font-weight: 400;
+  --text-data: 12px;
+  --text-data--line-height: 16px;
+  --text-data--font-weight: 400;
+  --text-data-small: 11px;
+  --text-data-small--line-height: 14px;
+  --text-data-small--font-weight: 400;
+  --text-data-caption: 11px;
+  --text-data-caption--line-height: 14px;
+  --text-data-caption--font-weight: 500;
+  --text-xs: 11px;
+  --text-xs--line-height: 14px;
+  --text-sm: 12px;
+  --text-sm--line-height: 16px;
+  --text-base: 13px;
+  --text-base--line-height: 20px;
+  --text-lg: 16px;
+  --text-lg--line-height: 22px;
+}
+
+/* References to tokens. "inline" makes each utility read the token variable itself, so data-theme on any subtree works. */
+@theme inline {
+  --color-*: initial;
+  --shadow-*: initial;
+  --color-black: #000;
+  --color-white: #fff;
+  /* every color token under its own name ("accent" is "brand") */
+  --color-bg-window: var(--bg-window);
+  --color-bg-island: var(--bg-island);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-hover: var(--bg-hover);
+  --color-bg-active: var(--bg-active);
+  --color-bg-chip: var(--bg-chip);
+  --color-bg-scrollbar: var(--bg-scrollbar);
+  --color-bg-popup: var(--bg-popup);
+  --color-bg-toast: var(--bg-toast);
+  --color-bg-tooltip: var(--bg-tooltip);
+  --color-bg-scrim: var(--bg-scrim);
+  --color-border-subtle: var(--border-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-border-contrast: var(--border-contrast);
+  --color-border-divider: var(--border-divider);
+  --color-border-menu: var(--border-menu);
+  --color-border-popup: var(--border-popup);
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+  --color-text-link: var(--text-link);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-text-on-badge: var(--text-on-badge);
+  --color-text-on-tooltip: var(--text-on-tooltip);
+  --color-icon: var(--icon);
+  --color-icon-muted: var(--icon-muted);
+  --color-icon-disabled: var(--icon-disabled);
+  --color-selection: var(--selection);
+  --color-selection-inactive: var(--selection-inactive);
+  --color-brand: var(--accent);
+  --color-accent-fill: var(--accent-fill);
+  --color-accent-badge: var(--accent-badge);
+  --color-pulse-fill: var(--pulse-fill);
+  --color-pulse-edge: var(--pulse-edge);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-text: var(--error-text);
+  --color-error-bg: var(--error-bg);
+  --color-error-fill: var(--error-fill);
+  --color-warning-fill: var(--warning-fill);
+  --color-info-fill: var(--info-fill);
+  --color-success-fill: var(--success-fill);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+  --color-task-open: var(--task-open);
+  --color-task-open-bg: var(--task-open-bg);
+  --color-task-progress: var(--task-progress);
+  --color-task-progress-bg: var(--task-progress-bg);
+  --color-task-blocked: var(--task-blocked);
+  --color-task-blocked-bg: var(--task-blocked-bg);
+  --color-task-waiting: var(--task-waiting);
+  --color-task-waiting-bg: var(--task-waiting-bg);
+  --color-task-deferred: var(--task-deferred);
+  --color-task-deferred-bg: var(--task-deferred-bg);
+  --color-task-watch: var(--task-watch);
+  --color-task-watch-bg: var(--task-watch-bg);
+  --color-task-done: var(--task-done);
+  --color-task-done-bg: var(--task-done-bg);
+  --color-task-dropped: var(--task-dropped);
+  --color-task-dropped-bg: var(--task-dropped-bg);
+  --color-priority-p0: var(--priority-p0);
+  --color-priority-p1: var(--priority-p1);
+  --color-priority-p2: var(--priority-p2);
+  --color-priority-p3: var(--priority-p3);
+  --color-priority-p4: var(--priority-p4);
+  --color-org-work: var(--org-work);
+  --color-org-work-bg: var(--org-work-bg);
+  --color-freshness-fresh: var(--freshness-fresh);
+  --color-freshness-fresh-bg: var(--freshness-fresh-bg);
+  --color-freshness-check: var(--freshness-check);
+  --color-freshness-check-bg: var(--freshness-check-bg);
+  --color-freshness-stale: var(--freshness-stale);
+  --color-freshness-stale-bg: var(--freshness-stale-bg);
+  --color-viz-1: var(--viz-1);
+  --color-viz-2: var(--viz-2);
+  --color-viz-3: var(--viz-3);
+  --color-viz-4: var(--viz-4);
+  --color-viz-5: var(--viz-5);
+  --color-viz-6: var(--viz-6);
+  --color-viz-7: var(--viz-7);
+  --color-viz-8: var(--viz-8);
+  --color-project-1: var(--project-1);
+  --color-project-2: var(--project-2);
+  --color-project-3: var(--project-3);
+  --color-project-4: var(--project-4);
+  --color-project-5: var(--project-5);
+  --color-project-6: var(--project-6);
+  --color-project-7: var(--project-7);
+  --color-project-8: var(--project-8);
+  --color-project-tint-1: var(--project-tint-1);
+  --color-project-tint-2: var(--project-tint-2);
+  --color-project-tint-3: var(--project-tint-3);
+  --color-project-tint-4: var(--project-tint-4);
+  --color-project-tint-5: var(--project-tint-5);
+  --color-project-tint-6: var(--project-tint-6);
+  --color-project-tint-7: var(--project-tint-7);
+  --color-project-tint-8: var(--project-tint-8);
+  --color-heat-1: var(--heat-1);
+  --color-heat-2: var(--heat-2);
+  --color-heat-3: var(--heat-3);
+  --color-heat-4: var(--heat-4);
+  --color-heat-5: var(--heat-5);
+  --color-heat-ink-1: var(--heat-ink-1);
+  --color-heat-ink-2: var(--heat-ink-2);
+  --color-heat-ink-3: var(--heat-ink-3);
+  --color-heat-ink-4: var(--heat-ink-4);
+  --color-heat-ink-5: var(--heat-ink-5);
+  --color-diff-added: var(--diff-added);
+  --color-diff-added-bg: var(--diff-added-bg);
+  --color-diff-removed: var(--diff-removed);
+  --color-diff-removed-bg: var(--diff-removed-bg);
+  --color-diff-changed: var(--diff-changed);
+  --color-diff-changed-bg: var(--diff-changed-bg);
+  --color-diagram-canvas: var(--diagram-canvas);
+  --color-diagram-grid: var(--diagram-grid);
+  --color-diagram-node: var(--diagram-node);
+  --color-diagram-node-hover: var(--diagram-node-hover);
+  --color-diagram-node-selected: var(--diagram-node-selected);
+  --color-diagram-stroke: var(--diagram-stroke);
+  --color-diagram-stroke-hover: var(--diagram-stroke-hover);
+  --color-diagram-stroke-selected: var(--diagram-stroke-selected);
+  --color-diagram-stroke-dimmed: var(--diagram-stroke-dimmed);
+  --color-diagram-text-dimmed: var(--diagram-text-dimmed);
+  --color-diagram-plate: var(--diagram-plate);
+  --color-syntax-text: var(--syntax-text);
+  --color-syntax-keyword: var(--syntax-keyword);
+  --color-syntax-type: var(--syntax-type);
+  --color-syntax-string: var(--syntax-string);
+  --color-syntax-number: var(--syntax-number);
+  --color-syntax-comment: var(--syntax-comment);
+  --color-syntax-function: var(--syntax-function);
+  --color-syntax-property: var(--syntax-property);
+  --color-syntax-line-number: var(--syntax-line-number);
+  --color-syntax-line-current: var(--syntax-line-current);
+  --color-syntax-highlight: var(--syntax-highlight);
+  --color-syntax-fold: var(--syntax-fold);
+  /* shadcn/ui semantic names; shadcn "border" is the token "border" above */
+  --color-background: var(--bg-window);
+  --color-foreground: var(--text);
+  --color-card: var(--bg-island);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--bg-popup);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--accent-fill);
+  --color-primary-foreground: var(--text-on-accent);
+  --color-secondary: var(--bg-chip);
+  --color-secondary-foreground: var(--text);
+  --color-muted: var(--bg-raised);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--bg-hover);
+  --color-accent-foreground: var(--text);
+  --color-destructive: var(--error);
+  --color-destructive-foreground: var(--text-on-accent);
+  --color-input: var(--border);
+  --color-ring: var(--focus-ring);
+  --color-chart-1: var(--viz-1);
+  --color-chart-2: var(--viz-2);
+  --color-chart-3: var(--viz-3);
+  --color-chart-4: var(--viz-4);
+  --color-chart-5: var(--viz-5);
+  --color-sidebar: var(--bg-window);
+  --color-sidebar-foreground: var(--text);
+  --color-sidebar-primary: var(--accent-fill);
+  --color-sidebar-primary-foreground: var(--text-on-accent);
+  --color-sidebar-accent: var(--bg-active);
+  --color-sidebar-accent-foreground: var(--text);
+  --color-sidebar-border: var(--border-divider);
+  --color-sidebar-ring: var(--focus-ring);
+  /* sizes as named spacing values: h-row, w-stripe, size-icon, gap-island */
+  --spacing-island: var(--gap-island);
+  --spacing-icon-sm: var(--size-icon-sm);
+  --spacing-icon: var(--size-icon);
+  --spacing-icon-lg: var(--size-icon-lg);
+  --spacing-row: var(--size-row);
+  --spacing-row-table: var(--size-row-table);
+  --spacing-control: var(--size-control);
+  --spacing-control-sm: var(--size-control-sm);
+  --spacing-header: var(--size-header);
+  --spacing-stripe: var(--size-stripe);
+  --spacing-stripe-button: var(--size-stripe-button);
+  --spacing-statusbar: var(--size-statusbar);
+  --spacing-checkbox: var(--size-checkbox);
+  --spacing-chip: var(--size-chip);
+  --spacing-badge: var(--size-badge);
+  --spacing-banner: var(--size-banner);
+  --spacing-progress: var(--size-progress);
+  --spacing-dialog: var(--size-dialog);
+  --spacing-menu-min: var(--size-menu-min);
+  --spacing-node-min: var(--size-node-min);
+  --spacing-touch: var(--size-touch);
+  --spacing-touch-icon: var(--size-touch-icon);
+  --spacing-tabbar: var(--size-tabbar);
+  /* shadcn/ui shadow steps: controls cast no shadow, only floating surfaces do */
+  --shadow-2xs: 0 0 #0000;
+  --shadow-xs: 0 0 #0000;
+  --shadow-sm: 0 0 #0000;
+  --shadow-md: var(--shadow-toast);
+  --shadow-lg: var(--shadow-popup);
+  --shadow-xl: var(--shadow-popup);
+  --shadow-2xl: var(--shadow-popup);
+}
+
+/* Shadow tokens differ per theme, so their utilities read the variable instead of a build-time value. */
+@utility shadow-popup { box-shadow: var(--shadow-popup); }
+@utility shadow-toast { box-shadow: var(--shadow-toast); }
+
+/* Type styles: family, size, line height and weight in one class. */
+@utility type-title { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; }
+@utility type-heading { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; }
+@utility type-body { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; }
+@utility type-prose { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
+@utility type-small { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 400; }
+@utility type-caption { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 600; }
+@utility type-touch { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 400; }
+@utility type-code { font-family: var(--font-mono); font-size: 13px; line-height: 22px; font-weight: 400; }
+@utility type-data { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 400; }
+@utility type-data-small { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 400; }
+@utility type-data-caption { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; }

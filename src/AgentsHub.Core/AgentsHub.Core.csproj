@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <!-- LibraryImport of GetNamedPipeServerProcessId (Embedding/ProcessWorkerLauncher.cs): the source generator emits unsafe code -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+        <!-- HotChocolate's implicit usings: HotChocolate.Path hides System.IO.Path; the GraphQL files name their namespaces -->
+        <HotChocolateImplicitUsings>disable</HotChocolateImplicitUsings>
+        <HotChocolateCompositeImplicitUsings>disable</HotChocolateCompositeImplicitUsings>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="Grpc.AspNetCore"/>
+        <PackageReference Include="HotChocolate.AspNetCore"/>
+        <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices"/>
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="AgentsHub.EndToEnd.Tests"/>
+        <InternalsVisibleTo Include="AgentsHub.Site.Tests"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Ubt\AgentsHub.Ubt.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Sessions\AgentsHub.Sessions.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Site\AgentsHub.Site.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Memory\AgentsHub.Memory.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Graph\AgentsHub.Graph.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Search\AgentsHub.Search.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Scheduling\AgentsHub.Scheduling.csproj"/>
+        <ProjectReference Include="..\Modules\AgentsHub.Atlas\AgentsHub.Atlas.csproj"/>
+    </ItemGroup>
+</Project>

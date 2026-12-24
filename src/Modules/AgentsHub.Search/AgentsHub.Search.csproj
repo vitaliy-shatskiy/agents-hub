@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="System.Numerics.Tensors"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Ubt\AgentsHub.Ubt.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Memory\AgentsHub.Memory.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Graph\AgentsHub.Graph.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Scheduling\AgentsHub.Scheduling.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="AgentsHub.Search.Tests"/>
+    </ItemGroup>
+</Project>

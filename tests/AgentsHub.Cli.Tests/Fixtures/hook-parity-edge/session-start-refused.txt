@@ -1,0 +1,5 @@
+## stdout
+## stderr
+aghub hook session-start: hub refused (PermissionDenied): not yours
+## calls
+SessionStart { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "source": "resume" }

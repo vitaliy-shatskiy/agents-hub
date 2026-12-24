@@ -1,0 +1,12 @@
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: AgentsHub
+        TYPE               : 10  WIN32_OWN_PROCESS 
+        START_TYPE         : 2   AUTO_START  (DELAYED)
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : "C:\ProgramData\AgentsHub\bin\1a2b3c4d\AgentsHub.Core.exe"
+        LOAD_ORDER_GROUP   : 
+        TAG                : 0
+        DISPLAY_NAME       : Agents Hub
+        DEPENDENCIES       : 
+        SERVICE_START_NAME : .\aghub

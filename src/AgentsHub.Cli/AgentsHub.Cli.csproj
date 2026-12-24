@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>aghub</AssemblyName>
+        <RootNamespace>AgentsHub.Cli</RootNamespace>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- a hook is a process of ~150 ms: precompiled code saves about 30 ms of JIT per run.
+             Applies to `dotnet publish -r win-x64`; a build or a publish without a runtime identifier stays IL-only. -->
+        <PublishReadyToRun Condition="'$(RuntimeIdentifier)' != ''">true</PublishReadyToRun>
+        <PublishReadyToRunComposite>false</PublishReadyToRunComposite>
+        <SelfContained>false</SelfContained>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="System.CommandLine"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="AgentsHub.Hooks"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Formats\AgentsHub.Formats.csproj"/>
+        <!-- the hook verbs and the pipe client, shared with the external hook host -->
+        <ProjectReference Include="..\AgentsHub.Hooks\AgentsHub.Hooks.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Paths\AgentsHub.Paths.csproj"/>
+        <!-- the import's row and status types (ImportRow, ItemStatus); only the import verbs load the assembly -->
+        <ProjectReference Include="..\Modules\AgentsHub.Ubt\AgentsHub.Ubt.csproj"/>
+        <!-- the Atlas's parsers, run as the owner by atlas push (the hub's account reads no repository); only that verb loads them -->
+        <ProjectReference Include="..\Modules\AgentsHub.Atlas\AgentsHub.Atlas.csproj"/>
+        <!-- the aghub install verbs' library: the installer's steps behind the machine port; only the install verbs load it -->
+        <ProjectReference Include="..\AgentsHub.Install\AgentsHub.Install.csproj"/>
+    </ItemGroup>
+</Project>

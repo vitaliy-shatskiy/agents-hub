@@ -1,0 +1,36 @@
+{
+  "about": "An invented example trigger set: the shape a machine's own rule-triggers.json takes. Each rule names the tools its pattern is matched against (tool, '|' between names) and the regex over the call's arguments (match). The PreToolUse matcher in deploy/hooks.settings.json names exactly the tools of the set.",
+  "rules": [
+    {
+      "row": "review-findings-round",
+      "tool": "Agent",
+      "match": "(?i)task:\\s*review-|review findings"
+    },
+    {
+      "row": "search-through-the-graph",
+      "tool": "Bash|PowerShell",
+      "match": "\\b(grep|rg|findstr|Select-String)\\b"
+    },
+    {
+      "row": "graph-before-text-search",
+      "tool": "Grep|Glob",
+      "match": "."
+    },
+    {
+      "row": "stage-explicit-paths",
+      "tool": "Bash|PowerShell",
+      "match": "\\bgit\\s+add\\s+(-A|--all|\\.)(\\s|$|;)"
+    },
+    {
+      "row": "scratch-file-names",
+      "tool": "Write",
+      "match": "[\\\\/]scratch[\\\\/][a-z0-9]+\\.[a-z0-9]{1,6}$"
+    },
+    {
+      "row": "generated-files-untouched",
+      "tool": "Edit|Write",
+      "match": "[\\\\/]__generated__[\\\\/]"
+    }
+  ],
+  "left_out": []
+}

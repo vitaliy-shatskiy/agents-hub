@@ -1,0 +1,226 @@
+# The public types of the AgentsHub.Core.Graphql namespace (name, kind), taken from Core.dll at 82d58cea, before the
+# resolver files were split. GraphqlTypePinTests compares the built assembly with this list: a move keeps every line;
+# a type added, removed or renamed on purpose edits this file in the same change.
+ActivityConnection record
+ActivityEdge record
+ActivityQueries class
+AgentUsage record
+AgentUsageCredit record
+AgentUsageDown record
+AgentUsageQueries class
+AgentUsageQuota record
+AgentUsageRefresh record
+AgentUsageRun record
+AgentUsageSchema static class
+AgentUsageSource record
+AgentUsageState enum
+AgentUsageTokens record
+AtlasCheckQueries class
+AtlasContainerTasks record
+AtlasGenerationConnection record
+AtlasGenerationEdge record
+AtlasNodeAttr record
+AtlasQueries class
+AtlasSchema static class
+AtlasSourceCheckConnection record
+AtlasSourceCheckEdge record
+AtlasTaskCount record
+AtlasTaskOverlay record
+AtlasViewId enum
+BackupState record
+BlockedKey record struct
+BlockedReasonLoader class
+CardBasic record
+CardByIdLoader class
+CardFile record
+CardRead record
+CardShown record
+CardStats record
+ChangeEvent record
+ChangeSubscription class
+ChangedFact record
+ChangedFacts record
+ChangedTask record
+ChangedTasks record
+CheckRun record
+ConflictKeep enum
+ConflictKey record struct
+ConflictResolution record
+ConflictSides record
+CreateTaskInput class
+DirectoryComparison record
+DirectoryComparisons class
+DirectoryList record
+DirectoryMutations class
+DirectoryQueries class
+DirectoryRow record
+DirectoryRows static class
+DirectorySchema static class
+EcoInfo record
+ErrorFilter class
+FactActivityConnection record
+FactActivityEdge record
+FactActivityItem class
+FactActivityQueries class
+FactCardsLoader class
+FactConflictChoices class
+FactConflictLoader class
+FactConflictNode class
+FactConflictOf record
+FactConnection class
+FactEdge record
+FactFilterInput class
+FactHistoryConnection record
+FactHistoryEdge record
+FactHistoryEntry record
+FactMutationSchema static class
+FactMutations class
+FactNode class
+FactOrderKey record
+FactPatchInput class
+FactRowLoader class
+FactScope record
+FactScopeInput class
+FactSource record
+FactVersion record
+FactWrite record
+GraphActivityConnection record
+GraphActivityEdge record
+GraphActivityItem class
+GraphActivityQueries class
+GraphAsOf record
+GraphDirection enum
+GraphFactState record
+GraphKindCount record
+GraphNeighbour record
+GraphNodeEdge record
+GraphNodeEdgeConnection record
+GraphNodeEdgeEdge record
+GraphPath record
+GraphPaths record
+GraphQueries class
+GraphSchema static class
+GraphScopeInput record
+GraphSearch record
+GraphStartQueries class
+GraphTaskState record
+GraphWalk record
+GraphWalkMode enum
+GraphWalkRule record
+GroupCount record
+HistoryConnection record
+HistoryEdge record
+HistoryEntry record
+HubQuery class
+HubSchema static class
+HubStatus record
+HubStatusReader class
+ImportResult record
+ImportReview record
+MemoryCardList record
+MemoryCardNode class
+MemoryCursor static class
+MemoryDirectoryNode class
+MemoryQueries class
+MemoryReads static class
+MemoryRequest class
+MemorySchema static class
+Mutation class
+NoteConnection record
+NoteEdge record
+OneAtATimeReceiver class
+OneAtATimeReceiverRegistration static class
+PageInfo record
+PasskeyList record
+PasskeyMutations class
+PasskeyNode class
+PasskeyQueries class
+PasskeySchema static class
+ProjectConnection record
+ProjectCreationLoader class
+ProjectEdge record
+ProjectMutationSchema static class
+ProjectMutations class
+ProjectNode class
+QueueState record
+RemovedPasskey record
+RestoreTestState record
+RetiredFact record
+RoundTripDiff record
+ScopedCard record struct
+ScopedFact record struct
+SimilarPairItem record
+SiteActivityItem class
+SiteAtlasCard record
+SiteAtlasEdge record
+SiteAtlasGeneration record
+SiteAtlasHitGroup record
+SiteAtlasHome record
+SiteAtlasNode record
+SiteAtlasNodeDetail class
+SiteAtlasScenario record
+SiteAtlasSet record
+SiteAtlasSourceCheck record
+SiteCardOwner enum
+SiteDirectoryState enum
+SiteFactChain record
+SiteFactCounts record
+SiteFactSpan record
+SiteFreshness enum
+SiteGraphEdge record
+SiteGraphNode class
+SiteNote record
+SiteOrgScope enum
+SiteScopes class
+SiteStatuses static class
+SiteTaskLink record
+SiteTaskLinkVersion record
+SiteTaskStatus enum
+SiteUndoFieldInput class
+SiteUndoPreview record
+SiteUndoResult record
+SiteUndoStep record
+SiteUndoStepInput class
+SiteUndoTask record
+SiteWaitingItem record
+StatusCount record
+StepUpTarget record
+StreamSession class
+SupersededByLoader class
+SwitchCheck record
+SwitchProgress class
+SwitchStep record
+SwitchSubscription class
+TaskAtInput class
+TaskByIdLoader class
+TaskCardFields class
+TaskCardSchema static class
+TaskConnection record
+TaskCountsResult record
+TaskCursor static class
+TaskEdge record
+TaskFilterInput class
+TaskLimitQueries class
+TaskLimits record
+TaskLinks record
+TaskListQueries class
+TaskLiveQueries class
+TaskLiveSchema static class
+TaskMutationSchema static class
+TaskMutations class
+TaskNode class
+TaskPatchInput class
+TaskSchema static class
+TaskScopes class
+TaskStats record
+TaskStatsLoader class
+TaskVersion record
+UndoMutations class
+UndoQueries class
+UndoSchema static class
+UnresolvedItem record
+ViewCount record
+Viewer record
+WaitingConnection record
+WaitingEdge record
+WorkerState record

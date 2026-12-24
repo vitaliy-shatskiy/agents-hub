@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- The Claude Code hook verbs and the hub's pipe client, run by aghub.exe per event and compilable into a NativeAOT host.
+         IsAotCompatible turns on the trim and AOT analyzers, so a reflection-bound call fails this build. -->
+    <PropertyGroup>
+        <IsAotCompatible>true</IsAotCompatible>
+    </PropertyGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Paths\AgentsHub.Paths.csproj"/>
+    </ItemGroup>
+</Project>

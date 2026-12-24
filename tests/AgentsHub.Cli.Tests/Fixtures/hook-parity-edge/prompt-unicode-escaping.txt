@@ -1,0 +1,7 @@
+## stdout
+{"hookSpecificOutput":{"hookEventName":"UserPromptSubmit","additionalContext":"goal: \u00FCber goal\nF-2 \u0022quoted\u0022 \u003Ctag\u003E \u0026 \u0027apos\u0027 \u002B \u0060tick\u0060 caf\u00E9 \u2014 \uD83D\uDE00 back\\slash\ttab\u007F"}}
+## stderr
+## calls
+Heartbeat { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" } }
+Push { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "taskIds": [ "DM-3" ], "words": [ "Überprüfung", "Straße", "cafés" ], "startsTurn": true, "factRefs": [ "F-77" ], "acks": true, "goal": "Überprüfung der Straße cafés \ud835\udc00bcd F-77 «DM-3»", "prompt": "Überprüfung der Straße cafés \ud835\udc00bcd F-77 «DM-3»" }
+PushAck { "envelope": { "session": "s-port", "account": "default", "model": "claude-test", "agent": "owner", "cwd": "C:\\work\\sandbox" }, "pushId": "9" }

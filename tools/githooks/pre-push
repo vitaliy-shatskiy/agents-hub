@@ -1,0 +1,45 @@
+#!/bin/sh
+# Runs one check of the pushed refs: the script named by `git config aghub.prePushScript <path>` (an executable, or a file with a
+# #! line), else the pre-push of the global core.hooksPath, which this repository's own core.hooksPath hides from git.
+refuse() { echo "pre-push: $1 - push refused" >&2; exit 1; }
+# This hook, a copy of it or the hook dispatcher: it would only find this push already seen and pass it unchecked.
+is_self() { [ "$1" -ef "$0" ] || grep -q -e '^export AGHUB_PRE_PUSH_RUN=' -e '^# aghub-hook-dispatch-version: ' "$1" 2>/dev/null; }
+# The x keeps the trailing newlines that $(...) strips: the check gets stdin byte for byte.
+refs=$(cat; printf x)
+refs=${refs%x}
+
+# A global hook may chain back to this repository's pre-push: the same push is checked once.
+run=$(printf '%s\n' "$(git rev-parse --absolute-git-dir)" "$@" "$(printf '%s' "$refs")" | git hash-object --stdin) || refuse "git hash-object failed"
+[ "$AGHUB_PRE_PUSH_RUN" != "$run" ] || exit 0
+export AGHUB_PRE_PUSH_RUN="$run"
+
+check=$(git config --type=path --get aghub.prePushScript)
+case $? in
+0)
+	source="git config aghub.prePushScript"
+	# Without a slash sh would search PATH.
+	case "$check" in "" | */* | *\\*) ;; *) check="./$check" ;; esac
+	! is_self "$check" || refuse "'$check' ($source) is this hook itself, not a check"
+	;;
+1)
+	source="global core.hooksPath"
+	# Not --global: it misses the system file, the XDG file beside a ~/.gitconfig, and includes conditional on a remote.
+	paths=$(git config --show-scope --type=path --get-all core.hooksPath)
+	[ $? -le 1 ] || refuse "the global core.hooksPath cannot be read"
+	tab=$(printf '\t')
+	dir=$(printf '%s\n' "$paths" | sed -n -e "s/^system$tab//p" -e "s/^global$tab//p" | tail -n 1)
+	check="$dir/pre-push"
+	if [ -z "$dir" ] || [ ! -e "$check" ] || is_self "$check"; then
+		echo "pre-push: check skipped, neither git config aghub.prePushScript nor a global pre-push hook is set" >&2
+		exit 0
+	fi
+	;;
+*) refuse "git config aghub.prePushScript cannot be read" ;;
+esac
+
+# sh would run an empty file as a script that passes.
+[ -f "$check" ] && [ -s "$check" ] || refuse "'$check' ($source) is missing or empty"
+printf '%s' "$refs" | "$check" "$@"
+rc=$?
+case $rc in 126 | 127) echo "pre-push: '$check' ($source) could not start (exit $rc) - push refused" >&2 ;; esac
+exit $rc

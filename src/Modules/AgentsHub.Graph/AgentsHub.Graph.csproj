@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all"/>
+    </ItemGroup>
+    <ItemGroup>
+        <!-- the source history's test seams and git's version check -->
+        <InternalsVisibleTo Include="AgentsHub.Graph.Tests"/>
+        <InternalsVisibleTo Include="AgentsHub.Atlas.Tests"/>
+        <!-- a test hub runs git in a container of the tests' own name (GitProcess, GitContainer) -->
+        <InternalsVisibleTo Include="AgentsHub.EndToEnd.Tests"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Ubt\AgentsHub.Ubt.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Scheduling\AgentsHub.Scheduling.csproj"/>
+    </ItemGroup>
+</Project>

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <!-- layer and dependency rules over the compiled src assemblies (ArchUnitNET); references every entry project so the whole product graph is in the output -->
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+    <ItemGroup>
+        <PackageReference Include="xunit.v3"/>
+        <PackageReference Include="TngTech.ArchUnitNET.xUnitV3"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\AgentsHub.TestSupport\AgentsHub.TestSupport.csproj"/>
+        <ProjectReference Include="..\..\src\AgentsHub.Core\AgentsHub.Core.csproj"/>
+        <ProjectReference Include="..\..\src\AgentsHub.Cli\AgentsHub.Cli.csproj"/>
+        <ProjectReference Include="..\..\src\AgentsHub.HookExe\AgentsHub.HookExe.csproj"/>
+        <!-- referenced here so the assembly is in the output -->
+        <ProjectReference Include="..\..\src\AgentsHub.Install\AgentsHub.Install.csproj"/>
+        <ProjectReference Include="..\..\src\Workers\AgentsHub.Worker.Indexer\AgentsHub.Worker.Indexer.csproj"/>
+    </ItemGroup>
+    <ItemGroup>
+        <Using Include="Xunit"/>
+        <Using Include="AgentsHub.TestSupport"/>
+    </ItemGroup>
+</Project>

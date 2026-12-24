@@ -1,0 +1,69 @@
+name: Bug report
+description: Something Agents Hub does wrong or does not do.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. This page is public. Before you paste anything, replace your user name, task and fact texts, project names, file paths, and session and account names with invented ones.
+        Never paste a link that `aghub site enroll` or `aghub site signin-link` printed: it signs a browser in.
+        A security problem goes through [SECURITY.md](https://github.com/vitaliy-shatskiy/agents-hub/blob/main/SECURITY.md), not here.
+  - type: input
+    id: version
+    attributes:
+      label: Agents Hub version
+      description: "The output of `aghub --version`. If `aghub` does not run: the version in the name of the zip, or `git rev-parse HEAD` in your checkout."
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: "`winver` shows it."
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: What you did, step by step, and what you got. Include the exact message and, for a command, its exit code (`$LASTEXITCODE`).
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: health
+    attributes:
+      label: State of the hub
+      description: |
+        The output of these commands. The first shows the state of the service, the second prints `ok` when the site answers, and the third shows whether the last backup is good. If one fails, paste its error.
+        ```powershell
+        sc.exe query AgentsHub
+        curl.exe -sS http://127.0.0.1:18960/healthz
+        aghub backup
+        ```
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Service log
+      description: |
+        The newest warnings and errors of the service, with private data replaced:
+        ```powershell
+        Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'AgentsHub.Core' } -MaxEvents 20 | Format-List TimeCreated, LevelDisplayName, Message
+        ```
+      render: text
+  - type: textarea
+    id: dryrun
+    attributes:
+      label: Installer output (for an install or upgrade problem)
+      description: |
+        What `aghub install` printed, with private data replaced. Without `--apply` it changes nothing. For a first install, run `.\cli\aghub.exe install` in the extracted folder, in an elevated terminal.
+      render: text

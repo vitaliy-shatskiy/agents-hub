@@ -1,0 +1,349 @@
+.ah-atlas__left {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--gap-island);
+  min-height: 0;
+}
+.ah-atlas__left > .ah-island:first-child {
+  flex: 0 1 auto;
+  max-height: 62%;
+}
+.ah-atlas__left > .ah-island ~ .ah-island {
+  flex: 1 1 0;
+}
+.ah-atlas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ah-atlas__tabs {
+  box-shadow: inset 0 -1px 0 var(--border-divider);
+}
+.ah-atlas__tabs > .ah-tabs {
+  flex: 1 1 auto;
+  margin-left: calc(-1 * var(--space-6));
+}
+.ah-island__header.ah-atlas__header {
+  height: auto;
+  min-height: 36px;
+  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-12);
+  box-shadow: inset 0 -1px 0 var(--border-divider);
+}
+.ah-atlas__header[hidden] {
+  display: none;
+}
+.ah-atlas__toolbar {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+  min-width: 0;
+}
+.ah-atlas__toolbar > * {
+  order: 3;
+}
+.ah-atlas__toolbar > nav,
+.ah-atlas__toolbar > .ah-seg {
+  flex: none;
+  order: 0;
+}
+.ah-atlas__toolbar > nav + .ah-atlas__spacer + nav {
+  margin-left: calc(-1 * var(--space-12) - var(--space-8));
+}
+/* As the size container `.ah-graph__footer` makes it, the line has no width of its own: its text ran under the next part. */
+.ah-atlas__toolbar > [data-atlas-cap] {
+  container-type: normal;
+  order: 1;
+}
+.ah-atlas__toolbar > .ah-atlas__spacer {
+  flex: 1 1 auto;
+  order: 2;
+}
+.ah-atlas__body {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+}
+.ah-atlas__legend {
+  position: absolute;
+  top: var(--space-8);
+  left: var(--space-12);
+  right: var(--space-12);
+  display: flex;
+  pointer-events: none;
+}
+.ah-atlas__corner {
+  position: absolute;
+  right: var(--space-12);
+  bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+.ah-atlas__world {
+  display: flex;
+  box-sizing: border-box;
+  min-width: 100%;
+  min-height: 100%;
+}
+.ah-atlas__picture {
+  position: relative;
+  flex: none;
+  margin: auto;
+}
+/* the picture scaled to fit (`F`, the first open): the transform draws from the top left, the picture box holds the scaled size */
+.ah-atlas__scaled {
+  position: relative;
+  transform-origin: 0 0;
+}
+.ah-atlas__stage {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.ah-atlas__pill {
+  position: absolute;
+  top: var(--space-8);
+  left: 50%;
+  z-index: 1;
+  translate: -50% 0;
+  box-shadow: var(--shadow-popup);
+}
+.ah-atlas__footer {
+  min-width: 0;
+}
+@container (max-width: 900px) {
+  .ah-atlas__footer .ah-footline__hints {
+    display: none;
+  }
+}
+/* Still measured by `useHintsOff`: out of the flow and unseen, its box kept. */
+.ah-atlas__footer .ah-footline {
+  position: relative;
+}
+.ah-atlas__footer[data-hints-off] .ah-footline__hints {
+  position: absolute;
+  top: 0;
+  right: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ah-atlas__footer-line + .ah-atlas__footer-line:not([data-footer-totals]) {
+  margin-left: var(--space-16);
+}
+.ah-atlas__home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 1672px;
+  min-width: 0;
+  padding: var(--space-16) var(--space-20) var(--space-24);
+}
+.ah-atlas__home-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+.ah-atlas__search {
+  max-width: 640px;
+}
+.ah-atlas__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(288px, 1fr));
+  gap: var(--space-8);
+  max-width: 1672px;
+  min-width: 0;
+}
+.ah-atlas__grid .ah-vcard__meta {
+  margin-top: auto;
+}
+.ah-atlas__filter {
+  border: 0;
+  margin: 0;
+  padding: var(--space-6) var(--space-12);
+  min-width: 0;
+}
+.ah-atlas__filter-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: 0;
+  margin-bottom: var(--space-4);
+  color: var(--text-secondary);
+  font: var(--type-caption);
+}
+.ah-atlas__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: var(--size-row);
+}
+.ah-atlas__row-word {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ah-atlas__row-count {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.ah-atlas__right {
+  display: flex;
+  flex: none;
+  min-height: 0;
+}
+.ah-atlas__panes {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 300px;
+  min-height: 0;
+}
+.ah-atlas__right > .ah-stripe {
+  margin-right: calc(-1 * var(--gap-island));
+}
+.ah-atlas__panes .ah-split__pane > .ah-island {
+  flex: 1 1 0;
+}
+.ah-atlas__right--closed > .ah-stripe {
+  margin-left: calc(-1 * var(--gap-island));
+}
+.ah-atlas__part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-12) var(--space-16) var(--space-16);
+}
+.ah-inspector + .ah-atlas__part {
+  padding-top: 0;
+}
+.ah-atlas__part [data-stack-panel] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+.ah-atlas__part [data-stack-panel] > .ah-rule-title:first-child {
+  font-weight: 600;
+}
+.ah-atlas__part [data-stack-panel] > .ah-rule-title:first-child::after {
+  content: none;
+}
+.ah-atlas__part [data-stack-panel] > .ah-rule-title:not(:first-child) {
+  margin-top: var(--space-16);
+}
+.ah-atlas__part [data-stack-panel] > .ah-btn {
+  align-self: flex-start;
+  margin-top: var(--space-16);
+}
+.ah-atlas__activity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-6) var(--space-12);
+  list-style: none;
+}
+.ah-atlas__gen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.ah-atlas__gen-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.ah-atlas__gen-problems {
+  color: var(--warning);
+}
+/* The canvas keeps its gutter: a scrollbar that comes and goes would change the width the layout is given. Scoped
+   to the Atlas; other views share the scroller's class. */
+.ah-atlas__body .ah-graph__canvas {
+  scrollbar-gutter: stable;
+}
+.ah-atlas__canvas--y {
+  overflow-x: hidden;
+}
+.ah-atlas__asof {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+.ah-atlas__show {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-6) var(--space-12);
+  box-shadow: inset 0 -1px 0 var(--border-divider);
+}
+.ah-atlas__commits {
+  color: var(--text-secondary);
+  font: var(--type-caption);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ah-atlas__tasks {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--text-secondary);
+  font: var(--type-caption);
+  white-space: nowrap;
+}
+.ah-atlas__task {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.ah-atlas__chips {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.ah-atlas__sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-12);
+}
+.ah-atlas__chips .ah-chip[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.ah-atlas__empty {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  background: var(--diagram-canvas);
+}
+.ah-atlas__empty > .ah-emptystate {
+  flex: 1;
+}
+.ah-atlas__legend[hidden],
+.ah-atlas__corner[hidden] {
+  display: none;
+}
+.ah-atlas__vals {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+.ah-edge-label[tabindex]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}

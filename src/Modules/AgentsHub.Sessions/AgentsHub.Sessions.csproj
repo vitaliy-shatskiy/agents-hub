@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all"/>
+    </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\..\AgentsHub.Formats\AgentsHub.Formats.csproj"/>
+        <ProjectReference Include="..\..\AgentsHub.Storage\AgentsHub.Storage.csproj"/>
+        <ProjectReference Include="..\..\AgentsHub.Contracts\AgentsHub.Contracts.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Ubt\AgentsHub.Ubt.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Memory\AgentsHub.Memory.csproj"/>
+        <ProjectReference Include="..\AgentsHub.Scheduling\AgentsHub.Scheduling.csproj"/>
+    </ItemGroup>
+</Project>

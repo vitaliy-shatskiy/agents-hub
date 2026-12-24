@@ -1,0 +1,11 @@
+/* Sized for two sides of a diff and resizable by its corner, never past the window. */
+.ah-dialog:has(.ah-conflict-dialog) {
+  width: min(1100px, 100%);
+  height: min(720px, 100%);
+  min-width: min(560px, 100%);
+  min-height: min(320px, 100%);
+  resize: both;
+}
+.ah-conflict-dialog {
+  min-width: 0;
+}

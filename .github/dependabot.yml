@@ -1,0 +1,48 @@
+version: 2
+updates:
+  # global.json. A new SDK patch brings the runtime security fixes that NativeAOT compiles into aghub-hook.exe.
+  # CI fails on this pull request until the lock files follow it: `dotnet restore AgentsHub.slnx --force-evaluate`
+  # with the new SDK.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+
+  # One pull request for minor and patch versions and one for major versions, in each ecosystem below.
+  # A version must be a week old before it is proposed; security updates do not wait.
+  - package-ecosystem: nuget
+    directory: /
+    # projects of an invented repository that the parser tests read
+    exclude-paths:
+      - 'tests/**/Fixtures/**'
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      nuget-minor:
+        update-types: [minor, patch]
+      nuget-major:
+        update-types: [major]
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      web-minor:
+        update-types: [minor, patch]
+      web-major:
+        update-types: [major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']

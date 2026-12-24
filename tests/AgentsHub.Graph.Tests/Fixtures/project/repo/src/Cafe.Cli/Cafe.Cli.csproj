@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>cafe</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Cafe.Contracts/Cafe.Contracts.csproj" />
+    <ProjectReference Include="..\Cafe.Core\Cafe.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\Cafe.Core\Cafe.Core.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+</Project>
