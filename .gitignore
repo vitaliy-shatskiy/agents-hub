@@ -3,8 +3,9 @@ obj/
 node_modules/
 *.user
 .vs/
-# Rider: only the shared indexing excludes are committed
+# Rider
 .idea/
+.run/
 *.local.json
 *.db*
 # a machine's own lists for the repository checks (HygieneTests): stay local
