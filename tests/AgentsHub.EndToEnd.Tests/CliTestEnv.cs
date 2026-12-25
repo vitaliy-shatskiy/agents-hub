@@ -83,7 +83,7 @@ public sealed class CliTestEnv : IAsyncDisposable
         info.Arguments = $"{commandLine} --cwd \"{RepoDir}\"";
         info.Environment["CLAUDE_CODE_SESSION_ID"] = SessionKey;
         info.Environment["AI_AGENT"] = "e2e-agent";
-        return await AghubRunner.RunAsync(info);
+        return await AghubRunner.RunHereAsync(info);
     }
 
     /// <summary>Runs <c>aghub hook</c> the way Claude Code does: event JSON on stdin, no <c>--cwd</c>, no session variable.</summary>

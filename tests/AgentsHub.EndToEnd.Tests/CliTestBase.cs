@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace AgentsHub.EndToEnd.Tests;
 
 public abstract class CliTestBase : IAsyncDisposable
@@ -24,9 +26,20 @@ public abstract class CliTestBase : IAsyncDisposable
         return AghubInAsync(pipeName, TestHub.RepoPath, args);
     }
 
+    /// <summary>As <see cref="AghubAsync" />, through the built executable.</summary>
+    private protected Task<(int Exit, string Out, string Error)> AghubExeAsync(string pipeName, params string[] args)
+    {
+        return AghubRunner.RunAsync(Info(pipeName, TestHub.RepoPath, args));
+    }
+
     /// <summary>With another cwd; null passes none (the args carry it).</summary>
     private protected Task<(int Exit, string Out, string Error)> AghubInAsync(string pipeName, string? cwd,
         params string[] args)
+    {
+        return AghubRunner.RunHereAsync(Info(pipeName, cwd, args));
+    }
+
+    private ProcessStartInfo Info(string pipeName, string? cwd, string[] args)
     {
         var info = AghubRunner.Info(pipeName, _localAppData);
         foreach (var a in args)
@@ -39,6 +52,6 @@ public abstract class CliTestBase : IAsyncDisposable
 
         info.Environment["CLAUDE_CODE_SESSION_ID"] = "e2e-session";
         info.Environment["AI_AGENT"] = "e2e-agent";
-        return AghubRunner.RunAsync(info);
+        return info;
     }
 }

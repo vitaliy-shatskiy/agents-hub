@@ -25,8 +25,7 @@ public sealed class GraphqlGraphScopeTableTests(SharedWorld world) : IClassFixtu
     public async Task EveryGraphRead_FourScopes_OnlyWhatTheScopeSees_HiddenAsMissing()
     {
         var s = await world.GetAsync(() => SeedAsync(), w => w.Hub.DisposeAsync());
-        foreach (var v in Table)
-            await CheckViewAsync(s, v);
+        await Task.WhenAll(Table.Select(v => CheckViewAsync(s, v))); // the scopes only read the one world
     }
 
     /// <summary>One scope of the table: each read over what it sees and what it hides.</summary>
