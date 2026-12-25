@@ -49,10 +49,10 @@ public abstract partial class ImportTests
             var shared = Directory.CreateDirectory(Path.Combine(_tree, "shared")).FullName;
             var path = Path.Combine(shared, "router.md");
             File.WriteAllText(path, CardText("router", "The router reboots at night."));
-            Junction(Path.Combine(Personal, "shared"), shared);
+            TestLinks.Junction(Path.Combine(Personal, "shared"), shared);
             var gone = Directory.CreateDirectory(Path.Combine(_tree, "shared-old")).FullName;
             var link = Path.Combine(Work, "shared");
-            Junction(link, gone);
+            TestLinks.Junction(link, gone);
             Directory.Delete(gone);
 
             var r = await ImportAsync();
@@ -61,7 +61,7 @@ public abstract partial class ImportTests
             Assert.Contains(RealPaths.Resolve(path), r.OrgsHeld);
 
             Directory.Delete(link);
-            Junction(link, shared);
+            TestLinks.Junction(link, shared);
             r = await ImportAsync();
             Assert.Empty(r.OrgsHeld);
             Assert.Equal(_work, await CardOrgAsync(path));

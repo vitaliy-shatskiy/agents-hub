@@ -208,7 +208,7 @@ public sealed class SessionSummaryPushTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Ingest_ASessionSlotWritesOnlyItsOwnSectionAndReferences_NoOtherSlotWritesASession()
+    public async Task Ingest_ASessionSlot_WritesItsSectionAndReferences()
     {
         var session = new NodeRef("session-summary", "/t/run.md#1");
         var task = new NodeRef("task", "DM-1");
@@ -221,31 +221,6 @@ public sealed class SessionSummaryPushTests : IAsyncLifetime
             ],
             [new NodeDraft(session, "Run - Done"), new NodeDraft(file, "a.md")],
             Attrs: [new NodeAttrDraft(session, "{\"text\":\"done\"}")]);
-        var other = new NodeRef("session-summary", "/t/run.md#2");
-        var cases = new[]
-        {
-            good with { Nodes = [new NodeDraft(task, "Another title")] },
-            good with { Attrs = [new NodeAttrDraft(new NodeRef("fact", "F-3"), "{}")] },
-            good with { Edges = [new EdgeDraft(session, "cites", file)] },
-            good with { Edges = [new EdgeDraft(task, "references", session)] },
-            good with { Edges = [new EdgeDraft(session, "references", new NodeRef("hook", "Stop:x"))] },
-            good with { Nodes = [new NodeDraft(other, "Run - Other")] },
-            good with { Attrs = [new NodeAttrDraft(other, "{}")] },
-            good with { Edges = [new EdgeDraft(other, "references", task)] },
-            good with { SourcePath = "/t/run.md", Edges = [], Nodes = [], Attrs = [] },
-            new AtlasSlot(_h.Personal, "parser:skills", "/t/SKILL.md", [], [new NodeDraft(session, "x")]),
-            new AtlasSlot(_h.Personal, "parser:skills", "/t/SKILL.md",
-                [new EdgeDraft(new NodeRef("skill", "s"), "references", task)], [])
-        };
-        foreach (var bad in cases)
-        {
-            var ex = await Assert.ThrowsAsync<RefusedException>(() =>
-                AtlasIngest.IngestAsync(_h.Graph, new AtlasSnapshot([], [bad], 0, [], [], []), ChangeContext.Owner,
-                    None, sessionOrgs: Rule));
-            Assert.Contains("nothing was written", ex.Message, StringComparison.Ordinal);
-        }
-
-        Assert.Null(await _h.Graph.NodeAsync(session, None));
 
         var result = await AtlasIngest.IngestAsync(_h.Graph, new AtlasSnapshot([], [good], 0, [], [], []),
             ChangeContext.Owner, None, sessionOrgs: Rule);

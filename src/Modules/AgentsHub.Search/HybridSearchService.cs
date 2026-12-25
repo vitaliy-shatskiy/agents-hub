@@ -213,12 +213,7 @@ public sealed class HybridSearchService(
         foreach (var c in found.Values.Where(c => c.ChangedAt >= since))
             c.Sources.Add(HitSources.Recency);
 
-        // recency only orders candidates the relevance rankings left level
-        var fused = fusion.Fuse(rankings)
-            .OrderByDescending(f => f.Score)
-            .ThenByDescending(f => found[f.Key].ChangedAt >= since ? found[f.Key].ChangedAt : DateTimeOffset.MinValue)
-            .ThenBy(f => f.Key, StringComparer.Ordinal)
-            .ToList();
+        var fused = HitOrder.ByScoreThenRecency(fusion.Fuse(rankings), k => found[k].ChangedAt, since);
         var hitsOut = fused.Take(query.Limit).Select(f =>
         {
             var c = found[f.Key];

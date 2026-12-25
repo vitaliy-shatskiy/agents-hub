@@ -26,7 +26,7 @@ public abstract partial class ImportTests
             await StartAsync();
             var path = Path.Combine(Personal, "kettle.md");
             var link = Path.Combine(Work, "home");
-            Junction(link, Personal);
+            TestLinks.Junction(link, Personal);
 
             var r = await Importer().ImportAsync(OnlyPersonalOfBoth(), ChangeContext.Owner, None);
             Assert.Equal(_work, await CardOrgAsync(path));

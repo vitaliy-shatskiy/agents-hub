@@ -53,9 +53,10 @@ public abstract partial class GitContainerTests : IDisposable
             Assert.Skip("git is not installed here");
     }
 
-    private async Task<GitProcess> MakeAsync(TimeSpan? timeout = null)
+    /// <summary>A git over this test's own scratch root, for a test of that root; the others ask the run's one git.</summary>
+    private async Task<GitProcess> MakeAsync()
     {
-        var git = GitTestContainer.Process(GitPath, ScratchRoot, timeout);
+        var git = GitTestContainer.Process(GitPath, ScratchRoot);
         Assert.Null(await git.StartAsync(None));
         return git;
     }
@@ -64,18 +65,11 @@ public abstract partial class GitContainerTests : IDisposable
     private string NewRepo(string name, bool granted)
     {
         var repo = Directory.CreateDirectory(Path.Combine(_root, name)).FullName;
-        EmptyGitRepo.CopyInto(repo); // as git init -q, without a git start
-        foreach (var (subject, text) in new[]
-                     { ("one", "line one\nline two\n"), ("two", "line one\nline 2 changed\n") })
-        {
-            File.WriteAllText(Path.Combine(repo, "f.md"), text);
-            Plain(repo, "add", "--", "f.md");
-            Plain(repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-q", "-m",
-                $"{name}-{subject}");
-        }
-
-        if (granted)
-            GitTestContainer.Grant(repo);
+        var history = new GitHistory();
+        var one = history.Commit(RecordedChange.T0, $"{name}-one", [GitHistory.Write("f.md", "line one\nline two\n")]);
+        history.Commit(RecordedChange.T0.AddHours(1), $"{name}-two",
+            [GitHistory.Write("f.md", "line one\nline 2 changed\n")], from: one);
+        history.Import(repo, granted);
         return repo;
     }
 
@@ -197,51 +191,11 @@ public abstract partial class GitContainerTests : IDisposable
         return TestGit.Run(GitPath!, dir, args);
     }
 
-    private static (int Code, string Output, string Error) Run(string exe, string dir, string[] args)
-    {
-        var start = new ProcessStartInfo(exe)
-        {
-            RedirectStandardOutput = true, RedirectStandardError = true, RedirectStandardInput = true,
-            WorkingDirectory = dir, CreateNoWindow = true, UseShellExecute = false
-        };
-        foreach (var name in start.Environment.Keys.Where(k => k.StartsWith("GIT_", StringComparison.OrdinalIgnoreCase))
-                     .ToList())
-            start.Environment.Remove(name);
-        start.Environment["GIT_CEILING_DIRECTORIES"] = Path.GetDirectoryName(dir.TrimEnd(Path.DirectorySeparatorChar));
-        foreach (var a in args)
-            start.ArgumentList.Add(a);
-        Process started;
-        lock (ChildStarts.Gate) // it inherits every inheritable handle: never while another start's pipe end is open
-            started = Process.Start(start)!;
-        using var p = started;
-        p.StandardInput.Close();
-        var error = new StringBuilder();
-        var gate = new Lock();
-        p.ErrorDataReceived += (_, e) =>
-        {
-            if (e.Data is not null)
-                lock (gate)
-                    error.Append(e.Data).Append('\n');
-        };
-        p.BeginErrorReadLine();
-        var output = p.StandardOutput.ReadToEnd();
-        p.WaitForExit(); // without a limit it also waits for the stderr reader to drain
-        lock (gate)
-            return (p.ExitCode, output, error.ToString());
-    }
-
     [SuppressMessage("Design", "CA1034:Nested types should not be visible",
         Justification = "xUnit runs public test classes only; a nested class is its own collection, run in parallel")]
     [Trait("Category", "Integration")]
     public sealed class Part1 : GitContainerTests
     {
-        private static void Junction(string path, string target)
-        {
-            var (code, _, error) = Run(Path.Combine(Environment.SystemDirectory, "cmd.exe"), Path.GetTempPath(),
-                ["/d", "/c", "mklink", "/J", path, target]);
-            Assert.True(code == 0, error);
-        }
-
         /// <summary>A blob written into <paramref name="other" /> only.</summary>
         private static (string Hash, string Text) Secret(string repo, string other)
         {
@@ -262,7 +216,7 @@ public abstract partial class GitContainerTests : IDisposable
         public async Task Container_ReadsAGrantedRepository()
         {
             Need();
-            var git = await MakeAsync();
+            var git = await GitTestContainer.StartedAsync(None);
             var repo = NewRepo("granted", true);
             var head = Plain(repo, "rev-parse", "HEAD").Output.Trim();
 
@@ -285,7 +239,7 @@ public abstract partial class GitContainerTests : IDisposable
         public async Task Container_RefusesARepositoryNotGranted()
         {
             Need();
-            var git = await MakeAsync();
+            var git = await GitTestContainer.StartedAsync(None);
             var repo = NewRepo("closed", false);
             Assert.Contains("closed-two", Plain(repo, "log", "--format=%s").Output,
                 StringComparison.Ordinal); // control: outside the container
@@ -300,7 +254,7 @@ public abstract partial class GitContainerTests : IDisposable
         public async Task Container_Alternates_OutsideObjectsNotRead()
         {
             Need();
-            var git = await MakeAsync();
+            var git = await GitTestContainer.StartedAsync(None);
             var repo = NewRepo("granted", true);
             var other = NewRepo("other", false);
             var (hash, secret) = Secret(repo, other);
@@ -321,11 +275,11 @@ public abstract partial class GitContainerTests : IDisposable
         public async Task Container_JunctionInObjects_OutsideObjectsNotRead()
         {
             Need();
-            var git = await MakeAsync();
+            var git = await GitTestContainer.StartedAsync(None);
             var repo = NewRepo("granted", true);
             var other = NewRepo("other", false);
             var (hash, secret) = Secret(repo, other);
-            Junction(Path.Combine(repo, ".git", "objects", hash[..2]),
+            TestLinks.Junction(Path.Combine(repo, ".git", "objects", hash[..2]),
                 Path.Combine(other, ".git", "objects", hash[..2]));
             Assert.Contains(secret, Plain(repo, "cat-file", "blob", hash).Output,
                 StringComparison.Ordinal); // control: outside the container
@@ -378,7 +332,7 @@ public abstract partial class GitContainerTests : IDisposable
         public async Task Container_FileOutsideEveryGrant_NotRead()
         {
             Need();
-            var git = await MakeAsync();
+            var git = await GitTestContainer.StartedAsync(None);
             var outside = Path.Combine(Directory.CreateDirectory(Path.Combine(_root, "outside")).FullName,
                 "secret.txt");
             await File.WriteAllTextAsync(outside, "TOP-SECRET-FILE\n", TestContext.Current.CancellationToken);
@@ -406,7 +360,7 @@ public abstract partial class GitContainerTests : IDisposable
             var head = Plain(repo, "rev-parse", "HEAD").Output.Trim();
 
             var states =
-                await new GitCommitProbe(await MakeAsync()).StatesAsync(repo, [head, new string('0', 40)],
+                await new GitCommitProbe(await GitTestContainer.StartedAsync(None)).StatesAsync(repo, [head, new string('0', 40)],
                     None); // cat-file --batch-check
 
             Assert.Equal([SourceState.Present, SourceState.Gone], states.Select(s => s.State));

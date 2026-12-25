@@ -45,7 +45,7 @@ public sealed class BackFlowRegressionTests
         await using var h = await BackFlowHost.CreateAsync(secondRoot: true,
             terms: new Dictionary<string, string> { ["contoso"] = "Acme" });
         // the other (personal) root shows the first through a junction: its index, unread in a pass of the first, may name a card there
-        ImportTests.Junction(Path.Combine(h.Other, "shared"), h.Root);
+        TestLinks.Junction(Path.Combine(h.Other, "shared"), h.Root);
         await h.ImportAsync();
         await h.Directories.FlipAsync(h.Root, ChangeContext.Owner, None);
         File.WriteAllText(h.PathOf("tea2.md"), Tea2);
@@ -132,7 +132,7 @@ public sealed class BackFlowRegressionTests
         await using var h = await BackFlowHost.CreateAsync(secondRoot: true);
         // the other root shows the card, so a pass of the first alone holds it; the junction goes before the rescan because the hub refuses a write to a card a shadow root shows
         var link = Path.Combine(h.Other, "shared");
-        ImportTests.Junction(link, h.Root);
+        TestLinks.Junction(link, h.Root);
         await h.ImportAsync();
         await h.Directories.FlipAsync(h.Root, ChangeContext.Owner, None);
         File.WriteAllText(h.PathOf("tea2.md"), Tea2);

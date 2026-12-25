@@ -154,6 +154,6 @@ public sealed class BackupTests : IDisposable
             info.ArgumentList.Add(a);
         info.ArgumentList.Add("--cwd");
         info.ArgumentList.Add(TestHub.RepoPath);
-        return AghubRunner.RunAsync(info);
+        return AghubRunner.RunHereAsync(info);
     }
 }

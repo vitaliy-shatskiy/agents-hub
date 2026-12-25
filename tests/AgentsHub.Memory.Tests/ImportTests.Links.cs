@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using AgentsHub.Paths;
 using Microsoft.EntityFrameworkCore;
@@ -7,26 +6,6 @@ namespace AgentsHub.Memory.Tests;
 
 public abstract partial class ImportTests
 {
-    internal static void Junction(string link, string target)
-    {
-        if (!OperatingSystem.IsWindows())
-        {
-            Directory.CreateSymbolicLink(link, target);
-            return;
-        }
-
-        var start = new ProcessStartInfo("cmd.exe")
-        {
-            CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
-        };
-        foreach (var arg in (string[])["/c", "mklink", "/J", link, target])
-            start.ArgumentList.Add(arg);
-        using var process = Process.Start(start)!;
-        var said = process.StandardOutput.ReadToEnd() + process.StandardError.ReadToEnd();
-        process.WaitForExit();
-        Assert.True(process.ExitCode == 0, $"mklink /J {link} {target}: {said}");
-    }
-
     private string Elsewhere()
     {
         var elsewhere = Directory.CreateDirectory(Path.Combine(_tree, "elsewhere")).FullName;
@@ -54,9 +33,9 @@ public abstract partial class ImportTests
         public async Task Junction_BackToAnAncestor_ImportEnds_EveryCardOnce()
         {
             await StartAsync();
-            Junction(Path.Combine(Personal, "loop"), Personal);
-            Junction(Path.Combine(Personal, "notes", "up"), Personal);
-            Junction(Path.Combine(Personal, "notes", "self"), Path.Combine(Personal, "notes"));
+            TestLinks.Junction(Path.Combine(Personal, "loop"), Personal);
+            TestLinks.Junction(Path.Combine(Personal, "notes", "up"), Personal);
+            TestLinks.Junction(Path.Combine(Personal, "notes", "self"), Path.Combine(Personal, "notes"));
             Assert.NotNull(new DirectoryInfo(Path.Combine(Personal, "loop")).LinkTarget);
             var r = await ImportAsync();
             Assert.Equal((8, 0), (r.Cards, r.SeenThroughJunctions));
@@ -75,8 +54,8 @@ public abstract partial class ImportTests
         {
             await StartAsync();
             var elsewhere = Elsewhere();
-            Junction(Path.Combine(Personal, "b-link"), elsewhere);
-            Junction(Path.Combine(Personal, "a-link"), elsewhere);
+            TestLinks.Junction(Path.Combine(Personal, "b-link"), elsewhere);
+            TestLinks.Junction(Path.Combine(Personal, "a-link"), elsewhere);
             var r = await ImportAsync();
             Assert.Equal((9, 0), (r.Cards, r.SeenThroughJunctions));
             Assert.Empty(r.Unreadable);
@@ -91,8 +70,8 @@ public abstract partial class ImportTests
         {
             await StartAsync();
             var elsewhere = Elsewhere();
-            Junction(Path.Combine(Personal, "org"), elsewhere);
-            Junction(Path.Combine(Work, "org"), elsewhere);
+            TestLinks.Junction(Path.Combine(Personal, "org"), elsewhere);
+            TestLinks.Junction(Path.Combine(Work, "org"), elsewhere);
             var r = await ImportAsync();
             Assert.Equal((9, 1), (r.Cards, r.SeenThroughJunctions));
             Assert.Empty(r.Unreadable);
@@ -112,9 +91,9 @@ public abstract partial class ImportTests
             var ping = Path.Combine(Personal, "ping");
             var pong = Path.Combine(Personal, "pong");
             Directory.CreateDirectory(pong);
-            Junction(ping, pong);
+            TestLinks.Junction(ping, pong);
             Directory.Delete(pong);
-            Junction(pong, ping);
+            TestLinks.Junction(pong, ping);
             var r = await ImportAsync();
             Assert.Equal(8, r.Cards);
             Assert.Equal([ping, pong], r.Unreadable.Select(u => u.Path).Order(StringComparer.Ordinal));
@@ -126,7 +105,7 @@ public abstract partial class ImportTests
             await StartAsync();
             var elsewhere = Elsewhere();
             var gone = Path.Combine(Personal, "gone");
-            Junction(gone, elsewhere);
+            TestLinks.Junction(gone, elsewhere);
             TempDirs.DeleteTree(elsewhere);
             var r = await ImportAsync();
             Assert.Equal(8, r.Cards);
@@ -147,8 +126,8 @@ public abstract partial class ImportTests
                 File.SetAttributes(own, FileAttributes.ReadOnly);
                 File.WriteAllText(kept, "x");
                 File.SetAttributes(kept, FileAttributes.ReadOnly);
-                Junction(Path.Combine(inner, "loop"), tree);
-                Junction(Path.Combine(tree, "out"), outside);
+                TestLinks.Junction(Path.Combine(inner, "loop"), tree);
+                TestLinks.Junction(Path.Combine(tree, "out"), outside);
                 Assert.Equal(["a", "b", "own.txt"],
                     TempDirs.Entries(tree).Select(e => e.Name).Order(StringComparer.Ordinal));
                 TempDirs.DeleteTree(tree);

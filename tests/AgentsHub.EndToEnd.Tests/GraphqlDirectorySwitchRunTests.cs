@@ -117,7 +117,7 @@ public sealed class GraphqlDirectorySwitchRunTests
         var info = AghubRunner.Info(h.Hub.PipeName, h.Root("local-app-data"));
         foreach (var a in new[] { "memory", "flipped", "--dir", h.Root("personal") })
             info.ArgumentList.Add(a);
-        var (exit, _, error) = await AghubRunner.RunAsync(info);
+        var (exit, _, error) = await AghubRunner.RunHereAsync(info);
         Assert.True(exit == 3, $"aghub memory flipped exited {exit}: {error}");
     }
 

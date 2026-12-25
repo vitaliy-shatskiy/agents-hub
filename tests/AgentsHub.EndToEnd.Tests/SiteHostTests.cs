@@ -343,7 +343,7 @@ public sealed class SiteHostTests(LiveHubFixture hub) : IClassFixture<LiveHubFix
         {
             var info = AghubRunner.Info(site.PipeName, local);
             info.Arguments = arguments;
-            return await AghubRunner.RunAsync(info);
+            return await AghubRunner.RunHereAsync(info);
         }
         finally
         {

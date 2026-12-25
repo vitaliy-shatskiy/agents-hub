@@ -58,7 +58,7 @@ public abstract class AtlasPushTestBase : IAsyncDisposable
     {
         var info = AghubRunner.Info(hub.PipeName, LocalAppData);
         info.Arguments = commandLine;
-        return await AghubRunner.RunAsync(info);
+        return await AghubRunner.RunHereAsync(info);
     }
 
     private protected static bool Elevated()

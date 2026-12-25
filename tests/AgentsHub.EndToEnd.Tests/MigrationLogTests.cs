@@ -22,6 +22,7 @@ public sealed class MigrationLogTests : IDisposable
 
     public MigrationLogTests()
     {
+        NoDiskFlush.Apply();
         Directory.CreateDirectory(_root);
         _db = new HubDbOptions { Path = Path.Combine(_root, "hub.db") };
     }

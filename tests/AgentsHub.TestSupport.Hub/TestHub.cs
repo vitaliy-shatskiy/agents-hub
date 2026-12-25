@@ -125,6 +125,7 @@ public sealed class TestHub : IAsyncDisposable
 
     public async Task StartCoreAsync()
     {
+        await HubTemplate.PlaceAsync(_app.Services);
         await _app.StartAsync();
         _started = true;
     }

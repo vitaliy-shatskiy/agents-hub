@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text;
 using System.Text.Json.Nodes;
 using AgentsHub.Core;
@@ -176,20 +175,6 @@ internal static class GraphqlFactScopeKit
     internal static string FactId(string displayId)
     {
         return Convert.ToBase64String(Encoding.UTF8.GetBytes("Fact:" + displayId));
-    }
-
-    internal static void Junction(string link, string target)
-    {
-        var start = new ProcessStartInfo("cmd.exe")
-        {
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
-        };
-        foreach (var a in new[] { "/c", "mklink", "/J", link, target })
-            start.ArgumentList.Add(a);
-        using var p = Process.Start(start)!;
-        p.WaitForExit();
-        if (p.ExitCode != 0)
-            throw new InvalidOperationException($"mklink /J failed: {p.StandardError.ReadToEnd()}");
     }
 
     /// <summary>The seeded hub: facts by their text, cards by slug, and the real path of each card.</summary>

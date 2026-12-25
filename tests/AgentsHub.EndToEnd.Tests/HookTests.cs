@@ -102,7 +102,7 @@ public partial class HookTests
         claim.Arguments = $"claim DM-1 --cwd \"{env.RepoDir}\"";
         claim.Environment["CLAUDE_CODE_SESSION_ID"] = session;
         claim.Environment["AI_AGENT"] = "e2e-agent";
-        Assert.Equal(0, (await AghubRunner.RunAsync(claim)).Exit);
+        Assert.Equal(0, (await AghubRunner.RunHereAsync(claim)).Exit);
 
         // the hook's code with no budget: a run of aghub.exe cut before its connect also prints nothing, so only the hub shows the end
         var run = await UnhurriedRunAsync(env.PipeName, env.LocalAppData, "end", JsonSerializer.Serialize(new

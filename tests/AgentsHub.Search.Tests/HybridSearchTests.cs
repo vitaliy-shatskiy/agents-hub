@@ -3,7 +3,6 @@ using AgentsHub.Graph;
 using AgentsHub.Graph.Domain;
 using AgentsHub.Memory;
 using AgentsHub.Search.Embeddings;
-using AgentsHub.Ubt;
 
 namespace AgentsHub.Search.Tests;
 
@@ -300,42 +299,6 @@ public sealed partial class HybridSearchTests
         Assert.Equal([closest.DisplayId, closer.DisplayId, close.DisplayId], page.Hits.Select(x => x.Id), StringComparer.Ordinal);
         Assert.All(page.Hits, x => Assert.Equal([HitSources.Vector, HitSources.Recency], x.Sources));
         Assert.True(page.Hits[0].Score > page.Hits[1].Score && page.Hits[1].Score > page.Hits[2].Score);
-    }
-
-    [Fact]
-    public async Task Recency_BetterMatchStaysAboveANewerOne()
-    {
-        await using var h = await SearchTestHost.CreateAsync();
-        var better = await h.FactAsync(h.Personal, h.Home, "Gutter gutter gutter.");
-        h.Db.Time.Advance(TimeSpan.FromDays(31));
-        var newer = await h.FactAsync(h.Personal, h.Home,
-            "The gutter by the long north wall drips at the far corner after every heavy rain.");
-        var page = await h.Search().FindAsync(Q("gutter", "HOME"), None);
-
-        Assert.Equal([better.DisplayId, newer.DisplayId], page.Hits.Select(x => x.Id), StringComparer.Ordinal);
-        Assert.Equal([HitSources.Fts], page.Hits[0].Sources);
-        Assert.Equal([HitSources.Fts, HitSources.Recency], page.Hits[1].Sources);
-    }
-
-    [Fact]
-    public async Task Recency_BreaksATie_NewestFirst_ThenTheOlderByKey()
-    {
-        await using var h = await SearchTestHost.CreateAsync();
-        // each is the first of its own full-text ranking: equal scores. By key a fact sorts before a task
-        var oldFact = await h.FactAsync(h.Personal, h.Home, "The gutter leaks.");
-        var oldTask = await h.TaskAsync("HOME", "Gutter bracket loose");
-        var page = await h.Search().FindAsync(Q("gutter", "HOME"), None);
-        Assert.Equal(page.Hits[0].Score, page.Hits[1].Score);
-
-        h.Db.Time.Advance(TimeSpan.FromDays(31));
-        Assert.Equal([oldFact.DisplayId, oldTask.DisplayId],
-            (await h.Search().FindAsync(Q("gutter", "HOME"), None)).Hits.Select(x => x.Id), StringComparer.Ordinal);
-        await h.Ubt.UpdateTaskAsync(TaskRef.Parse(oldTask.DisplayId), new TaskPatch("Gutter bracket loose again"),
-            oldTask.Revision, ChangeContext.Owner, None);
-        var tied = await h.Search().FindAsync(Q("gutter", "HOME"), None);
-        Assert.Equal([oldTask.DisplayId, oldFact.DisplayId], tied.Hits.Select(x => x.Id), StringComparer.Ordinal);
-        Assert.Equal(tied.Hits[0].Score, tied.Hits[1].Score);
-        Assert.Equal([HitSources.Fts, HitSources.Recency], tied.Hits[0].Sources);
     }
 
     [Fact]

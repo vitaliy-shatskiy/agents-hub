@@ -246,6 +246,7 @@ public sealed class LiveHubFixture : IAsyncLifetime
                 LazyGraphql.Apply(b);
                 configure?.Invoke(b);
             });
+            await HubTemplate.PlaceAsync(_app.Services);
             // a port the test names is the test's own: taken, that hub starts without the site, which is what the test reads
             if (sitePort is not null)
             {

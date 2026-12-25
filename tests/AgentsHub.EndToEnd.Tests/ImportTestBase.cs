@@ -64,6 +64,6 @@ public abstract class ImportTestBase : IAsyncDisposable
         info.ArgumentList.Add(TestHub.RepoPath);
         info.Environment["CLAUDE_CODE_SESSION_ID"] = "e2e-session";
         info.Environment["AI_AGENT"] = "e2e-agent";
-        return AghubRunner.RunAsync(info);
+        return AghubRunner.RunHereAsync(info);
     }
 }

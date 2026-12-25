@@ -10,8 +10,9 @@
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\AgentsHub.TestSupport.Hub\AgentsHub.TestSupport.Hub.csproj"/>
-        <!-- build order only: aghub runs from its own output, whose deps file differs from this ASP.NET Core test host's -->
-        <ProjectReference Include="..\..\src\AgentsHub.Cli\AgentsHub.Cli.csproj" ReferenceOutputAssembly="false"/>
+        <!-- the CLI's code run in this process (AghubRunner.RunHereAsync); a test of the executable starts it from its own output,
+             whose deps file differs from this ASP.NET Core test host's -->
+        <ProjectReference Include="..\..\src\AgentsHub.Cli\AgentsHub.Cli.csproj"/>
         <!-- the hook verbs' code run in this process with no budget, where a test checks what a run does, not how fast -->
         <ProjectReference Include="..\..\src\AgentsHub.Hooks\AgentsHub.Hooks.csproj"/>
         <!-- the worker's host runs in this process on a test pipe; the real-process tests start the executable from its own output -->

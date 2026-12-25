@@ -137,7 +137,7 @@ public sealed class AtlasRefreshHubTests : IDisposable
     {
         var info = AghubRunner.Info(h.Hub.PipeName, Path.Combine(_tmp, "local"));
         info.Arguments = commandLine;
-        return await AghubRunner.RunAsync(info);
+        return await AghubRunner.RunHereAsync(info);
     }
 
     private static async Task<List<string>> AttrRowsAsync(MemoryHub h, string origin, long org)

@@ -26,6 +26,7 @@ public sealed class RollbackSchemaTests : IDisposable
 
     public RollbackSchemaTests()
     {
+        NoDiskFlush.Apply();
         Directory.CreateDirectory(_root);
         _db = new HubDbOptions { Path = Path.Combine(_root, "hub.db") };
     }
@@ -67,7 +68,7 @@ public sealed class RollbackSchemaTests : IDisposable
     [MemberData(nameof(PreviousModels))]
     public async Task PreviousModel_ReadsAndInsertsOnTheMigratedSchema(string context, string migration)
     {
-        await StartAsync();
+        await MigratedAsync();
 
         await using var c = HubDb.Open(_db, true);
         var problems = new List<string>();
@@ -82,7 +83,7 @@ public sealed class RollbackSchemaTests : IDisposable
     [Fact]
     public async Task PreviousBuild_OpensReadsWritesATaskAndReadsTheChangeLog()
     {
-        await StartAsync();
+        await MigratedAsync();
         var logged = HubModules.BackupTables(All).Logged;
         await using (var seed = HubDb.Open(_db, false))
         {
@@ -130,7 +131,7 @@ public sealed class RollbackSchemaTests : IDisposable
             Assert.Equal(after, change["After"]);
         }
 
-        await StartAsync();
+        await StartAsync(_db);
         var tables = HubModules.BackupTables(All);
         var backup = await HubBackup.CreateAsync(_db, Path.Combine(_root, "backup"), tables.Logged, tables.Required,
             TimeProvider.System, Ct);
@@ -158,39 +159,10 @@ public sealed class RollbackSchemaTests : IDisposable
     public async Task RolledBackBuild_WritesIntoATableANewerBuildWidened_ItsBackupVerifies(string? drift,
         string? notLogged, long? failing)
     {
-        await StartAsync();
-        var logged = HubModules.BackupTables(All).Logged;
-        var taskEntity = logged.Single(x => string.Equals(x.Value, "ubt_Task", StringComparison.Ordinal)).Key;
-        await using (var seed = HubDb.Open(_db, false))
-        {
-            await MigrationLogTests.SeedAsync(seed, logged);
-        }
-
-        List<Column> mine;
-        using (var ubt = HubModules.Contexts(All)[0].Model())
-        {
-            mine = Tables(Assert.IsType<UbtDbContext>(ubt).Model)["ubt_Task"];
-        }
-
-        List<Column> newer = [.. mine, new("Extra", "TEXT", true), new("Level", "INTEGER", false)];
-
+        await DbTemplates.CopyToAsync(_db.Path, nameof(RolledBackAsync), RolledBackAsync);
+        var (mine, taskEntity) = TaskTable();
         await using (var c = HubDb.Open(_db, false))
         {
-            // the newer build: its migration, its start's schema row for the task, its write of a newer column
-            await ExecAsync(c, "ALTER TABLE ubt_Task ADD COLUMN \"Extra\" TEXT NULL");
-            await ExecAsync(c, "ALTER TABLE ubt_Task ADD COLUMN \"Level\" INTEGER NOT NULL DEFAULT 3");
-            await LogAsync(c, taskEntity, 1, LogSchemaSync.Op, newer);
-            await ExecAsync(c, "UPDATE ubt_Task SET Extra = 'newer', Level = 4, Revision = Revision + 1 WHERE Id = 1");
-            await LogAsync(c, taskEntity, 1, "update", newer);
-        }
-
-        // after the rollback: this build's update leaves the newer columns and its insert leaves their defaults
-        await StartAsync();
-        await using (var c = HubDb.Open(_db, false))
-        {
-            await ExecAsync(c,
-                "UPDATE ubt_Task SET Title = 'updated after the rollback', Revision = Revision + 1 WHERE Id = 1");
-            await LogAsync(c, taskEntity, 1, "update", mine);
             var task = Assert.Single(await SelectAsync(c, "ubt_Task", mine, ("Id", 1L)));
             var row = mine.ToDictionary(x => x.Name, x => x.Nullable ? null : task[x.Name], StringComparer.Ordinal);
             row["Id"] = 2L;
@@ -218,6 +190,47 @@ public sealed class RollbackSchemaTests : IDisposable
         // the restore test and the preflight verb check a copy the same way
         var tables = HubModules.BackupTables(All);
         Assert.Equal(expected, await HubBackup.VerifyCopyAsync(_db, tables.Logged, tables.Required, tables.Mapped, Ct));
+    }
+
+    /// <summary>The task table of this build, and the entity its log rows name.</summary>
+    private static (List<Column> Columns, string Entity) TaskTable()
+    {
+        using var ubt = HubModules.Contexts(All)[0].Model();
+        return (Tables(Assert.IsType<UbtDbContext>(ubt).Model)["ubt_Task"],
+            HubModules.BackupTables(All).Logged
+                .Single(x => string.Equals(x.Value, "ubt_Task", StringComparison.Ordinal)).Key);
+    }
+
+    /// <summary>A database a newer build widened and wrote, back on this build, which updated the seeded row.</summary>
+    private static async Task RolledBackAsync(HubDbOptions db)
+    {
+        await StartAsync(db);
+        await using (var seed = HubDb.Open(db, false))
+        {
+            await MigrationLogTests.SeedAsync(seed, HubModules.BackupTables(All).Logged);
+        }
+
+        var (mine, taskEntity) = TaskTable();
+        List<Column> newer = [.. mine, new("Extra", "TEXT", true), new("Level", "INTEGER", false)];
+
+        await using (var c = HubDb.Open(db, false))
+        {
+            // the newer build: its migration, its start's schema row for the task, its write of a newer column
+            await ExecAsync(c, "ALTER TABLE ubt_Task ADD COLUMN \"Extra\" TEXT NULL");
+            await ExecAsync(c, "ALTER TABLE ubt_Task ADD COLUMN \"Level\" INTEGER NOT NULL DEFAULT 3");
+            await LogAsync(c, taskEntity, 1, LogSchemaSync.Op, newer);
+            await ExecAsync(c, "UPDATE ubt_Task SET Extra = 'newer', Level = 4, Revision = Revision + 1 WHERE Id = 1");
+            await LogAsync(c, taskEntity, 1, "update", newer);
+        }
+
+        // after the rollback: this build's update leaves the newer columns and its insert leaves their defaults
+        await StartAsync(db);
+        await using (var c = HubDb.Open(db, false))
+        {
+            await ExecAsync(c,
+                "UPDATE ubt_Task SET Title = 'updated after the rollback', Revision = Revision + 1 WHERE Id = 1");
+            await LogAsync(c, taskEntity, 1, "update", mine);
+        }
     }
 
     /// <summary>
@@ -302,9 +315,15 @@ public sealed class RollbackSchemaTests : IDisposable
         await cmd.ExecuteNonQueryAsync(Ct);
     }
 
-    private Task StartAsync()
+    /// <summary>The database this build migrated: a copy of the run's template.</summary>
+    private Task MigratedAsync()
     {
-        return new HubMigration(_db, All).StartingAsync(Ct);
+        return DbTemplates.CopyToAsync(_db.Path, All, StartAsync);
+    }
+
+    private static Task StartAsync(HubDbOptions db)
+    {
+        return new HubMigration(db, All).StartingAsync(Ct);
     }
 
     /// <summary>By context name, oldest first, read from the <c>[Migration]</c> classes as EF finds them.</summary>

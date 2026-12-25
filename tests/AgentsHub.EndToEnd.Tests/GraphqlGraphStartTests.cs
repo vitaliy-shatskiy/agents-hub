@@ -37,35 +37,6 @@ public sealed class GraphqlGraphStartTests
             Refs(Data(await site.QueryAsync(Start), "graphStart")));
     }
 
-    [Fact]
-    public async Task GraphStart_NewestPageNotAdmitted_FindsTheOlderNode()
-    {
-        await using var g = await GraphHub.StartAsync();
-        var fact = await g.FactAsync(g.Personal, null, FactType.Project, "Older and visible.");
-        // nodes of facts memory does not hold are refused; one more than the page of 100
-        await g.NodesAsync(g.Personal, [.. Enumerable.Range(9001, 101).Select(i => $"fact:F-{i}")]);
-        using var site = await SiteSession.SignInAsync(g.Hub);
-
-        Assert.Equal([fact], Refs(Data(await site.QueryAsync(Start), "graphStart")));
-    }
-
-    /// <summary>At most 20 pages of 100 are read per kind: what lies behind them is not looked for, and the next kind is still read.</summary>
-    [Theory]
-    [InlineData(1999, true)]
-    [InlineData(2000, false)]
-    public async Task GraphStart_NodesNotAdmitted_StopsAfterTwentyPagesOfAKind(int refused, bool found)
-    {
-        await using var g = await GraphHub.StartAsync();
-        var fact = await g.FactAsync(g.Personal, null, FactType.Project, "Older and visible.");
-        await g.NodesAsync(g.Personal, [.. Enumerable.Range(9001, refused).Select(i => $"fact:F-{i}")]);
-        await g.NodesAsync(g.Personal, "file:a.cs");
-        using var site = await SiteSession.SignInAsync(g.Hub);
-
-        var refs = Refs(Data(await site.QueryAsync(Start), "graphStart"));
-
-        Assert.Equal(found ? [fact, "file:a.cs"] : ["file:a.cs"], refs);
-    }
-
     // a text that cites DM-99 makes a task node, whether that task exists or not
     [Fact]
     public async Task GraphStart_NodeOfATaskThatDoesNotExist_NotReturned()

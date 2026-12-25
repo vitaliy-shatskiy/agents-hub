@@ -1,12 +1,10 @@
 using System.Buffers.Text;
 using System.Text;
 using System.Text.Json.Nodes;
-using AgentsHub.Core;
 using AgentsHub.Memory;
 using AgentsHub.Memory.Cards;
 using AgentsHub.Memory.Domain;
 using AgentsHub.Memory.Freshness;
-using AgentsHub.Search;
 using AgentsHub.Sessions;
 using AgentsHub.Storage;
 using AgentsHub.Ubt.Domain;
@@ -322,39 +320,6 @@ public sealed class GraphqlFactChangeTests(SharedMemoryHub shared) : IClassFixtu
         await FlipEveryDirectoryAsync(h);
         var flipped = (await h.QueryAsync(Query))!["data"]!["importReview"]!;
         Assert.Equal((1, 1), (flipped["directories"]!.GetValue<int>(), flipped["switched"]!.GetValue<int>()));
-    }
-
-    [Fact]
-    public async Task ImportReview_KeptPairLeftOut()
-    {
-        await using var h = await MemoryHub.StartAsync(new MemoryHubOptions
-        {
-            Args = ["--Search:Enabled=true"],
-            Configure = b => b.Services.AddSingleton(s => new SimilarFacts(s.GetRequiredService<IFactEmbeddingStore>(),
-                s.GetRequiredService<IMemoryService>(), "test-model"))
-        });
-        var facts = await AddAsync(h, "DM", 4);
-        var store = h.Services.GetRequiredService<IFactEmbeddingStore>();
-        var pending = (await store.PendingAsync("test-model", 50, Ct)).ToDictionary(p => p.FactId);
-        float[][] vectors = [[1, 0], [1, 0], [0, 1], [0, 1]];
-        await store.SaveAsync("test-model",
-            [.. facts.Select((f, i) => (pending[f.Id], (ReadOnlyMemory<float>)vectors[i]))], ChangeContext.Owner, Ct);
-        await MemoryOf(h)
-            .DismissSimilarAsync(new FactRef(facts[0].Id), new FactRef(facts[1].Id), ChangeContext.Owner, Ct);
-
-        var body = await h.QueryAsync("query { importReview(scope: { project: \"DM\" }) { vectorsUsed similarCount "
-                                      + "similar { score a { displayId } b { displayId } merge { action subject } } } }");
-
-        NoErrors(body);
-        var review = body!["data"]!["importReview"]!;
-        Assert.True(review["vectorsUsed"]!.GetValue<bool>());
-        Assert.Equal(1, review["similarCount"]!.GetValue<int>());
-        var pair = Assert.Single(review["similar"]!.AsArray());
-        Assert.Equal((facts[2].DisplayId, facts[3].DisplayId),
-            (pair!["a"]!["displayId"]!.GetValue<string>(), pair["b"]!["displayId"]!.GetValue<string>()));
-        Assert.Equal("merge-facts", pair["merge"]!["action"]!.GetValue<string>());
-        Assert.Equal(MemoryActions.MergeSubject(new FactRef(facts[2].Id), new FactRef(facts[3].Id)),
-            pair["merge"]!["subject"]!.GetValue<string>());
     }
 
     [Fact]

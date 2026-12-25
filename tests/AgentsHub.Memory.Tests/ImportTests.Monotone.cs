@@ -17,7 +17,7 @@ public abstract partial class ImportTests
         Directory.CreateDirectory(Path.Combine(org, "sub"));
         File.WriteAllText(Path.Combine(org, "sub", "delta.md"), CardText("delta", "Delta is a card."));
         File.WriteAllText(Path.Combine(org, "sub", "INDEX.md"), index);
-        Junction(Path.Combine(Personal, "shelf"), org);
+        TestLinks.Junction(Path.Combine(Personal, "shelf"), org);
         IReadOnlyList<MemoryRoot> all = [new(Personal, "Personal", "AA"), new(org, "Acme", null)];
         return (all, new MemoryImportOptions([all[0]], false) { Configured = all }, org);
     }
@@ -112,7 +112,7 @@ public abstract partial class ImportTests
             File.WriteAllText(Path.Combine(Work, "MEMORY.md"),
                 "# Notes on the client payroll\n\n- [VPN](vpn.md) - the tunnel\n");
             var alias = Path.Combine(_tree, "alias");
-            Junction(alias, Work);
+            TestLinks.Junction(alias, Work);
             IReadOnlyList<MemoryRoot> all = [new(alias, "Personal", null), new(Work, "Acme", "WW")];
             var partial = new MemoryImportOptions([all[0]], false) { Configured = all };
 
@@ -209,7 +209,7 @@ public abstract partial class ImportTests
             await StartAsync();
             var org = Directory.CreateDirectory(Path.Combine(_tree, "org", "memory")).FullName;
             File.WriteAllText(Path.Combine(org, "x.md"), CardText("x", "X is a card."));
-            Junction(Path.Combine(Personal, "shelf"), org);
+            TestLinks.Junction(Path.Combine(Personal, "shelf"), org);
             File.AppendAllText(Path.Combine(Personal, "MEMORY.md"), "- [X again](./shelf/x.md) - dot slash\n");
             IReadOnlyList<MemoryRoot> all = [new(Personal, "Personal", "AA"), new(org, "Acme", null)];
 
@@ -263,7 +263,7 @@ public abstract partial class ImportTests
             var acme = Directory.CreateDirectory(Path.Combine(_tree, "acme", "memory")).FullName;
             var glob = Directory.CreateDirectory(Path.Combine(_tree, "glob", "memory")).FullName;
             File.WriteAllText(Path.Combine(acme, "x.md"), CardText("x", "X is a card of the first employer."));
-            Junction(Path.Combine(glob, "shelf"), acme);
+            TestLinks.Junction(Path.Combine(glob, "shelf"), acme);
             IReadOnlyList<MemoryRoot> all = [new(acme, "Acme", null), new(glob, "Globex", null)];
 
             await Importer().ImportAsync(Only(all), ChangeContext.Owner, None);
@@ -287,7 +287,7 @@ public abstract partial class ImportTests
             var acme = Directory.CreateDirectory(Path.Combine(_tree, "acme", "memory")).FullName;
             File.WriteAllText(Path.Combine(acme, "y.md"),
                 CardText("y", "Y quarrymarker is a card that mentions Initech."));
-            Junction(Path.Combine(Personal, "shelf"), acme);
+            TestLinks.Junction(Path.Combine(Personal, "shelf"), acme);
             IReadOnlyList<MemoryRoot> all = [new(Personal, "Personal", "AA"), new(acme, "Acme", null)];
 
             await Importer().ImportAsync(Only(all), ChangeContext.Owner, None);
@@ -311,7 +311,7 @@ public abstract partial class ImportTests
             await _ubt.CreateOrgAsync("Globex", DataClass.Work, ChangeContext.Owner, None);
             File.WriteAllText(Path.Combine(Work, "MEMORY.md"), "# Notes\n\n- [VPN](vpn.md) - the tunnel\n");
             var alias = Path.Combine(_tree, "alias");
-            Junction(alias, Work);
+            TestLinks.Junction(alias, Work);
             IReadOnlyList<MemoryRoot> all = [new(Work, "Acme", "WW"), new(alias, "Globex", null)];
             await Importer().ImportAsync(Only(all), ChangeContext.Owner, None);
             Assert.All(await LinesOfAsync(false), l => Assert.Equal(_work, l.OrgId));

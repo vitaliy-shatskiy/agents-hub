@@ -1,4 +1,3 @@
-using AgentsHub.Formats;
 using AgentsHub.Memory.Persistence;
 using AgentsHub.Ubt.Domain;
 using Microsoft.EntityFrameworkCore;
@@ -22,26 +21,17 @@ public sealed partial class FactPushService
         var candidates = await CandidatesAsync(order, allowed, MaxPackFacts, id => anchors[id], ct)
             .ConfigureAwait(false);
 
-        var f = PackRows(candidates, classOf, chars);
-        var text = PackText(f);
-        while (f.Chosen.Count > 0 && text.Length > chars)
-        {
-            var last = f.Chosen[^1].Fact.DisplayId;
-            f.Rows.RemoveAt(f.Rows.Count - 1);
-            f.Chosen.RemoveAt(f.Chosen.Count - 1);
-            f.Cut.Remove(last);
-            f.Left.Insert(0, last);
-            text = PackText(f);
-        }
-
-        var facts = f.Chosen
+        var pack = PackTable.Of(
+            [.. candidates.Select(x => new PackRow(x.Fact.DisplayId, classOf[x.Fact.OrgId], x.Text, x.Why, x.Cut))], chars);
+        var chosen = pack.Kept.Select(i => candidates[i]).ToList();
+        var facts = chosen
             .Select(x => new PackedFact(x.Fact.Id, x.Fact.DisplayId, classOf[x.Fact.OrgId], x.Anchor)).ToList();
-        var pushId = query.SessionKey is { } session && f.Chosen.Count > 0
+        var pushId = query.SessionKey is { } session && chosen.Count > 0
             ? Hold(session, 0, epoch,
-                [.. f.Chosen.Select(x => (x.Fact.Id, x.Anchor, f.Cut.Contains(x.Fact.DisplayId), x.Check))], [],
-                text.Length, false, true)
+                [.. chosen.Select(x => (x.Fact.Id, x.Anchor, pack.Cut.Contains(x.Fact.DisplayId), x.Check))], [],
+                pack.Text.Length, false, true)
             : 0;
-        return new PackResult(text, facts, f.Truncated) { PushId = pushId };
+        return new PackResult(pack.Text, facts, pack.Truncated) { PushId = pushId };
     }
 
     private async Task<(Dictionary<long, string> ClassOf, HashSet<long>? Allowed)> PackScopeAsync(string? wanted,
@@ -102,38 +92,5 @@ public sealed partial class FactPushService
         {
             order.AddRange(hits.Where(h => !already.Contains(h.Id) && anchors.TryAdd(h.Id, anchor(h.Id))));
         }
-    }
-
-    private static Filled PackRows(List<Candidate> candidates, Dictionary<long, string> classOf, int chars)
-    {
-        var f = new Filled();
-        foreach (var x in candidates)
-        {
-            IReadOnlyList<object?> row = [x.Fact.DisplayId, classOf[x.Fact.OrgId], x.Text, x.Why];
-            var rowCut = x.Cut;
-            if (Toon.Table(FactsTable, PackFields, [.. f.Rows, row]).Length > chars && x.Why is not null)
-            {
-                row = [x.Fact.DisplayId, classOf[x.Fact.OrgId], x.Text, null];
-                rowCut = true;
-            }
-
-            if (Toon.Table(FactsTable, PackFields, [.. f.Rows, row]).Length > chars)
-            {
-                f.Left.Add(x.Fact.DisplayId);
-                continue;
-            }
-
-            f.Rows.Add(row);
-            f.Chosen.Add(x);
-            if (rowCut)
-                f.Cut.Add(x.Fact.DisplayId);
-        }
-
-        return f;
-    }
-
-    private static string PackText(Filled f)
-    {
-        return f.Chosen.Count == 0 ? "" : Toon.Table(FactsTable, PackFields, f.Rows) + Note(f.Cut, f.Left);
     }
 }

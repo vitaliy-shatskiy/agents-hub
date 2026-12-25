@@ -24,8 +24,8 @@ public abstract partial class ImportTests
             File.WriteAllText(Path.Combine(org, "sub", "delta.md"),
                 CardText("delta", "Delta is listed by its folder's index."));
             File.WriteAllText(Path.Combine(org, "sub", "INDEX.md"), "- [Delta](delta.md) — the folder's card\n");
-            Junction(Path.Combine(Work, "org"), org);
-            Junction(Path.Combine(Personal, "org"), org);
+            TestLinks.Junction(Path.Combine(Work, "org"), org);
+            TestLinks.Junction(Path.Combine(Personal, "org"), org);
             File.WriteAllText(Path.Combine(Work, "MEMORY.md"), "- [Alpha](org/alpha.md) — a\n");
             File.AppendAllText(Path.Combine(Personal, "MEMORY.md"), "- [Beta](org/beta.md) — b\n");
             IReadOnlyList<MemoryRoot> roots =

@@ -29,6 +29,7 @@
     <ItemGroup>
         <!-- compiled in: TestSupport would bring the core and EF, which these client tests do not need -->
         <Compile Include="..\AgentsHub.TestSupport\TempDirs.cs" Link="TempDirs.cs"/>
+        <Compile Include="..\AgentsHub.TestSupport\TestLinks.cs" Link="TestLinks.cs"/>
         <Compile Include="..\AgentsHub.TestSupport\FakeClockDrive.cs" Link="FakeClockDrive.cs"/>
         <Compile Include="..\AgentsHub.TestSupport\CountingClock.cs" Link="CountingClock.cs"/>
         <!-- the one isolated git start for tests: no machine config, no hooks -->

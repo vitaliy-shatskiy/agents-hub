@@ -1,10 +1,14 @@
+using System.CommandLine.Parsing;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using AgentsHub.Cli;
+using AgentsHub.Contracts.Security;
+using AgentsHub.Hooks;
 
 namespace AgentsHub.EndToEnd.Tests;
 
-/// <summary>Runs the built <c>aghub</c> executable windowless and collects its exit code and output.</summary>
+/// <summary>Runs <c>aghub</c>, its code in this process or the built executable windowless, and collects its exit code and output.</summary>
 public static class AghubRunner
 {
     /// <summary><c>aghub.exe</c> in the CLI project's output for this test build's configuration.</summary>
@@ -32,6 +36,34 @@ public static class AghubRunner
         info.Environment.Remove("AGHUB_QUEUE_DIR");
         info.Environment.Remove("CLAUDE_CONFIG_DIR");
         return info;
+    }
+
+    /// <summary>
+    ///     The run <paramref name="info" /> describes, by the CLI's own code in this process: the same arguments,
+    ///     environment and pipe, without a process start. What only the executable shows (its start, its streams, its token)
+    ///     is tested through <see cref="RunAsync" />.
+    /// </summary>
+    public static async Task<(int Exit, string Out, string Error)> RunHereAsync(ProcessStartInfo info)
+    {
+        if (!OperatingSystem.IsWindows())
+            throw new PlatformNotSupportedException("aghub reaches the hub over a Windows named pipe");
+        string[] args = info.ArgumentList.Count > 0
+            ? [.. info.ArgumentList]
+            : [.. CommandLineParser.SplitCommandLine(info.Arguments)];
+        await using var output = new StringWriter { NewLine = "\n" };
+        await using var error = new StringWriter { NewLine = "\n" };
+        var pipeName = HubClient.PipeName(Variable);
+        using var hub = new HubClient(pipeName, new WindowsTransportSecurity(pipeName: pipeName), error);
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(TestContext.Current.CancellationToken);
+        timeout.CancelAfter(TestTimeouts.ProcessHang);
+        var exit = await Aghub.RunAsync(args,
+            new CliHost(output, error, Variable, Environment.CurrentDirectory, hub.Invoker), timeout.Token);
+        return (exit, output.ToString(), error.ToString());
+
+        string? Variable(string name)
+        {
+            return info.Environment.TryGetValue(name, out var value) ? value : null;
+        }
     }
 
     /// <summary>

@@ -259,14 +259,11 @@ public sealed class MemoryQueries
         var pairs = similar is null
             ? new SimilarReport([], false)
             : await similar.PairsAsync(resolved.Scope, ct).ConfigureAwait(false);
-        var candidates = pairs.Pairs.Select(p => (p.FactA, p.FactB, p.Score)).ToList();
-        var kept = new HashSet<(long, long)>();
-        foreach (var chunk in candidates.Chunk(500))
-            foreach (var (a, b) in await memory.DismissedPairsAsync([.. chunk.Select(c => (c.FactA, c.FactB))], ct)
-                         .ConfigureAwait(false))
-                kept.Add((Math.Min(a, b), Math.Max(a, b)));
-        var offered = candidates.Where(c => !kept.Contains((Math.Min(c.FactA, c.FactB), Math.Max(c.FactA, c.FactB))))
-            .ToList();
+        var kept = new List<(long A, long B)>();
+        foreach (var chunk in pairs.Pairs.Chunk(500))
+            kept.AddRange(await memory.DismissedPairsAsync([.. chunk.Select(p => (p.FactA, p.FactB))], ct)
+                .ConfigureAwait(false));
+        var offered = pairs.Without(kept).Pairs;
         var shown = offered.Take(MaxSimilar).ToList();
         var loaded = await rows
             .LoadAsync(

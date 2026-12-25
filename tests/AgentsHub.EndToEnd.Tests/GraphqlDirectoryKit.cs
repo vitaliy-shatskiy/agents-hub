@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Net.WebSockets;
 using System.Reflection;
 using System.Text;
@@ -156,20 +155,6 @@ internal static class GraphqlDirectoryKit
             return done(last);
         }, "a read in the awaited state", TestTimeouts.Hang, Ct);
         return last;
-    }
-
-    internal static void Junction(string link, string target)
-    {
-        var start = new ProcessStartInfo("cmd.exe")
-        {
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
-        };
-        foreach (var a in new[] { "/c", "mklink", "/J", link, target })
-            start.ArgumentList.Add(a);
-        using var p = Process.Start(start)!;
-        p.WaitForExit();
-        if (p.ExitCode != 0)
-            throw new InvalidOperationException($"mklink /J failed: {p.StandardError.ReadToEnd()}");
     }
 
     internal static async Task<(long Org, long Project)> ProjectAsync(MemoryHub h, string key)

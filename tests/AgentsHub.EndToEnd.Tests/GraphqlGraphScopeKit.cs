@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using System.Text.Json.Nodes;
 using AgentsHub.Core;
 using AgentsHub.Graph;
@@ -268,20 +267,6 @@ internal static class GraphqlGraphScopeKit
         return string.Join(' ', slugs.SelectMany(slug => new[]
                 { nodes.Contains(s.Card(slug)) ? slug : null, edges.Contains("doc:" + slug) ? slug + "-edge" : null })
             .OfType<string>());
-    }
-
-    internal static void Junction(string link, string target)
-    {
-        var start = new ProcessStartInfo("cmd.exe")
-        {
-            UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true, RedirectStandardError = true
-        };
-        foreach (var a in new[] { "/c", "mklink", "/J", link, target })
-            start.ArgumentList.Add(a);
-        using var p = Process.Start(start)!;
-        p.WaitForExit();
-        if (p.ExitCode != 0)
-            throw new InvalidOperationException($"mklink /J failed: {p.StandardError.ReadToEnd()}");
     }
 
     /// <summary>

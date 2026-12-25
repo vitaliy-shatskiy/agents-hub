@@ -17,8 +17,8 @@ public abstract partial class ImportTests
         var glob = Directory.CreateDirectory(Path.Combine(_tree, "glob", "memory")).FullName;
         File.WriteAllText(Path.Combine(acme, "a.md"), CardText("a", "A is a card of the first employer."));
         File.WriteAllText(Path.Combine(glob, "b.md"), CardText("b", "B is a card of the second employer."));
-        Junction(Path.Combine(Personal, "shelfa"), acme);
-        Junction(Path.Combine(Personal, "shelfb"), glob);
+        TestLinks.Junction(Path.Combine(Personal, "shelfa"), acme);
+        TestLinks.Junction(Path.Combine(Personal, "shelfb"), glob);
         File.WriteAllText(Path.Combine(Personal, "MEMORY.md"), memory);
         if (nested is not null)
         {

@@ -57,11 +57,27 @@ public sealed class GitTestContainer : IDisposable
         }
     }
 
+    private static readonly string Scratch =
+        Path.Combine(Path.GetTempPath(), $"aghub-git-scratch-{Environment.ProcessId}");
+
+    private static readonly Lazy<GitProcess> OfTheRun = new(() => Process(GitOnPath.Value, Scratch));
+
     public static string Name { get; } = Prefix + Environment.ProcessId.ToString(CultureInfo.InvariantCulture);
+
+    /// <summary>
+    ///     The run's one git, its start-up checks done once: for a test that only asks git, never one of the scratch folder,
+    ///     the start or the time limit.
+    /// </summary>
+    internal static async Task<GitProcess> StartedAsync(CancellationToken ct)
+    {
+        Assert.Null(await OfTheRun.Value.StartAsync(ct));
+        return OfTheRun.Value;
+    }
 
     public void Dispose()
     {
         Remove(Name);
+        TempDirs.DeleteTree(Scratch);
     }
 
     public static GitProcess Process(string? git, string? scratchRoot, TimeSpan? timeout = null)
