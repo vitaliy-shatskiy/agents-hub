@@ -1118,8 +1118,9 @@ public sealed class PushTests : IAsyncDisposable
         Assert.Equal((0, 0, 0), await RecordedAsync("s1"));
     }
 
+    // the seam: the query's budget and the stored facts reach the table; the cut itself: PackTableTests
     [Fact]
-    public async Task Pack_Budget_TextNeverLonger_NoteNamesWhatWasLeftOut()
+    public async Task Pack_Budget_ReachesTheTable()
     {
         var push = await StartAsync();
         var file = Path.Combine(_home, "valve.cs");
@@ -1131,15 +1132,13 @@ public sealed class PushTests : IAsyncDisposable
         var whole = await push.PackAsync(Pack(_home, [file], budget: FactPushService.MaxPackChars), None);
         Assert.Equal(12, whole.Facts.Count);
         Assert.False(whole.Truncated);
-        // every budget short of the whole pack, so some budget lands just past a table and short of its note
-        for (var budget = 40; budget < whole.Text.Length; budget += 9)
-        {
-            var r = await push.PackAsync(Pack(_home, [file], budget: budget), None);
-            Assert.InRange(r.Text.Length, 0, budget);
-            Assert.True(r.Truncated);
-            if (r.Facts.Count > 0)
-                Assert.Contains("aghub fact show <id>", r.Text, StringComparison.Ordinal);
-        }
+
+        var cut = await push.PackAsync(Pack(_home, [file], budget: 600), None);
+
+        Assert.InRange(cut.Text.Length, 1, 600);
+        Assert.True(cut.Truncated);
+        Assert.InRange(cut.Facts.Count, 1, 11);
+        Assert.Contains($"more: {facts[cut.Facts.Count].DisplayId}", cut.Text, StringComparison.Ordinal);
     }
 
     [Fact]

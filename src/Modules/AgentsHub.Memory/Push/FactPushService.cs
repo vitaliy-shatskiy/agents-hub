@@ -73,7 +73,7 @@ public sealed partial class FactPushService(
     private const string Ellipsis = "…";
     private const string Show = " - aghub fact show <id>";
 
-    private const string FactsTable = "facts";
+    internal const string FactsTable = "facts";
 
     /// <summary>A pack's budget when none is given, and the most it may take, in characters.</summary>
     public const int PackChars = 2000, MaxPackChars = 20000;
@@ -96,7 +96,6 @@ public sealed partial class FactPushService(
     private static readonly string[] Walk = [EdgeKinds.Cites, EdgeKinds.Holds, EdgeKinds.LinksTo];
     private static readonly char[] Punctuation = [.. ".,;:!?\"'()[]{}<>«»“”‘’`".ToCharArray()];
 
-    private static readonly string[] PackFields = ["id", "class", "text", "why"];
 
     private readonly PushBudget _budget = budget ?? PushBudget.Default;
     private readonly Dictionary<long, HeldPush> _held = [];
@@ -311,7 +310,7 @@ public sealed partial class FactPushService(
     ///     The line after the table: the rows that lost text (<c>cut</c>) and up to <see cref="MoreIds" /> facts left out
     ///     (<c>more</c>), ending with the command that prints a fact whole; empty when there is neither.
     /// </summary>
-    private static string Note(IReadOnlyList<string> cut, IReadOnlyList<string> left)
+    internal static string Note(IReadOnlyList<string> cut, IReadOnlyList<string> left)
     {
         if (cut.Count == 0 && left.Count == 0)
             return "";

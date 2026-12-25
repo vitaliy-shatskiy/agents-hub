@@ -339,9 +339,13 @@ public sealed class DefaultChecksTests : IDisposable
     {
         await using var h = await MemoryTestHost.CreateAsync(checks: Registry(), defaults: Defaults());
         var a = Touch("a.md");
-        for (var i = 0; i < 1001; i++)
-            await h.Memory.AddFactAsync(h.Fact($"Note {i} is in `{a}`."), ChangeContext.Owner,
-                TestContext.Current.CancellationToken);
+        await h.Memory.AddFactAsync(h.Fact($"The note is in `{a}`."), ChangeContext.Owner,
+            TestContext.Current.CancellationToken);
+        // 1,000 more rows of that fact: one over two batches of 500
+        var columns = await h.TextAsync(
+            "SELECT group_concat('\"' || name || '\"') FROM pragma_table_info('mem_Fact') WHERE name <> 'Id'");
+        await h.ExecAsync($"INSERT INTO mem_Fact ({columns}) WITH RECURSIVE n(i) AS "
+                          + $"(SELECT 1 UNION ALL SELECT i + 1 FROM n WHERE i < 1000) SELECT {columns} FROM mem_Fact, n");
         await h.ExecAsync("UPDATE mem_Fact SET CheckId = NULL, CheckArgs = NULL");
 
         var done = await h.Memory.BackfillChecksAsync(true,
