@@ -43,7 +43,7 @@ public sealed class CommitLinesTests : IDisposable
         var commits = await new SourceHistory(_git) { TreeLines = cap }.CommitDaysAsync(_repo, Since, [_repo], Ct);
 
         Assert.Equal(((string?)null, cut, false), (commits.Problem, commits.TreeCut, commits.Cut));
-        Assert.Equal(["src/a.cs", "src/b.cs", "src/c.cs"], commits.Files.Select(f => f.Path));
+        Assert.Equal(["src/a.cs", "src/b.cs", "src/c.cs"], commits.Files.Select(f => f.Path), StringComparer.Ordinal);
     }
 
     [Theory]

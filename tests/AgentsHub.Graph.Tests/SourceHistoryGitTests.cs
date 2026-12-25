@@ -38,7 +38,8 @@ public sealed class SourceHistoryGitTests(SourceHistoryGitWorld world) : IClassF
 
         Assert.Null(change.Problem);
         var recorded = RecordedChange.Git("").Answers;
-        Assert.Equal(["config", "log", "rev-list", "diff", "cat-file", "diff --no-index"], git.Heard.Keys);
+        Assert.Equal(["config", "log", "rev-list", "diff", "cat-file", "diff --no-index"], git.Heard.Keys,
+            StringComparer.Ordinal);
         Assert.All(git.Heard.Where(h => h.Key is not "diff --no-index"),
             h => Assert.Equal((recorded[h.Key].Code, recorded[h.Key].Output), (h.Value.Code, h.Value.Output)));
         // the header of the copies' diff names the scratch folder
@@ -140,7 +141,7 @@ public sealed class SourceHistoryGitTests(SourceHistoryGitWorld world) : IClassF
 
         Assert.Equal((0, 0), (config.Code, named.Code));
         Assert.All(SourceHistoryGitWorld.Protocols, // control: the repository allows every one
-            p => Assert.Contains($"local\tprotocol.{p}.allow=always", config.Lines));
+            p => Assert.Contains($"local\tprotocol.{p}.allow=always", config.Lines, StringComparer.Ordinal));
         Assert.All(config.Lines, l => Assert.Matches("^(local|command)\t", l));
         // the last value of a setting is the one git uses
         var last = config.Lines.Select(l => l[(l.IndexOf('\t', StringComparison.Ordinal) + 1)..].Split('=', 2))
@@ -150,7 +151,7 @@ public sealed class SourceHistoryGitTests(SourceHistoryGitWorld world) : IClassF
         var hooks = Path.GetFullPath(last["core.hookspath"]);
         Assert.Equal((world.ScratchRoot, false), (Path.GetDirectoryName(hooks), Directory.Exists(hooks)));
         var next = await git.RunLinesAsync(world.Repo, ["config", "--get", "core.hooksPath"], 10, 500, Ct);
-        Assert.NotEqual(hooks, Path.GetFullPath(Assert.Single(next.Lines))); // a folder of each call's own
+        Assert.NotEqual(hooks, Path.GetFullPath(Assert.Single(next.Lines)), StringComparer.Ordinal); // a folder of each call's own
         Assert.Equal(Path.Combine(world.Repo, ".git"), Path.GetFullPath(Assert.Single(named.Lines)));
         Assert.NotEqual(0, remote.Code);
         Assert.Contains("transport 'hubtest' not allowed", remote.Error, StringComparison.Ordinal);

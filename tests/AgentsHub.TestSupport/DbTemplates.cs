@@ -9,7 +9,7 @@ namespace AgentsHub.TestSupport;
 /// </summary>
 public static class DbTemplates
 {
-    private static readonly ConcurrentDictionary<object, Lazy<Task<string>>> Built = new();
+    private static readonly ConcurrentDictionary<object, Task<string>> Built = new();
     private static readonly ConcurrentQueue<string> Files = new();
 
     static DbTemplates()
@@ -32,14 +32,19 @@ public static class DbTemplates
     public static async Task CopyToAsync(string path, object key, Func<HubDbOptions, Task> build)
     {
         ArgumentNullException.ThrowIfNull(build);
-        var lazy = Built.GetOrAdd(key, _ => new Lazy<Task<string>>(() => BuildAsync(build)));
+        // cold until it won the key: callers at the same moment wait for one build
+        var start = new Task<Task<string>>(() => BuildAsync(build));
+        var mine = start.Unwrap();
+        var built = Built.GetOrAdd(key, mine);
+        if (ReferenceEquals(built, mine))
+            start.Start(TaskScheduler.Default);
         try
         {
-            File.Copy(await lazy.Value, path);
+            File.Copy(await built, path);
         }
-        catch when (lazy.Value.IsFaulted)
+        catch when (built.IsFaulted)
         {
-            Built.TryRemove(new KeyValuePair<object, Lazy<Task<string>>>(key, lazy));
+            Built.TryRemove(new KeyValuePair<object, Task<string>>(key, built));
             throw;
         }
     }
