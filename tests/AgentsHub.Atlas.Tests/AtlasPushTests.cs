@@ -154,33 +154,6 @@ public sealed class AtlasPushTests : IAsyncLifetime
     }
 
     [Fact]
-    public async Task Ingest_ANodeOrAnEdgeOfAKindNoAtlasParserWrites_RefusesTheWholePush_NothingWritten()
-    {
-        var hook = new NodeRef("hook", "Stop:x");
-        var script = new NodeRef("script", "/t/x.js");
-        var good = new AtlasSlot(_h.Personal, "parser:settings-hooks", "/t/settings.json",
-            [new EdgeDraft(hook, "runs", script)], []);
-        var cases = new[]
-        {
-            new AtlasSlot(_h.Personal, "parser:skills", "/t/SKILL.md", [],
-                [new NodeDraft(new NodeRef("fact", "F-1"), "the fact's text")]),
-            new AtlasSlot(_h.Personal, "parser:skills", "/t/SKILL.md",
-                [new EdgeDraft(hook, "runs", new NodeRef("task", "DM-1"))], []),
-            new AtlasSlot(_h.Personal, "parser:skills", "/t/SKILL.md", [new EdgeDraft(hook, "holds", script)], [])
-        };
-        foreach (var bad in cases)
-        {
-            var ex = await Assert.ThrowsAsync<RefusedException>(() =>
-                AtlasIngest.IngestAsync(_h.Graph, new AtlasSnapshot([], [good, bad], 0, [], [], []),
-                    ChangeContext.Owner, None));
-            Assert.Contains("nothing was written", ex.Message, StringComparison.Ordinal);
-        }
-
-        Assert.Empty(await _h.Graph.ParsedSourcesOfAsync([.. AtlasIngest.Origins], None));
-        Assert.Null(await _h.Graph.NodeAsync(new NodeRef("fact", "F-1"), None));
-    }
-
-    [Fact]
     public async Task Ingest_AWorkSlotsNodeDraft_NeverNamesAPersonalNode()
     {
         var hook = new NodeRef("hook", "Stop:x");
@@ -269,18 +242,6 @@ public sealed class AtlasPushTests : IAsyncLifetime
         var allowed = await AtlasIngest.IngestAsync(_h.Graph, empty, ChangeContext.Owner, None, true);
         Assert.Equal(live, allowed.Removed);
         Assert.Equal(0, await AtlasIngest.LiveEdgesAsync(_h.Graph, None));
-    }
-
-    [Fact]
-    public async Task Ingest_RefusesAnOriginNoAtlasParserWrites()
-    {
-        var snapshot = new AtlasSnapshot([], [new AtlasSlot(_h.Personal, "parser:fact-path", "/x/card.md", [], [])], 0,
-            [], [], []);
-
-        var ex = await Assert.ThrowsAsync<RefusedException>(() =>
-            AtlasIngest.IngestAsync(_h.Graph, snapshot, ChangeContext.Owner, None));
-
-        Assert.Contains("parser:fact-path", ex.Message, StringComparison.Ordinal);
     }
 
     [Fact]

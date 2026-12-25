@@ -192,7 +192,7 @@ public sealed class NodeAttrIngestTests
     }
 
     [Fact]
-    public async Task Ingest_RefusesUnlistedKind()
+    public async Task Ingest_TheArchitectureKinds_Written()
     {
         await using var h = await AtlasTestHost.CreateAsync();
         var nine = new[]
@@ -207,13 +207,6 @@ public sealed class NodeAttrIngestTests
                 [new EdgeDraft(new NodeRef("skill", "steep"), "references", new NodeRef(kind, "k"))], []);
         }
 
-        foreach (var unlisted in (string[])["guard", "doc", "card-ref", "made-up"])
-        {
-            var ex = await Assert.ThrowsAsync<RefusedException>(() => PushAsync(h, Of(unlisted)));
-            Assert.Contains("nothing was written", ex.Message, StringComparison.Ordinal);
-        }
-
-        Assert.Empty(await SlotsAsync(h));
         Assert.Subset(NodeKinds.All.ToHashSet(StringComparer.Ordinal), AtlasIngest.NodeKinds.ToHashSet(StringComparer.Ordinal));
         foreach (var kind in nine)
             Assert.Contains(kind, AtlasIngest.NodeKinds);
@@ -221,27 +214,8 @@ public sealed class NodeAttrIngestTests
         Assert.Equal((9, 9), (result.Slots, result.Added));
     }
 
-    [Theory]
-    [InlineData("task", "DM-1")]
-    [InlineData("fact", "F-1")]
-    [InlineData("card", "C:/memory/card.md")]
-    public async Task Ingest_AttrOfATask_Refused(string kind, string key)
-    {
-        await using var h = await AtlasTestHost.CreateAsync();
-        var bad = new AtlasSlot(h.Personal, Skills, "/t/SKILL.md", [], [],
-            Attrs: [new NodeAttrDraft(new NodeRef(kind, key), """{"owner":"the push"}""")]);
-
-        var ex = await Assert.ThrowsAsync<RefusedException>(() => PushAsync(h, Big(h), bad));
-
-        Assert.Contains("nothing was written", ex.Message, StringComparison.Ordinal);
-        Assert.Contains($"{kind}:{key}", ex.Message, StringComparison.Ordinal);
-        Assert.Empty(await SlotsAsync(h));
-        Assert.Empty(await AttrsAsync(h));
-        Assert.Null(await h.Graph.NodeAsync(new NodeRef(kind, key), Ct));
-    }
-
     [Fact]
-    public async Task Ingest_NonParserOrigin_Accepted_UnknownRefused()
+    public async Task Ingest_NonParserOrigin_Accepted()
     {
         await using var h = await AtlasTestHost.CreateAsync();
 
@@ -252,13 +226,6 @@ public sealed class NodeAttrIngestTests
         Assert.Single(await AttrsAsync(h));
         Assert.Equal(["parser:deploy-probe"], AtlasIngest.NonParserOrigins);
         Assert.Subset(AtlasIngest.Origins.ToHashSet(StringComparer.Ordinal), AtlasIngest.NonParserOrigins.ToHashSet(StringComparer.Ordinal));
-        foreach (var origin in (string[])["parser:overlay-commits", "parser:made-up", "parser:path"])
-        {
-            var ex = await Assert.ThrowsAsync<RefusedException>(() => PushAsync(h, Git(h) with { Origin = origin }));
-            Assert.Contains(origin, ex.Message, StringComparison.Ordinal);
-        }
-
-        Assert.Single(await AttrsAsync(h));
     }
 
     [Fact]

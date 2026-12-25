@@ -6,7 +6,18 @@ using AgentsHub.Storage;
 namespace AgentsHub.Search;
 
 /// <summary><c>SkippedVectors</c> counts stored vectors whose length differs from the model's; they are left out.</summary>
-public sealed record SimilarReport(IReadOnlyList<SimilarPair> Pairs, bool VectorsUsed, int SkippedVectors = 0);
+public sealed record SimilarReport(IReadOnlyList<SimilarPair> Pairs, bool VectorsUsed, int SkippedVectors = 0)
+{
+    /// <summary>The report without the pairs the owner keeps apart, named either way round.</summary>
+    public SimilarReport Without(IEnumerable<(long A, long B)> keptApart)
+    {
+        var kept = keptApart.Select(p => (Math.Min(p.A, p.B), Math.Max(p.A, p.B))).ToHashSet();
+        return this with
+        {
+            Pairs = [.. Pairs.Where(p => !kept.Contains((Math.Min(p.FactA, p.FactB), Math.Max(p.FactA, p.FactB))))]
+        };
+    }
+}
 
 /// <summary>
 /// Similar facts (D96): pairs of live facts of one organisation, type and project at or above the cosine threshold, best first.
