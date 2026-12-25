@@ -1,0 +1,8 @@
+<Project>
+    <Import Project="..\Directory.Build.props"/>
+    <PropertyGroup>
+        <!-- a test process ends before profile-guided recompilation pays for its instrumented code: measured on the end-to-end project,
+             547 s of processor time with it, 408 s without -->
+        <TieredPGO>false</TieredPGO>
+    </PropertyGroup>
+</Project>
