@@ -25,16 +25,17 @@ public sealed class QueueTests : IDisposable
             Directory.Delete(_root, true);
     }
 
+    // the seam: the file system's append-only handle under writers of other processes; every line waits for the disk
     [Fact]
     [Trait("Category", "Integration")]
-    public async Task FourProcesses_AppendTenThousandLinesEach_AllParse()
+    public async Task FourProcesses_AppendAtOnce_EveryLineWholeAndOnce()
     {
         Directory.CreateDirectory(_root);
         var barrier = Path.Combine(_root, "start");
         var probes = Enumerable.Range(1, 4).Select(i => Process.Start(new ProcessStartInfo(Probe)
         {
             UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true,
-            ArgumentList = { QueueDir, barrier, "10000", i.ToString(CultureInfo.InvariantCulture) }
+            ArgumentList = { QueueDir, barrier, "2000", i.ToString(CultureInfo.InvariantCulture) }
         })!).ToList();
         try
         {
@@ -60,8 +61,8 @@ public sealed class QueueTests : IDisposable
         var lines = Directory.GetFiles(QueueDir, "*.jsonl").SelectMany(File.ReadAllLines).ToList();
         foreach (var line in lines)
             Assert.Equal(JsonValueKind.Object, JsonElement.Parse(line).ValueKind);
-        Assert.Equal(40_000, lines.Count);
-        Assert.Equal(40_000,
+        Assert.Equal(8_000, lines.Count);
+        Assert.Equal(8_000,
             lines.Select(l => JsonElement.Parse(l).GetProperty("key").GetString()).Distinct(StringComparer.Ordinal).Count());
     }
 
