@@ -195,6 +195,7 @@ public sealed class FingerprintTests : IDisposable
         foreach (var bad in new[] { "-x", "a..b", "a b", "main~1", "x@{0}", "refs/", "" })
             await Assert.ThrowsAsync<ArgumentException>(() => probe.RefExistsAsync(_root, bad, None));
     }
+
     private sealed class Throwing : ICommitProbe
     {
         public Task<bool> ExistsAsync(string repoPath, string hash, CancellationToken ct)

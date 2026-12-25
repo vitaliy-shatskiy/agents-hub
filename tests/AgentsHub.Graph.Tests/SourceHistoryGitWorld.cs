@@ -12,6 +12,9 @@ public sealed class SourceHistoryGitWorld : IDisposable
 
     private readonly string _root = Directory.CreateTempSubdirectory("aghub-history-").FullName;
 
+    /// <summary>A working file of <see cref="Repo" /> no commit holds.</summary>
+    internal const string Untracked = "untracked.md";
+
     /// <summary>What the repository allows git to fetch over; <c>hubtest</c> is a transport git does not know.</summary>
     internal static readonly string[] Protocols =
         ["ext", "fd", "file", "ftp", "ftps", "git", "http", "https", "ssh", "hubtest"];
@@ -76,6 +79,7 @@ public sealed class SourceHistoryGitWorld : IDisposable
         Plain("reset", "-q", "--hard"); // the index and the working files at C
         System.IO.File.WriteAllText(File(Repo, RecordedChange.Path), RecordedChange.WorkingText);
         System.IO.File.WriteAllText(File(Repo, "filter.md"), "line1\nline2\n");
+        System.IO.File.WriteAllText(File(Repo, Untracked), "one\ntwo\n");
         // the working tree's own attributes: git over the working tree calls attr.md binary
         System.IO.File.AppendAllText(File(Repo, ".gitattributes"), "attr.md binary\n");
         System.IO.File.AppendAllText(Path.Combine(Repo, ".git", "config"),

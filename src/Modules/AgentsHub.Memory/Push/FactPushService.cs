@@ -96,7 +96,6 @@ public sealed partial class FactPushService(
     private static readonly string[] Walk = [EdgeKinds.Cites, EdgeKinds.Holds, EdgeKinds.LinksTo];
     private static readonly char[] Punctuation = [.. ".,;:!?\"'()[]{}<>«»“”‘’`".ToCharArray()];
 
-
     private readonly PushBudget _budget = budget ?? PushBudget.Default;
     private readonly Dictionary<long, HeldPush> _held = [];
     private readonly ILogger _log = log ?? NullLogger<FactPushService>.Instance;

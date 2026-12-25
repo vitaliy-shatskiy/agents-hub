@@ -79,7 +79,7 @@ public sealed class SourceHistoryAnswerTests : IDisposable
     [Fact]
     public async Task ChangesSince_FileNotInHead_TheWholeFileIsUncommitted()
     {
-        _git.Answers["cat-file"] = new RecordedAnswer("", 128, "fatal: path 'src/f.cs' does not exist in 'HEAD'\n");
+        _git.Answers["cat-file"] = RecordedChange.NotInHead(RecordedChange.Path);
         _git.Answers["diff --no-index"] = Diff(40);
 
         var change = await AskAsync();
@@ -139,8 +139,8 @@ public sealed class SourceHistoryAnswerTests : IDisposable
     [Theory]
     [InlineData(true, 40, "", EmptyTreeSha1)] // the listed commit's hash tells the object format
     [InlineData(true, 64, "", EmptyTreeSha256)]
-    [InlineData(false, 0, "sha1\n", EmptyTreeSha1)] // no commit listed: git is asked
-    [InlineData(false, 0, "sha256\n", EmptyTreeSha256)]
+    [InlineData(false, 0, RecordedChange.Sha1Format, EmptyTreeSha1)] // no commit listed: git is asked
+    [InlineData(false, 0, RecordedChange.Sha256Format, EmptyTreeSha256)]
     public async Task ChangesSince_NoCommitBeforeSince_DiffedAgainstTheEmptyTree(bool listed, int hashLength,
         string format, string tree)
     {
@@ -195,7 +195,7 @@ public sealed class SourceHistoryAnswerTests : IDisposable
     {
         await File.WriteAllTextAsync(Path.Combine(_repo, ".git", name), "[core]\n\tworktree = C:/elsewhere\n",
             TestContext.Current.CancellationToken);
-        _git.Answers["config"] = new RecordedAnswer("C:/elsewhere\n");
+        _git.Answers[name] = new RecordedAnswer("C:/elsewhere\n");
 
         var change = await AskAsync();
 
@@ -204,8 +204,9 @@ public sealed class SourceHistoryAnswerTests : IDisposable
             change.Problem);
         Assert.Empty(change.Hunks);
         Assert.Empty(change.Uncommitted);
-        var asked = Assert.Single(_git.Asked);
-        Assert.EndsWith(" --get core.worktree", asked, StringComparison.Ordinal);
+        Assert.All(_git.Asked, a => Assert.EndsWith(" --get core.worktree", a, StringComparison.Ordinal));
+        Assert.EndsWith($"--file {Path.Combine(_repo, ".git", name)} --get core.worktree", _git.Asked[^1],
+            StringComparison.Ordinal);
     }
 
     [Fact]

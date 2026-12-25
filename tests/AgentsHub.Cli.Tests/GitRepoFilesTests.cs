@@ -49,35 +49,25 @@ public sealed class GitRepoFilesTests(GitListingWorld world) : IClassFixture<Git
         Assert.Empty(listing.Problems);
     }
 
-    [Fact]
-    public void List_NestedRepositoryTheTreeIgnores_ItsOwnFilesListed()
+    [Theory]
+    [InlineData("/org/inner/", true)] // the tree ignores the nested repository itself
+    [InlineData("/org/", false)] // or a folder above it, whose loose file stays out
+    public void List_NestedRepositoryTheTreeIgnores_ItsOwnFilesListed(string ignored, bool looseShown)
     {
         world.PlainInto(Repo);
-        Write(".gitignore", "/org/inner/\n");
+        Write(".gitignore", ignored + "\n");
         world.InnerInto(Path.Combine(Repo, "org", "inner"));
         Write("org/inner/.gitignore", "scratch/\n");
         Write("org/inner/scratch/big.md", "x\n");
-
-        var listing = new GitRepoFiles().List(Repo);
-
-        Assert.NotNull(listing);
-        Assert.Equal([".gitignore", "a.md", "org/inner/.gitignore", "org/inner/CLAUDE.md"],
-            Relative(listing.Files, Repo));
-        Assert.Empty(listing.Problems);
-    }
-
-    [Fact]
-    public void List_NestedRepositoryBelowAnIgnoredFolder_ItsOwnFilesListed()
-    {
-        world.PlainInto(Repo);
-        Write(".gitignore", "/org/\n");
-        world.InnerInto(Path.Combine(Repo, "org", "inner"));
         Write("org/loose.md", "x\n");
 
         var listing = new GitRepoFiles().List(Repo);
 
         Assert.NotNull(listing);
-        Assert.Equal([".gitignore", "a.md", "org/inner/CLAUDE.md"], Relative(listing.Files, Repo));
+        List<string> shown = [".gitignore", "a.md", "org/inner/.gitignore", "org/inner/CLAUDE.md"];
+        if (looseShown)
+            shown.Add("org/loose.md");
+        Assert.Equal(shown, Relative(listing.Files, Repo), StringComparer.Ordinal);
         Assert.Empty(listing.Problems);
     }
 

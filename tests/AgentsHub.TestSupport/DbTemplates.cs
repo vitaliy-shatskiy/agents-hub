@@ -27,7 +27,7 @@ public static class DbTemplates
 
     /// <summary>
     /// Copies the template of <paramref name="key" /> to <paramref name="path" />; the first call builds it with
-    /// <paramref name="build" />, the production migration. A failed build is tried again by the next call.
+    /// <paramref name="build" />, the production migration. A failed or cancelled build is tried again by the next call.
     /// </summary>
     public static async Task CopyToAsync(string path, object key, Func<HubDbOptions, Task> build)
     {
@@ -42,7 +42,7 @@ public static class DbTemplates
         {
             File.Copy(await built, path);
         }
-        catch when (built.IsFaulted)
+        catch when (!built.IsCompletedSuccessfully)
         {
             Built.TryRemove(new KeyValuePair<object, Task<string>>(key, built));
             throw;

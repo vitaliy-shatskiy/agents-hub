@@ -55,6 +55,9 @@ internal static class RecordedChange
 
         """;
 
+    /// <summary>git's answer to <c>rev-parse --show-object-format</c>.</summary>
+    public const string Sha1Format = "sha1\n", Sha256Format = "sha256\n";
+
     /// <summary>The first commit's time; B came two hours later.</summary>
     public static readonly DateTimeOffset T0 = new(2026, 1, 1, 10, 0, 0, TimeSpan.Zero);
 
@@ -76,6 +79,12 @@ internal static class RecordedChange
     public static string Lines(int count, Func<int, string> line)
     {
         return string.Concat(Enumerable.Range(1, count).Select(i => line(i) + "\n"));
+    }
+
+    /// <summary>git's answer to <c>cat-file blob HEAD:path</c> for a file no commit holds.</summary>
+    public static RecordedAnswer NotInHead(string path)
+    {
+        return new RecordedAnswer("", 128, $"fatal: path '{path}' does not exist in 'HEAD'\n");
     }
 
     /// <summary>git's answers to the questions about this file.</summary>

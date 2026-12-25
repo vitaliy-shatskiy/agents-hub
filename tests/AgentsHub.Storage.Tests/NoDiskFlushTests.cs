@@ -1,6 +1,7 @@
 namespace AgentsHub.Storage.Tests;
 
 /// <summary>Every test database stands on this: the test process does not wait for the disk, and the hub's own setting stays.</summary>
+[Trait("Category", "Integration")]
 public sealed class NoDiskFlushTests
 {
     // only SQLite's own library shows that its file layer took the replacement: Apply throws when it did not

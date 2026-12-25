@@ -10,8 +10,9 @@ namespace AgentsHub.Graph.Tests;
 internal sealed class RecordedGit(string scratchRoot) : IGitRunner
 {
     private const string DiffOfCopies = "diff --no-index";
+    private const string Config = "config", WorktreeConfig = "config.worktree";
 
-    private static readonly string[] Commands = ["log", "rev-list", "rev-parse", "config", "cat-file", "diff", "ls-tree"];
+    private static readonly string[] Commands = ["log", "rev-list", "rev-parse", Config, "cat-file", "diff", "ls-tree"];
 
     private readonly List<string> _asked = [];
     private readonly List<string> _logged = [];
@@ -19,9 +20,9 @@ internal sealed class RecordedGit(string scratchRoot) : IGitRunner
     /// <summary>Why git is not usable; null when it is.</summary>
     public string? Problem { get; init; }
 
-    /// <summary>The answers by command (<c>log</c>, <c>diff</c>, <c>diff --no-index</c> ...). A repository's config sets nothing unless one is given.</summary>
+    /// <summary>The answers by <see cref="CommandOf" />. A repository's two config files set nothing unless an answer is given.</summary>
     public Dictionary<string, RecordedAnswer> Answers { get; } = new(StringComparer.Ordinal)
-    { ["config"] = new RecordedAnswer("", 1) };
+    { [Config] = new RecordedAnswer("", 1), [WorktreeConfig] = new RecordedAnswer("", 1) };
 
     /// <summary>Every question in order, its arguments joined with a space; empty = git was never started for a call.</summary>
     public IReadOnlyList<string> Asked => _asked;
@@ -69,9 +70,14 @@ internal sealed class RecordedGit(string scratchRoot) : IGitRunner
         _logged.Add(detail);
     }
 
-    /// <summary>The key of <see cref="Answers" /> a question belongs to.</summary>
+    /// <summary>
+    /// The key of <see cref="Answers" /> a question belongs to: the command (<c>log</c>, <c>diff</c>,
+    /// <c>diff --no-index</c> ...), or the name of the config file asked, each of which has an answer of its own.
+    /// </summary>
     public static string CommandOf(IReadOnlyList<string> args)
     {
+        if (args.SkipWhile(a => a is not "--file").ElementAtOrDefault(1) is { } file)
+            return Path.GetFileName(file);
         return args.Contains("--no-index", StringComparer.Ordinal)
             ? DiffOfCopies
             : args.First(a => Commands.Contains(a, StringComparer.Ordinal));

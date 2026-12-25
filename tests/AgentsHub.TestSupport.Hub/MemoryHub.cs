@@ -124,7 +124,15 @@ public sealed class MemoryHub : IAsyncDisposable
         }
 
         args.AddRange(options.Args);
-        Hub = await LiveHubFixture.StartAsync(environment: "Development", args: args, configure: options.Configure);
+        Hub = await LiveHubFixture.StartAsync(environment: "Development", args: args, configure: b =>
+        {
+            options.Configure?.Invoke(b);
+            if (options.Memory)
+                FirstRescan.Watch(b.Services);
+        });
+        // before any organisation exists: later that rescan would import a root the test leaves out
+        if (options.Memory)
+            await FirstRescan.EndedAsync(Services);
         var ubt = Services.GetRequiredService<IUbtService>();
         await ubt.AddProjectAsync(
             new NewProject(PersonalOrg, DataClass.Personal, PersonalProject, "Demo Project", personalRepo),

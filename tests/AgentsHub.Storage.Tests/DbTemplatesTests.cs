@@ -31,16 +31,20 @@ public sealed class DbTemplatesTests : IDisposable
         Assert.All(copies, path => Assert.True(File.Exists(path), path));
     }
 
-    // the seam's failure: a build that failed is not kept for the callers after it
-    [Fact]
+    // the seam's failure: a build that failed or was cancelled is not kept for the callers after it
+    [Theory]
     [Trait("Category", "Integration")]
-    public async Task CopyTo_BuildFailed_TheNextCallBuildsAgain()
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task CopyTo_BuildFailedOrCancelled_TheNextCallBuildsAgain(bool cancelled)
     {
         var key = new object();
         var path = Path.Combine(_dir, "a.db");
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            DbTemplates.CopyToAsync(path, key, _ => throw new InvalidOperationException("no migration")));
+        var thrown = await Record.ExceptionAsync(() => DbTemplates.CopyToAsync(path, key, _ => cancelled
+            ? Task.FromCanceled(new CancellationToken(true))
+            : Task.FromException(new InvalidOperationException("no migration"))));
+        Assert.Equal(cancelled ? typeof(TaskCanceledException) : typeof(InvalidOperationException), thrown?.GetType());
         await DbTemplates.CopyToAsync(path, key, _ => Task.CompletedTask);
 
         Assert.True(File.Exists(path));

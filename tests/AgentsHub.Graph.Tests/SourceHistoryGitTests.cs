@@ -52,6 +52,52 @@ public sealed class SourceHistoryGitTests(SourceHistoryGitWorld world) : IClassF
         Assert.Equal(Hunks(RecordedChange.WorkingDiff), Hunks(git.Heard["diff --no-index"].Output));
     }
 
+    // the same for a file no commit holds, asked from before the first commit: git's words and its object format
+    [Fact]
+    public async Task Recordings_FileNotInHead_NothingBeforeSince_AreWhatGitAnswers()
+    {
+        var git = new ListeningGit(Need(world));
+
+        var change = await new SourceHistory(git).ChangesSinceAsync(
+            SourceHistoryGitWorld.File(world.Repo, SourceHistoryGitWorld.Untracked), T0.AddHours(-1), [world.Repo], [],
+            Ct);
+
+        Assert.Null(change.Problem);
+        Assert.Empty(change.Commits);
+        Assert.Empty(change.Hunks);
+        Assert.Equal("+one\n+two", Assert.Single(change.Uncommitted).Text);
+        Assert.Equal(new RecordedAnswer(""), git.Heard["rev-list"]);
+        Assert.Equal(new RecordedAnswer(RecordedChange.Sha1Format), git.Heard["rev-parse"]);
+        Assert.Equal(RecordedChange.NotInHead(SourceHistoryGitWorld.Untracked), git.Heard["cat-file"]);
+    }
+
+    // git's own words for the other object format, and for a working tree named in config.worktree alone
+    [Fact]
+    public async Task Recordings_Sha256Format_WorktreeElsewhere_AreWhatGitAnswers()
+    {
+        var git = new ListeningGit(Need(world));
+        var repo = Directory.CreateTempSubdirectory("aghub-sha256-").FullName;
+        try
+        {
+            TestGit.Checked(GitOnPath.Value!, repo, ["init", "-q", "--object-format=sha256"]);
+            GitTestContainer.Grant(repo);
+            await git.RunLinesAsync(repo, ["rev-parse", "--show-object-format"], 10, 500, Ct);
+            await File.WriteAllTextAsync(Path.Combine(repo, ".git", "config.worktree"),
+                "[core]\n\tworktree = C:/elsewhere\n", Ct);
+
+            var change = await new SourceHistory(git).ChangesSinceAsync(Path.Combine(repo, "f.md"), T0, [repo], [], Ct);
+
+            Assert.Equal(new RecordedAnswer(RecordedChange.Sha256Format), git.Heard["rev-parse"]);
+            Assert.Contains("sets core.worktree", change.Problem, StringComparison.Ordinal);
+            Assert.Equal((1, new RecordedAnswer("C:/elsewhere\n")),
+                (git.Heard["config"].Code, git.Heard["config.worktree"]));
+        }
+        finally
+        {
+            TempDirs.DeleteTree(repo);
+        }
+    }
+
     // git's --since, --before and the empty tree: the window's edges, and names git could take for options or patterns
     [Theory]
     [InlineData("second.md", 60, "S", "-old\n+new")] // a commit in since's own second is listed and diffed

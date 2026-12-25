@@ -14,7 +14,7 @@ public sealed class CliTests : CliTestBase
         Assert.Equal(
             (0,
                 "created: DM-1\nthe near-duplicate check did not run: search is not enabled on this hub (Search:Enabled)\n"),
-            Ok(await AghubExeAsync(hub.PipeName, "add", "--title", "first task", "--size", "S")));
+            Ok(await AghubExeAsync(hub.PipeName, "add", "--title", "Größe", "--size", "S")));
         Assert.Equal((0, "noted: DM-1\n"),
             Ok(await AghubExeAsync(hub.PipeName, "note", "DM-1", "--text", "hello, world")));
         Assert.Equal((0, "claimed: DM-1\n"), Ok(await AghubExeAsync(hub.PipeName, "claim", "DM-1")));
@@ -25,6 +25,7 @@ public sealed class CliTests : CliTestBase
                 "--write")));
 
         var show = await AghubExeAsync(hub.PipeName, "show", "DM-1");
+        Assert.Contains("title: Größe\n", show.Out);
         Assert.Contains("status: done\n", show.Out);
         Assert.Contains("closed_reason: shipped\n", show.Out);
         Assert.Contains(",e2e-session,\"hello, world\"\n", show.Out);
