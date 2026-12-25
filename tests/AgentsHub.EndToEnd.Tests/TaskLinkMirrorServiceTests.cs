@@ -86,6 +86,8 @@ public sealed class TaskLinkMirrorServiceTests
                 s.GetRequiredService<HubReader>(), s.GetRequiredService<TaskLinkMirror>(), clock,
                 s.GetRequiredService<ILogger<TaskLinkMirrorService>>()));
         }, GraphOn);
+        // the start-up reconcile has ended, or it could already take the link below and leave no second run to count
+        await Poll.UntilAsync(() => spy?.Reconciles >= 1, "the start-up reconcile", TestTimeouts.Hang, Ct);
         var ubt = TaskHub.Ubt(dev);
         await TaskHub.ManyAsync(dev, 2);
         await ubt.AddLinkAsync(TaskRef.Parse("DM-1"), TaskRef.Parse("DM-2"), LinkTypes.Blocks, ChangeContext.Owner, Ct);

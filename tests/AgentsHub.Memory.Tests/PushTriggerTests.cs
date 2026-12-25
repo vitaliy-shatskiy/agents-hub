@@ -391,7 +391,7 @@ public sealed class PushTriggerTests : IAsyncDisposable
     [Fact]
     public void FiredBy_BudgetSpent_NothingFires_TheToolsRulesCounted()
     {
-        var triggers = new FactTriggers();
+        var triggers = new FactTriggers(Unhurried);
         (long, string, string)[] rules = [(1, "Bash", "grep"), (2, "Grep", "."), (3, "Bash|PowerShell", "grep")];
 
         var spent = triggers.FiredBy("Bash", "grep x", rules, TimeSpan.Zero);

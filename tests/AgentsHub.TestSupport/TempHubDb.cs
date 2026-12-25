@@ -1,5 +1,4 @@
 using System.Buffers.Text;
-using System.Collections.Concurrent;
 using System.Reflection;
 using System.Text;
 using AgentsHub.Storage;
@@ -36,21 +35,8 @@ public sealed record DerivedSpec(
 
 public sealed class TempHubDb : IAsyncDisposable
 {
-    private static readonly string Dir = Path.Combine(Path.GetTempPath(), "aghub-tests");
-    private static readonly ConcurrentDictionary<TemplateKey, Lazy<Task<string>>> Templates = new();
-    private static readonly ConcurrentQueue<string> TemplateFiles = new();
-
     private readonly IReadOnlyList<HubContextSpec> _contexts;
     private readonly DerivedSpec _derived;
-
-    static TempHubDb()
-    {
-        AppDomain.CurrentDomain.ProcessExit += (_, _) =>
-        {
-            foreach (var path in TemplateFiles)
-                DeleteFiles(path);
-        };
-    }
 
     private TempHubDb(HubDbOptions options, FakeTimeProvider time, IReadOnlyList<HubContextSpec> contexts,
         DerivedSpec derived)
@@ -89,9 +75,8 @@ public sealed class TempHubDb : IAsyncDisposable
         var key = TemplateKey.For(contexts, derived);
         if (key is null)
             return await CreateMigratedAsync(contexts, time, derived);
-        var template = await TemplateAsync(key, contexts, derived);
-        var options = NewOptions("");
-        File.Copy(template, options.Path);
+        var options = NewOptions();
+        await DbTemplates.CopyToAsync(options.Path, key, template => BuildAsync(template, contexts, derived));
         return new TempHubDb(options, time ?? new FakeTimeProvider(), contexts, derived);
     }
 
@@ -100,15 +85,15 @@ public sealed class TempHubDb : IAsyncDisposable
         DerivedSpec? derived = null)
     {
         derived ??= DerivedSpec.None;
-        var options = NewOptions("");
+        var options = NewOptions();
         await BuildAsync(options, contexts, derived);
         return new TempHubDb(options, time ?? new FakeTimeProvider(), contexts, derived);
     }
 
-    private static HubDbOptions NewOptions(string prefix)
+    private static HubDbOptions NewOptions()
     {
-        Directory.CreateDirectory(Dir);
-        return new HubDbOptions { Path = Path.Combine(Dir, $"{prefix}{Guid.NewGuid():N}.db") };
+        NoDiskFlush.Apply();
+        return new HubDbOptions { Path = Path.Combine(DbTemplates.Folder, $"{Guid.NewGuid():N}.db") };
     }
 
     private static async Task BuildAsync(HubDbOptions options, IReadOnlyList<HubContextSpec> contexts,
@@ -121,56 +106,6 @@ public sealed class TempHubDb : IAsyncDisposable
             await using var db = spec.Open(conn);
             await db.GetService<IRelationalDatabaseCreator>().CreateTablesAsync();
         }
-    }
-
-    private static async Task<string> TemplateAsync(TemplateKey key, IReadOnlyList<HubContextSpec> contexts,
-        DerivedSpec derived)
-    {
-        var lazy = Templates.GetOrAdd(key, _ => new Lazy<Task<string>>(() => BuildTemplateAsync(contexts, derived)));
-        try
-        {
-            return await lazy.Value;
-        }
-        catch
-        {
-            Templates.TryRemove(new KeyValuePair<TemplateKey, Lazy<Task<string>>>(key, lazy));
-            throw;
-        }
-    }
-
-    private static async Task<string> BuildTemplateAsync(IReadOnlyList<HubContextSpec> contexts, DerivedSpec derived)
-    {
-        var options = NewOptions($"template-{Environment.ProcessId}-");
-        TemplateFiles.Enqueue(options.Path);
-        await BuildAsync(options, contexts, derived);
-        // fold the WAL into the main file so one file copy carries everything; journal_mode=WAL stays in the file header
-        await using (var conn = HubDb.Open(options, false))
-        await using (var cmd = conn.CreateCommand())
-        {
-            cmd.CommandText = "PRAGMA wal_checkpoint(TRUNCATE)";
-            await cmd.ExecuteNonQueryAsync();
-        }
-
-        var wal = new FileInfo(options.Path + "-wal");
-        if (wal.Exists && wal.Length > 0)
-            throw new InvalidOperationException($"template WAL {wal.FullName} not empty after the checkpoint");
-        // no pooled connection keeps the template open while tests copy it
-        HubDb.Release(options);
-        return options.Path;
-    }
-
-    private static void DeleteFiles(string path)
-    {
-        foreach (var suffix in new[] { "", "-wal", "-shm" })
-            try
-            {
-                File.Delete(path + suffix);
-            }
-            catch (IOException ex)
-            {
-                // process exit: a file still held is left in the temp directory, never a reason to fail the run
-                Console.Error.WriteLine($"TempHubDb: template {path}{suffix} not deleted: {ex.Message}");
-            }
     }
 
     public async Task RestartAsync()
