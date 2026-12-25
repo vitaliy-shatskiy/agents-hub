@@ -450,7 +450,7 @@ public sealed partial class HookPushTests : IDisposable
     {
         var hub = Hub();
         Directory.CreateDirectory(Path.GetDirectoryName(MemoryCard)!);
-        MemoryCardPathsTests.Junction(Path.Combine(_root, "second"), Path.Combine(_root, "profile"));
+        TestLinks.Junction(Path.Combine(_root, "second"), Path.Combine(_root, "profile"));
         var written = Path.Combine(_root, "second", "projects", "C--work", "memory", "pipe-name.md");
 
         await HookAsync(hub, "post-tool", ToolInput("Write", written));

@@ -1,4 +1,3 @@
-using System.ComponentModel;
 using System.Text.Json;
 using AgentsHub.Graph.Domain;
 using AgentsHub.Graph.Indexing;
@@ -303,29 +302,20 @@ public sealed partial class IndexerTests
     [Trait("Category", "Integration")]
     public async Task GitCommitProbe_RealRepository()
     {
-        if (GitOnPath.Value is not { } gitPath || !GitAvailable())
-        {
-            Assert.Skip(
-                "git is not installed here"); // the outcomes without git: FingerprintTests.Git_NotUsable_Unknown_NothingStarted
-            return;
-        }
+        if (GitOnPath.Value is null) // the outcomes without git: FingerprintTests.Git_NotUsable_Unknown_NothingStarted
+            Assert.Skip("git is not installed here");
 
         var repo = Directory.CreateDirectory(Path.Combine(_root, "repo")).FullName;
-        Git(repo, "init", "-q");
-        await File.WriteAllTextAsync(Path.Combine(repo, "a.txt"), "a", TestContext.Current.CancellationToken);
-        Git(repo, "add", "a.txt");
-        Git(repo, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "commit", "-q", "-m", "a");
-        var hash = Git(repo, "rev-parse", "HEAD").Trim();
-        GitTestContainer.Grant(repo);
-        var probe = new GitCommitProbe(
-            GitTestContainer.Process(gitPath, Path.Combine(_root, "hub-data", "git-scratch")));
+        var history = new GitHistory();
+        history.Commit(RecordedChange.T0, "a", [GitHistory.Write("a.txt", "a")]);
+        var hash = Assert.Single(history.Import(repo));
+        var probe = new GitCommitProbe(await GitTestContainer.StartedAsync(None));
         Assert.Null(await probe.ProblemAsync(None));
         Assert.True(await probe.ExistsAsync(repo, hash, None));
         Assert.True(await probe.ExistsAsync(repo, hash[..7], None));
         Assert.False(await probe.ExistsAsync(repo, "0000000000000000000000000000000000000000", None));
         Assert.False(await probe.ExistsAsync(repo, new string('0', 64),
             None)); // a SHA-256 name is accepted (and missing here)
-        await Assert.ThrowsAsync<ArgumentException>(() => probe.ExistsAsync(repo, "HEAD; rm -rf /", None));
         // not a repository: an error, never "gone" - and the repository above it never answers for it (the ceiling)
         var plain = Directory.CreateDirectory(Path.Combine(repo, "plain")).FullName;
         await Assert.ThrowsAsync<InvalidOperationException>(() => probe.ExistsAsync(plain, hash, None));
@@ -341,29 +331,8 @@ public sealed partial class IndexerTests
         var bare = new GitCommitProbe(new GitOptions("git"));
         Assert.Equal(SourceState.Unknown, Assert.Single(await bare.StatesAsync(repo, [hash], None)).State);
         await Assert.ThrowsAsync<InvalidOperationException>(() => bare.ExistsAsync(repo, hash, None));
-        var branch = Git(repo, "rev-parse", "--abbrev-ref", "HEAD").Trim();
-        Assert.True(await probe.RefExistsAsync(repo, branch, None));
+        Assert.True(await probe.RefExistsAsync(repo, GitHistory.Main, None));
         Assert.True(await probe.RefExistsAsync(repo, hash, None));
         Assert.False(await probe.RefExistsAsync(repo, "no-such-branch", None));
-        foreach (var bad in new[] { "-x", "a..b", "a b", "main~1", "x@{0}", "refs/", "" })
-            await Assert.ThrowsAsync<ArgumentException>(() => probe.RefExistsAsync(repo, bad, None));
-    }
-
-    private static bool GitAvailable()
-    {
-        try
-        {
-            Git(Path.GetTempPath(), "--version");
-            return true;
-        }
-        catch (Win32Exception)
-        {
-            return false;
-        }
-    }
-
-    private static string Git(string dir, params string[] args)
-    {
-        return TestGit.Run("git", dir, args).Output;
     }
 }

@@ -12,7 +12,7 @@ namespace AgentsHub.Graph.Indexing;
 /// is cut down, system and global config, transports, hooks, fsmonitor and mailmap are off, so it never touches the
 /// network or runs repository code. git's own error text goes to the hub's log only; a caller gets the hub's sentence.
 /// </summary>
-public sealed partial class GitProcess
+public sealed partial class GitProcess : IGitRunner
 {
     /// <summary>Error output kept per call; the rest is read and dropped.</summary>
     public const int MaxErrorChars = 64 * 1024;
@@ -156,6 +156,11 @@ public sealed partial class GitProcess
         return root.FullName;
     }
 
+    void IGitRunner.Log(string where, string detail)
+    {
+        Log(where, detail);
+    }
+
     /// <summary>Writes what git or the system said to the hub's log only, first line, capped.</summary>
     internal void Log(string where, string detail)
     {
@@ -169,23 +174,6 @@ public sealed partial class GitProcess
     public static string Unreadable(string repoPath)
     {
         return $"git could not read the repository {repoPath}";
-    }
-
-    /// <summary>Logs what git said; the exception carries Unreadable only.</summary>
-    public InvalidOperationException Failed(string repoPath, int code, string error)
-    {
-        ArgumentNullException.ThrowIfNull(repoPath);
-        ArgumentNullException.ThrowIfNull(error);
-        Log(repoPath, $"exit {code}: {error}");
-        return new InvalidOperationException(Unreadable(repoPath));
-    }
-
-    /// <summary>Logs a system exception and tells it as Unreadable.</summary>
-    public string Unread(string repoPath, Exception ex)
-    {
-        ArgumentNullException.ThrowIfNull(ex);
-        Log(repoPath, ex.Message);
-        return Unreadable(repoPath);
     }
 
     /// <summary>Removes a scratch folder; one that cannot be removed stays, with a warning.</summary>
@@ -348,7 +336,8 @@ public sealed partial class GitProcess
         return kept.ToString();
     }
 
-    private static async Task<(List<string> Lines, bool Stopped)> ReadLinesAsync(StreamReader reader, int maxLines,
+    /// <summary>At most maxLines lines, each cut at maxLineChars; Stopped when there was more.</summary>
+    internal static async Task<(List<string> Lines, bool Stopped)> ReadLinesAsync(StreamReader reader, int maxLines,
         int maxLineChars, CancellationToken ct)
     {
         var lines = new List<string>();

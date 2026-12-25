@@ -12,7 +12,7 @@ public sealed class BackFlowRootMatchTests
     private static string AliasOfRootParent(BackFlowHost h)
     {
         var alias = Path.Combine(h.Tree, "alias");
-        ImportTests.Junction(alias, Path.GetDirectoryName(h.Root)!);
+        TestLinks.Junction(alias, Path.GetDirectoryName(h.Root)!);
         return Path.Combine(alias, Path.GetFileName(h.Root));
     }
 
@@ -38,7 +38,7 @@ public sealed class BackFlowRootMatchTests
         var outside = Directory.CreateDirectory(Path.Combine(h.Tree, "elsewhere", "memory")).FullName;
         File.WriteAllText(Path.Combine(outside, "kettle.md"), BackFlowHost.Kettle);
         var alias = Path.Combine(h.Tree, "alias");
-        ImportTests.Junction(alias, Path.GetDirectoryName(outside)!);
+        TestLinks.Junction(alias, Path.GetDirectoryName(outside)!);
 
         var refused = await Assert.ThrowsAsync<RefusedException>(() =>
             h.BackFlow.FileChangedAsync(Path.Combine(alias, "memory", "kettle.md"), ChangeContext.Hub, None));
@@ -51,7 +51,7 @@ public sealed class BackFlowRootMatchTests
         await using var h = await BackFlowHost.CreateAsync();
         var gone = Directory.CreateDirectory(Path.Combine(h.Tree, "gone")).FullName;
         var alias = Path.Combine(h.Tree, "alias");
-        ImportTests.Junction(alias, gone);
+        TestLinks.Junction(alias, gone);
         Directory.Delete(gone);
 
         var refused = await Assert.ThrowsAsync<RefusedException>(() =>
@@ -94,8 +94,8 @@ public sealed class BackFlowRootMatchTests
         using var flow = ThroughLinkedRoot(h);
         var a = Path.Combine(h.Root, "loopA");
         var b = Path.Combine(h.Root, "loopB");
-        ImportTests.Junction(b, a);
-        ImportTests.Junction(a, b);
+        TestLinks.Junction(b, a);
+        TestLinks.Junction(a, b);
 
         var refused = await Assert.ThrowsAsync<RefusedException>(() =>
             flow.FileChangedAsync(Path.Combine(a, "kettle.md"), ChangeContext.Hub,

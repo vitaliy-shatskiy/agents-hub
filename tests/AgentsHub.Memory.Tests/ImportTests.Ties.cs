@@ -38,7 +38,7 @@ public abstract partial class ImportTests
             var acme = Directory.CreateDirectory(Path.Combine(_tree, "acme", "memory")).FullName;
             var glob = Directory.CreateDirectory(Path.Combine(_tree, "glob", "memory")).FullName;
             File.WriteAllText(Path.Combine(acme, "x.md"), CardText("x", "X is a card of the first employer."));
-            Junction(Path.Combine(glob, "shelf"), acme);
+            TestLinks.Junction(Path.Combine(glob, "shelf"), acme);
             var ra = new MemoryRoot(acme, "Acme", null);
             var rg = new MemoryRoot(glob, "Globex", null);
             IReadOnlyList<MemoryRoot> all = globexFirst ? [rg, ra] : [ra, rg];
@@ -68,8 +68,8 @@ public abstract partial class ImportTests
             var glob = Directory.CreateDirectory(Path.Combine(_tree, "glob", "memory")).FullName;
             File.WriteAllText(Path.Combine(acme, "a.md"), CardText("a", "A is a card of the first employer."));
             File.WriteAllText(Path.Combine(glob, "b.md"), CardText("b", "B is a card of the second employer."));
-            Junction(Path.Combine(Personal, "shelfa"), acme);
-            Junction(Path.Combine(Personal, "shelfb"), glob);
+            TestLinks.Junction(Path.Combine(Personal, "shelfa"), acme);
+            TestLinks.Junction(Path.Combine(Personal, "shelfb"), glob);
             File.WriteAllText(Path.Combine(Personal, "MEMORY.md"),
                 "# Notes\n\n- [A](shelfa/a.md) - the first\n- [B](shelfb/b.md) - the second\n");
             var rp = new MemoryRoot(Personal, "Personal", "AA");
@@ -125,7 +125,7 @@ public abstract partial class ImportTests
             var acme = Directory.CreateDirectory(Path.Combine(_tree, "acme", "memory")).FullName;
             var glob = Directory.CreateDirectory(Path.Combine(_tree, "glob", "memory")).FullName;
             File.WriteAllText(Path.Combine(acme, "x.md"), CardText("x", "X is a card of the first employer."));
-            Junction(Path.Combine(glob, "shelf"), acme);
+            TestLinks.Junction(Path.Combine(glob, "shelf"), acme);
             var ra = new MemoryRoot(acme, "Acme", null);
             var rg = new MemoryRoot(glob, "Globex", null);
             IReadOnlyList<MemoryRoot> all = [ra, rg];

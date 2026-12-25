@@ -165,7 +165,7 @@ public sealed partial class BackFlowTests
         await File.WriteAllTextAsync(h.PathOf("kettle.md"), Raised, Ct);
         await h.BackFlow.RescanAsync(ChangeContext.Hub, None);
         var link = Path.Combine(h.Other, "shared");
-        ImportTests.Junction(link, h.Root);
+        TestLinks.Junction(link, h.Root);
         await h.BackFlow.RescanAsync(ChangeContext.Hub, None);
         await h.Directories.FlipAsync(h.Root, ChangeContext.Owner, None);
         await h.Directories.FlipAsync(h.Other, ChangeContext.Owner, None);

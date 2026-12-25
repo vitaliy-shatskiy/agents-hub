@@ -66,6 +66,23 @@ public sealed class ProjectCatalogListingTests : IDisposable
         Assert.Empty(facts.Problems);
     }
 
+    // git lists the files behind a junction as the tree's own; the seam is the file system's answer about the link
+    [Fact]
+    [Trait("Category", "Integration")]
+    public void Read_ListingNamesAFileBehindALink_DropsIt()
+    {
+        var kept = Write("repo/a.ps1");
+        Write("outside/linked.ps1");
+        var root = Path.Combine(_root, "repo");
+        TestLinks.Junction(Path.Combine(root, "linked"), Path.Combine(_root, "outside"));
+
+        var facts = ProjectCatalog.Read(new ProjectOptions([root], InstallScript: "install.ps1"),
+            new FakeListing(_ => [kept, Path.Combine(root, "linked", "linked.ps1")])).For(root);
+
+        Assert.Equal([HarnessText.Norm(kept)], facts.Scripts.Keys);
+        Assert.Empty(facts.Problems);
+    }
+
     [Fact]
     public void Read_ListingFails_WalksAndSaysSo()
     {

@@ -113,9 +113,9 @@ public abstract partial class ImportTests
             var path = Path.Combine(drive, "tunnel.md");
             File.WriteAllText(path, CardText("tunnel", "Use port 8443."));
             var hop = Directory.CreateDirectory(Path.Combine(_tree, "hop")).FullName;
-            Junction(Path.Combine(hop, "inner"), drive);
-            Junction(Path.Combine(Personal, "contoso"), hop);
-            Junction(Path.Combine(Personal, "plain"), drive);
+            TestLinks.Junction(Path.Combine(hop, "inner"), drive);
+            TestLinks.Junction(Path.Combine(Personal, "contoso"), hop);
+            TestLinks.Junction(Path.Combine(Personal, "plain"), drive);
             await ImportAsync();
             var real = RealPaths.Resolve(path);
             Assert.Equal(["contoso/inner/tunnel.md"], await ShownAsAsync(real));
@@ -149,7 +149,7 @@ public abstract partial class ImportTests
         public async Task RootAbsent_CardItSharesWithAPersonalRoot_StaysWork()
         {
             await StartAsync();
-            Junction(Path.Combine(Work, "shared-notes"), Path.Combine(Personal, "notes"));
+            TestLinks.Junction(Path.Combine(Work, "shared-notes"), Path.Combine(Personal, "notes"));
             await ImportAsync();
             var path = Path.Combine(Personal, "notes", "dup.md");
             Assert.Equal(_work, await CardOrgAsync(path));

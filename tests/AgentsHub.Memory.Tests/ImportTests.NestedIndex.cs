@@ -22,7 +22,7 @@ public abstract partial class ImportTests
             File.WriteAllText(Path.Combine(org, "sub", "delta.md"), CardText("delta", "Delta is a card."));
             File.WriteAllText(Path.Combine(org, "sub", "INDEX.md"),
                 "# A heading with no entries\n\n- [Delta](delta.md) - the folder card\n");
-            Junction(Path.Combine(Personal, "shelf"), org);
+            TestLinks.Junction(Path.Combine(Personal, "shelf"), org);
             IReadOnlyList<MemoryRoot> roots = [new(Personal, "Personal", "AA"), new(org, "Acme", null)];
 
             await Importer().ImportAsync(Only(roots), ChangeContext.Owner, None);
@@ -57,7 +57,7 @@ public abstract partial class ImportTests
             await StartAsync();
             File.WriteAllText(Path.Combine(Work, "MEMORY.md"), "# Work\n\n- [VPN](vpn.md) - the tunnel\n");
             var alias = Path.Combine(_tree, "alias");
-            Junction(alias, Work);
+            TestLinks.Junction(alias, Work);
             IReadOnlyList<MemoryRoot> roots = [new(alias, "Personal", null), new(Work, "Acme", "WW")];
 
             await Importer().ImportAsync(Only(roots), ChangeContext.Owner, None);

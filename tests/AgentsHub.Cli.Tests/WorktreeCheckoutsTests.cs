@@ -80,7 +80,7 @@ public sealed class WorktreeCheckoutsTests(WorktreeRepoFixture repo) : IClassFix
     {
         var (main, worktree) = Repo();
         var link = Path.Combine(_root, "link");
-        MemoryCardPathsTests.Junction(link, worktree);
+        TestLinks.Junction(link, worktree);
 
         Assert.Equal(main, WorktreeCheckouts.MainCheckoutPath(link));
     }

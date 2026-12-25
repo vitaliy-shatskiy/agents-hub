@@ -1,4 +1,3 @@
-using System.Diagnostics;
 using AgentsHub.TestSupport;
 
 namespace AgentsHub.Cli.Tests;
@@ -15,27 +14,6 @@ public sealed class MemoryCardPathsTests : IDisposable
         TempDirs.DeleteTree(_root);
     }
 
-    /// <summary>A junction on Windows (no privilege needed), a symbolic link elsewhere.</summary>
-    internal static void Junction(string link, string target)
-    {
-        if (!OperatingSystem.IsWindows())
-        {
-            Directory.CreateSymbolicLink(link, target);
-            return;
-        }
-
-        var start = new ProcessStartInfo("cmd.exe")
-        {
-            CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true
-        };
-        foreach (var arg in (string[])["/c", "mklink", "/J", link, target])
-            start.ArgumentList.Add(arg);
-        using var process = Process.Start(start)!;
-        var said = process.StandardOutput.ReadToEnd() + process.StandardError.ReadToEnd();
-        process.WaitForExit();
-        Assert.True(process.ExitCode == 0, $"mklink /J {link} {target}: {said}");
-    }
-
     private static string Unreached(string path)
     {
         throw new InvalidOperationException($"resolved {path}");
@@ -47,7 +25,7 @@ public sealed class MemoryCardPathsTests : IDisposable
     {
         var real = Directory.CreateDirectory(Path.Combine(_root, "work", "projects", "C--x", "memory")).FullName;
         Directory.CreateDirectory(Path.Combine(_root, "personal"));
-        Junction(Path.Combine(_root, "personal", "projects"), Path.Combine(_root, "work", "projects"));
+        TestLinks.Junction(Path.Combine(_root, "personal", "projects"), Path.Combine(_root, "work", "projects"));
 
         var sent = await MemoryCardPaths.ResolveAsync(
             Path.Combine(_root, "personal", "projects", "C--x", "memory", "card.md"), Ct);
@@ -69,8 +47,8 @@ public sealed class MemoryCardPathsTests : IDisposable
     {
         var a = Path.Combine(_root, "loopA");
         var b = Path.Combine(_root, "loopB");
-        Junction(b, a);
-        Junction(a, b);
+        TestLinks.Junction(b, a);
+        TestLinks.Junction(a, b);
         var path = Path.Combine(a, "memory", "card.md");
 
         Assert.Equal(path, await MemoryCardPaths.ResolveAsync(path, Ct));

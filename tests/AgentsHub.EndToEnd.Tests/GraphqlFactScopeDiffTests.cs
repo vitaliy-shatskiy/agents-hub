@@ -102,7 +102,7 @@ public sealed class GraphqlFactScopeDiffTests
         {
             Projects = [new NewProject(MemoryHub.WorkOrg, DataClass.Work, P2, "Second project")],
             ExtraRoots = [junction],
-            BeforeStart = hub => Junction(hub.ConfiguredPath(junction), hub.Root("jtarget"))
+            BeforeStart = hub => TestLinks.Junction(hub.ConfiguredPath(junction), hub.Root("jtarget"))
         });
         var fact = await MemoryOf(h).AddFactAsync(
             new NewFact(await OrgAsync(h, MemoryHub.WorkOrg), null, FactType.Reference,

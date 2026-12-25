@@ -108,7 +108,7 @@ public sealed partial class SourceHistory : ISourceHistory
     private static readonly StringComparison PathComparison =
         OperatingSystem.IsWindows() ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
 
-    private readonly GitProcess _git;
+    private readonly IGitRunner _git;
 
     /// <param name="options">The configured git.</param>
     /// <param name="log">The hub's log, the only place what git said is written.</param>
@@ -118,6 +118,12 @@ public sealed partial class SourceHistory : ISourceHistory
     }
 
     public SourceHistory(GitProcess git)
+        : this((IGitRunner)git)
+    {
+    }
+
+    /// <summary>Test seam: git's answers without git.</summary>
+    internal SourceHistory(IGitRunner git)
     {
         ArgumentNullException.ThrowIfNull(git);
         _git = git;

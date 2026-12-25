@@ -184,6 +184,17 @@ public sealed class FingerprintTests : IDisposable
                 await new FileFingerprinter(new GitCommitProbe(new GitOptions(null))).ProbeAsync([cited], None)).State);
     }
 
+    /// <summary>A name git could read as an option, a range or a revision expression is refused before git is asked.</summary>
+    [Fact]
+    public async Task Git_NamesThatAreNoHashOrRef_Refused()
+    {
+        var probe = new GitCommitProbe(new GitOptions(null));
+
+        foreach (var bad in new[] { "HEAD; rm -rf /", "HEAD", "abc123", "ABCDEF1", new string('a', 65), "" })
+            await Assert.ThrowsAsync<ArgumentException>(() => probe.ExistsAsync(_root, bad, None));
+        foreach (var bad in new[] { "-x", "a..b", "a b", "main~1", "x@{0}", "refs/", "" })
+            await Assert.ThrowsAsync<ArgumentException>(() => probe.RefExistsAsync(_root, bad, None));
+    }
     private sealed class Throwing : ICommitProbe
     {
         public Task<bool> ExistsAsync(string repoPath, string hash, CancellationToken ct)

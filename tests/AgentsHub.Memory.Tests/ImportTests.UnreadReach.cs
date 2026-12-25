@@ -33,7 +33,7 @@ public abstract partial class ImportTests
             await StartAsync();
             // a junction in the left-out root whose target is away: what it shows is unknown
             var away = Directory.CreateDirectory(Path.Combine(_tree, "away")).FullName;
-            Junction(Path.Combine(Work, "gone"), away);
+            TestLinks.Junction(Path.Combine(Work, "gone"), away);
             Directory.Delete(away);
             var real = RealPaths.Resolve(Path.Combine(Personal, "kettle.md"));
 

@@ -92,7 +92,7 @@ public abstract partial class GitContainerTests
         public async Task StartGate_HeldByAnotherStart_GitWaits()
         {
             Need();
-            var git = await MakeAsync();
+            var git = await GitTestContainer.StartedAsync(None);
             var repo = NewRepo("granted", true);
             using var held = new ManualResetEventSlim();
             using var release = new ManualResetEventSlim();
@@ -132,7 +132,7 @@ public abstract partial class GitContainerTests
         public async Task SelfCheck_Fails_Problem_NothingStarted()
         {
             Need();
-            var repo = NewRepo("granted", true);
+            var repo = GitSkeleton.Make(Path.Combine(_root, "granted"));
             Assert.Null(await (await MakeAsync()).StartAsync(None)); // control: with the grant the same scratch root passes
             var scratch = new DirectoryInfo(ScratchRoot);
             var access = scratch.GetAccessControl(AccessControlSections.Access);
@@ -156,7 +156,7 @@ public abstract partial class GitContainerTests
         public async Task SelfCheck_RunsAtTheStart_ARunBeforeItStillRefuses()
         {
             Need();
-            var repo = NewRepo("granted", true);
+            var repo = GitSkeleton.Make(Path.Combine(_root, "granted"));
             var scratch = Directory.CreateDirectory(ScratchRoot);
             var access = scratch.GetAccessControl(AccessControlSections.Access);
             access.PurgeAccessRules(GitContainer.SidOf(GitTestContainer.Name));
@@ -207,7 +207,7 @@ public abstract partial class GitContainerTests
         public async Task ContainerCannotBeMade_Problem_NoStartOutside()
         {
             Need();
-            var repo = NewRepo("granted", true);
+            var repo = GitSkeleton.Make(Path.Combine(_root, "granted"));
             var name = @"no\such*container " + new string('x', 80); // no profile of such a name can be registered
 
             var git = new GitProcess(new GitOptions(GitPath, ScratchRoot), name);

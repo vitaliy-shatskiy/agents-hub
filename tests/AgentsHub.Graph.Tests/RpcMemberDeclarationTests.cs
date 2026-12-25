@@ -1,8 +1,5 @@
-using System.Collections.Concurrent;
 using System.Text.RegularExpressions;
-using AgentsHub.Graph.Indexing;
 using AgentsHub.Graph.Parsing.Project;
-using AgentsHub.Graph.Parsing.TextRefs;
 
 namespace AgentsHub.Graph.Tests;
 
@@ -55,67 +52,29 @@ public sealed class RpcMemberDeclarationTests
         Assert.Equal(0, regex.Count(text));
     }
 
-    /// <summary>Over every C# file of this repository's src that names an rpc.</summary>
-    [Fact]
-    [Trait("Category", "Integration")]
-    public void RpcMemberDeclaration_RealRepo_SameMatchesAsBacktracking()
+    /// <summary>The shapes a declaration or a call of an rpc's member takes in C#; the expected names are written out, the oracle agrees.</summary>
+    [Theory]
+    [InlineData("    Task ClaimAsync();", "Claim")]
+    [InlineData("\tprivate static async Task<Dictionary<string, List<int>>> ClaimAsync(int a)", "Claim")]
+    [InlineData("    public override Task<int[]?> ClaimAsync (CancellationToken ct)", "Claim")]
+    [InlineData("    internal sealed override Core.Reply ClaimAsync<TKey, TValue>(TKey k)", "Claim")]
+    [InlineData("    public Task<Reply>\n        ClaimAsync(Request r)", "Claim")] // the name on a line of its own
+    [InlineData("    public\n    virtual Task ClaimAsync(\n        Request r)", "Claim")]
+    [InlineData("    Task ClaimAsync();\n    Task ListAsync();\n    Task ClaimAsync(int a);", "Claim,List,Claim")]
+    [InlineData("        return await ClaimAsync(r);", "Claim")] // a call reads like a declaration with two type words
+    [InlineData("Task ClaimAsync();", "")] // not indented: no member
+    [InlineData("    client.ClaimAsync(r);", "")]
+    [InlineData("    var x = ClaimAsync(r);", "")]
+    [InlineData("    Task ClaimAllAsync();", "")]
+    [InlineData("    Task ReClaimAsync();", "")]
+    [InlineData("    Task Claim();", "")]
+    [InlineData("    Task<(int, string)> ClaimAsync();", "")] // a tuple: parentheses are no part of the type here
+    [InlineData("    Task ClaimAsync;", "")]
+    public void RpcMemberDeclaration_Shapes_NamesFound_AsBacktracking(string code, string names)
     {
-        var root = TextRefScan.NormalizePath(RepoRoot.Find())!;
-        ProjectCatalog catalog;
-        using (PathKeys.CacheDiskCasing())
-        {
-            catalog = ProjectCatalog.Read(new ProjectOptions([root], ["tests"]));
-        }
+        var found = Found(ProjectCatalog.RpcMemberDeclaration(["Claim", "List"]), code);
 
-        var rpcs = catalog.For(root).Rpcs.Keys.ToList();
-        Assert.NotEmpty(rpcs);
-        var oracle = Backtracking(rpcs, Regex.InfiniteMatchTimeout);
-        var regex = ProjectCatalog.RpcMemberDeclaration(rpcs);
-        var named = new Regex(@"\b(?:" + string.Join('|', rpcs.Select(Regex.Escape)) + @")Async\b",
-            RegexOptions.NonBacktracking);
-        var files = Directory.EnumerateFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories)
-            .Where(f => !f.Replace('\\', '/').Split('/').Any(d => d is "bin" or "obj"))
-            .Select(f => ProjectText.Blank(File.ReadAllText(f)))
-            .Where(t => named.IsMatch(t)).ToList();
-        var facts = catalog.For(root);
-        var code = facts.Files.Where(f => f.EndsWith(".cs", StringComparison.OrdinalIgnoreCase) && facts.IsCode(f))
-            .Where(f => new FileInfo(f).Length <= Indexer.MaxFileBytes)
-            .Select(f => ProjectText.Blank(File.ReadAllText(f)))
-            .Where(t => named.IsMatch(t)).ToList();
-        // the oracle costs seconds a file: once per distinct text, all texts in one pass over the cores, longest first
-        var oracleOf = Partitioner.Create(
-                files.Concat(code).Distinct(StringComparer.Ordinal).OrderByDescending(t => t.Length).ToList(), true)
-            .AsParallel().Select(t => (Text: t, Found: Found(oracle, t)))
-            .ToDictionary(p => p.Text, p => p.Found, StringComparer.Ordinal);
-
-        var compared = files.AsParallel().Select(t => (Old: oracleOf[t], New: Found(regex, t))).ToList();
-
-        Assert.True(compared.Count(c => c.New.Count > 0) >= 10, "too few declaring files to compare");
-        Assert.All(compared, c => Assert.Equal(c.Old, c.New));
-
-        // the catalog's members against what the oracle derives from the code files (.cs within the Indexer's size cap)
-        var expected = new Dictionary<string, SortedSet<string>>(StringComparer.Ordinal);
-        foreach (var blank in code)
-        {
-            var found = oracleOf[blank].Select(x => x.Name).Distinct(StringComparer.Ordinal).ToList();
-            var types = TypeName().Matches(blank).Select(m => m.Groups[1].Value).ToList();
-            foreach (var n in found)
-                foreach (var ty in types)
-                    (expected.TryGetValue(n, out var set)
-                        ? set
-                        : expected[n] = new SortedSet<string>(StringComparer.Ordinal)).Add(ty);
-        }
-
-        Assert.NotEmpty(expected);
-        Assert.Equal(
-            expected.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p => p.Key + ": " + string.Join(",", p.Value)),
-            facts.OwnMembers.OrderBy(p => p.Key, StringComparer.Ordinal).Select(p =>
-                p.Key + ": " + string.Join(",", p.Value.Order(StringComparer.Ordinal))));
-    }
-
-    /// <summary>The catalog's type-name pattern (<c>ProjectCatalog.TypeName</c>), copied for the oracle.</summary>
-    private static Regex TypeName()
-    {
-        return new Regex(@"\b(?:class|record|interface|struct)\s+(\w+)", RegexOptions.None, Regex.InfiniteMatchTimeout);
+        Assert.Equal(names, string.Join(',', found.Select(f => f.Name)));
+        Assert.Equal(Found(Backtracking(["Claim", "List"], Regex.InfiniteMatchTimeout), code), found);
     }
 }

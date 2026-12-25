@@ -20,7 +20,7 @@ public sealed class GraphqlDirectorySwitchCheckTests
             Assert.Skip("junctions are a Windows thing");
         var junction = new ExtraRoot("jtarget", MemoryHub.PersonalOrg,
             Configured: folder => Path.Combine(Path.GetDirectoryName(folder)!, "jlink"));
-        await using var h = await StartAsync(before: hub => Junction(hub.ConfiguredPath(junction), hub.Root("jtarget")),
+        await using var h = await StartAsync(before: hub => TestLinks.Junction(hub.ConfiguredPath(junction), hub.Root("jtarget")),
             extra: junction);
         await RescanAsync(h);
         var row = (await RowsAsync(h)).Single(r => string.Equals(Key(r!), MemoryActions.DirectoryKey(h.ConfiguredPath(junction)), StringComparison.Ordinal))!;

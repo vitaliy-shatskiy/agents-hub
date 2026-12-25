@@ -62,7 +62,7 @@ public sealed class GraphqlGraphScopeHistoryTests
             Assert.Skip("junctions are a Windows thing");
         var s = await SeedAsync();
         await using var h = s.Hub;
-        Junction(Path.Combine(h.Root("second"), "org-link"), h.Root("acme-org"));
+        TestLinks.Junction(Path.Combine(h.Root("second"), "org-link"), h.Root("acme-org"));
         await ImportAsync(h);
         var reader = h.Services.GetRequiredService<HubReader>();
 
